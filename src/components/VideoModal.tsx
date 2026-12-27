@@ -2,17 +2,26 @@ import { ArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site, videos, type Video } from "../data";
 import { prefersReducedMotion } from "../lib/hooks";
-import { cn, formatDate } from "../lib/utils";
+import { cn, compact, formatDate } from "../lib/utils";
 import { ButtonLink, CopyButton, focusRing } from "./Button";
 import { Player, type Playback } from "./Player";
 import { SaveButton } from "./SaveButton";
 import { Dialog, ExternalLink } from "./ui";
 
+function Stat({ label, value }: { label: string; value: number }) {
+  return (
+    <div className="flex flex-col-reverse rounded-[14px] bg-tile px-3 py-2.5 shadow-track">
+      <dt className="text-[12px] text-muted">{label}</dt>
+      <dd className="text-[20px] font-semibold tabular-nums tracking-[-0.03em]">{compact(value)}</dd>
+    </div>
+  );
+}
+
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex justify-between gap-4 py-1.5">
+    <div className="flex items-center justify-between gap-4 py-1.5">
       <dt className="text-muted">{label}</dt>
-      <dd className="min-w-0 text-right tabular-nums">{children}</dd>
+      <dd className="min-w-0 text-right font-medium tabular-nums">{children}</dd>
     </div>
   );
 }
@@ -91,7 +100,7 @@ export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
           </div>
 
           <aside className="p-5 text-[14px] lg:pl-2">
-            <h3 className="pr-10 text-[16px] font-semibold">Prompt</h3>
+            <h3 className="pr-10 text-[17px] font-semibold tracking-[-0.02em]">Prompt</h3>
             <p className="mt-3 break-words rounded-2xl bg-paper p-4 font-mono text-[13px] shadow-outline leading-[1.7]">
               {shown.prompt}
             </p>
@@ -99,17 +108,27 @@ export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
               <CopyButton key={shown.id} size="sm" text={shown.prompt} label="Copy prompt" />
               <CopyButton size="sm" variant="secondary" text={site.install} label="Copy install command" />
             </div>
-            <dl className="mt-6">
-              {shown.views !== null && <Fact label="Views on X">{shown.views.toLocaleString("en")}</Fact>}
-              {shown.likes !== null && <Fact label="Likes">{shown.likes.toLocaleString("en")}</Fact>}
-              {shown.bookmarks !== null && <Fact label="Bookmarks">{shown.bookmarks.toLocaleString("en")}</Fact>}
+            <dl className="mt-6 grid grid-cols-3 gap-2">
+              {shown.views !== null && <Stat label="Views on X" value={shown.views} />}
+              {shown.likes !== null && <Stat label="Likes" value={shown.likes} />}
+              {shown.bookmarks !== null && <Stat label="Bookmarks" value={shown.bookmarks} />}
+            </dl>
+            <dl className="mt-3">
               <Fact label="Posted">{formatDate(shown.date)}</Fact>
-              <Fact label="Category">{shown.categories.join(", ")}</Fact>
+              <Fact label="Category">
+                <span className="flex flex-wrap justify-end gap-1.5">
+                  {shown.categories.map((c) => (
+                    <span key={c} className="rounded-full bg-tile px-2 py-0.5 text-[13px] shadow-track">
+                      {c}
+                    </span>
+                  ))}
+                </span>
+              </Fact>
               <Fact label="Skill">
                 <ExternalLink href={site.repo}>viral-hook-launch</ExternalLink>
               </Fact>
             </dl>
-            <h3 className="mt-6 text-[16px] font-semibold">More films</h3>
+            <h3 className="mt-7 text-[17px] font-semibold tracking-[-0.02em]">More films</h3>
             <ul className="mt-3 grid grid-cols-2 gap-2.5">
               {similarTo(shown).map((v) => (
                 <li key={v.id}>
@@ -117,18 +136,20 @@ export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
                     type="button"
                     onClick={() => onOpen(v.id)}
                     className={cn(
-                      "group block w-full rounded-xl text-left transition-transform duration-150 ease-out active:scale-[0.97] motion-reduce:active:scale-100",
+                      "group block w-full rounded-[16px] bg-paper p-1.5 text-left shadow-outline",
+                      "transition-[transform,background-color,box-shadow] duration-150 ease-out hover:bg-paper-hover active:scale-[0.97] active:shadow-outline-pressed motion-reduce:active:scale-100",
                       focusRing,
                     )}
                   >
-                    <img
-                      src={v.posterUrl}
-                      alt=""
-                      loading="lazy"
-                      className="aspect-video w-full rounded-xl object-cover shadow-outline"
-                    />
-                    <span className="mt-1 block text-[13px] text-muted transition-colors duration-150 group-hover:text-ink">
-                      {v.product}
+                    <span className="relative block overflow-hidden rounded-[11px]">
+                      <img src={v.posterUrl} alt="" loading="lazy" className="aspect-video w-full object-cover" />
+                      <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-frame" />
+                    </span>
+                    <span className="flex items-baseline justify-between gap-2 px-1.5 pb-1 pt-2">
+                      <span className="truncate text-[14px] font-semibold tracking-[-0.02em]">{v.product}</span>
+                      {v.views !== null && (
+                        <span className="shrink-0 text-[12px] tabular-nums text-muted">{compact(v.views)}</span>
+                      )}
                     </span>
                   </button>
                 </li>

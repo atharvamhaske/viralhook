@@ -18,6 +18,7 @@ export function App() {
   const [filmId, setFilmId] = useState(() => new URLSearchParams(location.search).get("film"));
   const [query, setQuery] = useState("");
   const [sheet, setSheet] = useState<Sheet>(null);
+  const [slotSite, setSlotSite] = useState("");
   const film = videos.find((v) => v.id === filmId) ?? null;
 
   useEffect(() => {
@@ -38,7 +39,18 @@ export function App() {
     <Intro>
       <Navbar query={query} onQuery={setQuery} onSubmit={submit} onSponsor={sponsor} />
       <main>
-        <Gallery query={query} onQuery={setQuery} saved={saved} onSave={toggle} onOpen={setFilmId} onSubmit={submit} />
+        <Gallery
+          query={query}
+          onQuery={setQuery}
+          saved={saved}
+          onSave={toggle}
+          onOpen={setFilmId}
+          onSubmit={submit}
+          onSlot={(site) => {
+            setSlotSite(site);
+            sponsor();
+          }}
+        />
         <SponsorRow onSponsor={sponsor} />
         <Steps onSponsor={sponsor} />
       </main>
@@ -51,7 +63,7 @@ export function App() {
         onClose={() => setFilmId(null)}
       />
       <SubmitModal open={sheet === "submit"} onClose={() => setSheet(null)} />
-      <SponsorModal open={sheet === "sponsor"} onClose={() => setSheet(null)} />
+      <SponsorModal open={sheet === "sponsor"} site={slotSite} onClose={() => setSheet(null)} />
     </Intro>
   );
 }

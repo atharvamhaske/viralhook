@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1000">
+  <!-- The word is live text in Open Runde Semibold, tracking -4%. Convert to outlines before sending to print. -->
+  <path fill="#1C1C1E" d="M250 225H750V375L550 775H400L600 375H250Z" />
+  <path fill="#F4590B" d="M250 425L450 525L250 625Z" />
+  <text x="925" y="690" font-family="'Open Runde', system-ui, sans-serif" font-weight="600" font-size="520" letter-spacing="-21" fill="#1C1C1E">viralhook</text>
+</svg>

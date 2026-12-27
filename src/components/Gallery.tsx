@@ -17,9 +17,10 @@ type Props = {
   onSave: (id: string) => void;
   onOpen: (id: string) => void;
   onSubmit: () => void;
+  onSlot: (site: string) => void;
 };
 
-export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit }: Props) {
+export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit, onSlot }: Props) {
   const [filter, setFilter] = useState<Filter>("All");
   const [sort, setSort] = useState<Sort>("Latest");
   const wall = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit }: Pro
           "min-[1800px]:grid-cols-4": videos.length >= 7,
         })}
       >
-        <IntroTile onSubmit={onSubmit} />
+        <IntroTile onSubmit={onSubmit} onSlot={onSlot} />
         {shown.map((video, i) => (
           <Fragment key={video.id}>
             {sponsored && i === partnerAt && <PartnerCard index={i} sponsor={sponsored} />}

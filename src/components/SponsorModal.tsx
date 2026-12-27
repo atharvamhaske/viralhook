@@ -4,7 +4,7 @@ import { cn } from "../lib/utils";
 import { Arrow, ButtonLink } from "./Button";
 import { Dialog } from "./ui";
 
-export function SponsorModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function SponsorModal({ open, site, onClose }: { open: boolean; site?: string; onClose: () => void }) {
   const { contact, stats, statsNote, tiers } = sponsorship;
   const dm = (text: string) =>
     `https://x.com/messages/compose?recipient_id=${contact.xUserId}&text=${encodeURIComponent(text)}`;
@@ -67,7 +67,7 @@ export function SponsorModal({ open, onClose }: { open: boolean; onClose: () => 
                 <ButtonLink
                   variant={top ? "primary" : "secondary"}
                   size="xl"
-                  href={dm(`Hi, I want the ${tier.name} sponsor slot on viralhook.`)}
+                  href={dm(`Hi, I want the ${tier.name} sponsor slot on viralhook${site ? ` for ${site}` : ""}.`)}
                   target="_blank"
                   rel="noopener"
                   className="mt-auto w-full"

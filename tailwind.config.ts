@@ -27,8 +27,10 @@ export default {
         solid: "inset 0 1px 0.5px #ffffff99, inset 0 -1.5px 1px #c2410c73, 0 0 0 0.5px #c2410c, 0 1px 2px #7a2c0047",
         "solid-pressed": "inset 0 1.5px 2px #a8340080, 0 0 0 0.5px #c2410c",
         dark: "inset 0 1px 0.5px #ffffff4d, inset 0 -1px 1px #000000, 0 0 0 0.5px #000000, 0 1px 2px #00000059",
-        device: "inset 0 1px 1px #ffffff47, inset 0 -1.5px 1.5px #000000, 0 0 0 1px #000000, 0 2px 4px #0000003d, -8px 22px 30px -10px #0000005c",
-        plate: "inset 0 1px 0 #ffffff, inset 0 -1px 0.5px #0000001a, 0 0 0 0.5px #00000029, 0 2px 4px #00000014, -8px 22px 30px -12px #0000003d",
+        device:
+          "inset 0 1px 1px #ffffff47, inset 0 -1.5px 1.5px #000000, 0 0 0 1px #000000, 0 2px 4px #0000003d, -8px 22px 30px -10px #0000005c",
+        plate:
+          "inset 0 1px 0 #ffffff, inset 0 -1px 0.5px #0000001a, 0 0 0 0.5px #00000029, 0 2px 4px #00000014, -8px 22px 30px -12px #0000003d",
         well: "inset 0 1px 3px #00000080, inset 0 0 0 0.5px #000000, 0 0.5px 0 #ffffff29",
         track: "inset 0 1px 2px #00000014, inset 0 0 0 0.5px #0000001a, 0 1px 0 #ffffff",
         frame: "inset 0 0 0 0.5px #00000029",
@@ -39,9 +41,16 @@ export default {
         "in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
       },
       keyframes: {
+        sweep: {
+          from: { clipPath: "inset(0 100% 0 0 round 0.14em)" },
+          to: { clipPath: "inset(0 0 0 0 round 0.14em)" },
+        },
         rise: { from: { opacity: "0", transform: "translateY(8px)" }, to: { opacity: "1", transform: "none" } },
       },
-      animation: { rise: "rise 500ms cubic-bezier(0.23, 1, 0.32, 1) both" },
+      animation: {
+        sweep: "sweep 650ms cubic-bezier(0.77, 0, 0.175, 1) 700ms both",
+        rise: "rise 500ms cubic-bezier(0.23, 1, 0.32, 1) both",
+      },
     },
   },
   plugins: [plugin(({ addVariant }) => addVariant("starting", "@starting-style"))],

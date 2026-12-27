@@ -58,7 +58,9 @@ export function Segmented<T extends string>({
             aria-pressed={value === option}
             onClick={() => onChange(option)}
             className={cn(
-              fill ? "h-8 flex-auto px-1 text-[13px] sm:h-7 max-[359px]:px-0 max-[359px]:text-[12px] sm:flex-none sm:px-3 sm:text-[14px]" : "h-7 px-3 text-[14px]",
+              fill
+                ? "h-8 flex-auto px-1 text-[13px] sm:h-7 max-[359px]:px-0 max-[359px]:text-[12px] sm:flex-none sm:px-3 sm:text-[14px]"
+                : "h-7 px-3 text-[14px]",
               "relative shrink-0 whitespace-nowrap rounded-[9px] font-medium text-muted transition-colors duration-150 hover:text-ink aria-pressed:text-ink",
               focusRing,
               "focus-visible:-outline-offset-2",

@@ -14,7 +14,7 @@ npm run dev
 ## Add a video
 
 1. Put the film in `public/videos/<id>.mp4` (under 25 MB, the Cloudflare Pages limit) and a 16:9 still in `public/posters/<id>.jpg`.
-2. Add an entry to `src/data/videos.json`. "Submit your video" on the site writes one for you.
+2. Add an entry to `src/data/videos.json`. Submissions from the site arrive as an X DM or email with the post, product, site and category.
 3. Run `npm run build`. It names anything missing.
 
 | Field | Meaning |

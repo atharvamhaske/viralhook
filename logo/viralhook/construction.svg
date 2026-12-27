@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <!-- 1 u = 25 px. Mark lives inside 200..800 (24 u). Replace MASTER_ANGLE and the mark group. -->
+  <defs>
+    <pattern id="unit" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0 V25 H0" fill="none" stroke="#111" stroke-opacity="0.12" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#111" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1000" height="1000" fill="#F4F4F4" />
+  <rect width="1000" height="1000" fill="url(#unit)" />
+  <g id="guides" fill="none" stroke="#111" stroke-width="1">
+    <rect x="200" y="200" width="600" height="600" />
+    <line x1="500" y1="0" x2="500" y2="1000" />
+    <line x1="0" y1="500" x2="1000" y2="500" />
+    <!-- Master angle line through the centre: rotate by (MASTER_ANGLE - 90). -->
+    <line id="master-angle" x1="500" y1="-500" x2="500" y2="1500" transform="rotate(26.6 500 500)" />
+  </g>
+  <g id="mark" fill="#DADADA" stroke="#111" stroke-width="1.5">
+    <path d="M250 225H750V375L550 775H400L600 375H250Z" />
+    <path d="M250 425L450 525L250 625Z" />
+  </g>
+  <g id="anchors" fill="#0A0F5C">
+    <rect x="246" y="221" width="8" height="8" />
+    <rect x="746" y="221" width="8" height="8" />
+    <rect x="746" y="371" width="8" height="8" />
+    <rect x="546" y="771" width="8" height="8" />
+    <rect x="396" y="771" width="8" height="8" />
+    <rect x="596" y="371" width="8" height="8" />
+    <rect x="246" y="371" width="8" height="8" />
+    <rect x="246" y="421" width="8" height="8" />
+    <rect x="446" y="521" width="8" height="8" />
+    <rect x="246" y="621" width="8" height="8" />
+  </g>
+</svg>
