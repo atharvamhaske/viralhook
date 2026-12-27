@@ -37,7 +37,7 @@ export function Intro({ children }: { children: ReactNode }) {
       const turn = cards.length - 1 - i;
       const film = card.querySelector("[data-intro=frame]") ?? card;
       const [c, f] = [card.getBoundingClientRect(), film.getBoundingClientRect()];
-      const scale = Math.min(vw * (vw < 640 ? 0.78 : 0.4), 540) / f.width;
+      const scale = (vw < 640 ? vw * 0.78 : Math.min(vw * 0.6, (vh * 0.68 * 16) / 9)) / f.width;
       const x = vw / 2 - (c.left + c.width / 2) - scale * (f.left + f.width / 2 - c.left - c.width / 2);
       const y = vh / 2 - (c.top + c.height / 2) - scale * (f.top + f.height / 2 - c.top - c.height / 2);
       const centred = (by: number) => `translate(${x}px, ${y}px) scale(${scale * by})`;

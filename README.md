@@ -1,6 +1,15 @@
 # viralhook
 
-Gallery and landing page for [viral-hook-launch](https://github.com/atharvamhaske/viral-hook-launch), an agent skill that turns one website link into a 7-second launch video.
+**[viralhooklaunch.lol](https://viralhooklaunch.lol)** is the wall of real 7-second launch films made with [viral-hook-launch](https://github.com/atharvamhaske/viral-hook-launch), a free agent skill that turns one website link into a launch video.
+
+[![viralhook: One URL. Seven seconds.](public/og.png)](https://viralhooklaunch.lol)
+
+- Every film loops on the wall and links to its maker's original post on X.
+- Filter by category, sort by views, search with Cmd/Ctrl+K, and save films in your browser.
+- Sponsors lead the wall and are shown by tier.
+- Static site: React, Vite, TypeScript and Tailwind. No backend, no cookies, no analytics.
+
+Films belong to their makers. To get yours on the wall, post it on X, tag [@AtharvaXDevs](https://x.com/AtharvaXDevs) and press Submit on the site.
 
 ## Run
 

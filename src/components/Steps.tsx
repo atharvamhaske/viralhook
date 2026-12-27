@@ -19,18 +19,18 @@ function Step({
   children?: ReactNode;
 }) {
   return (
-    <li className="rounded-[18px] bg-paper p-4 shadow-outline sm:p-5">
+    <li className="rounded-[10px] bg-paper p-4 shadow-lift sm:p-5">
       <div className="flex items-center gap-3">
         <span
           aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold tabular-nums text-paper shadow-dark"
+          className="grid size-7 shrink-0 place-items-center rounded-[7px] bg-ink text-[13px] font-semibold tabular-nums text-paper shadow-dark"
         >
           {n}
         </span>
         <h3 className="grow text-[17px] font-semibold tracking-[-0.02em]">{title}</h3>
         <CopyButton variant="secondary" size="sm" text={text} label="Copy" aria-label={label} />
       </div>
-      <p className="mt-3.5 break-words rounded-[12px] bg-tile px-3.5 py-3 font-mono text-[13px] leading-[1.55] tracking-[-0.02em] shadow-track">
+      <p className="mt-3.5 break-words rounded-[7px] bg-tile px-3.5 py-3 font-mono text-[13px] leading-[1.55] tracking-[-0.02em] shadow-track">
         {n === 1 && <span className="text-brand">$ </span>}
         {text}
       </p>
@@ -61,7 +61,7 @@ export function Steps({ onSponsor }: { onSponsor: () => void }) {
             </Button>
           </div>
         </div>
-        <ol className="grid gap-3 rounded-[26px] bg-tile p-3 shadow-track">
+        <ol className="grid w-full max-w-[560px] gap-4 justify-self-center lg:justify-self-end">
           <Step n={1} title="Install the skill" text={site.install} label="Copy the install command" />
           <Step n={2} title="Give your agent a link" text={site.prompt} label="Copy the prompt">
             Post the film, tag{" "}

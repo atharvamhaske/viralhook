@@ -33,6 +33,7 @@ export default {
           "inset 0 1px 0 #ffffff, inset 0 -1px 0.5px #0000001a, 0 0 0 0.5px #00000029, 0 2px 4px #00000014, -8px 22px 30px -12px #0000003d",
         well: "inset 0 1px 3px #00000080, inset 0 0 0 0.5px #000000, 0 0.5px 0 #ffffff29",
         track: "inset 0 1px 2px #00000014, inset 0 0 0 0.5px #0000001a, 0 1px 0 #ffffff",
+        lift: "inset 0 1px 0 #ffffff, inset 0 -1px 0.5px #0000001f, 0 0 0 0.5px #00000038, 0 1px 1px #00000024, 0 6px 10px -4px #00000029, 0 22px 32px -14px #0000004d",
         frame: "inset 0 0 0 0.5px #00000029",
         sheet: "0 0 0 0.5px #0000001f, 0 2px 6px #0000000f, 0 32px 80px -20px #00000047",
       },
