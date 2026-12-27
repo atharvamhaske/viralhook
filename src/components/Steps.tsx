@@ -1,77 +1,77 @@
-import { Check, Copy } from "lucide-react";
+import type { ReactNode } from "react";
 import { site } from "../data";
-import { useCopy } from "../lib/hooks";
 import { cn } from "../lib/utils";
-import { focusRing, Swap } from "./Button";
-import { ExternalLink, gutter, h2 } from "./ui";
+import { Arrow, Button, CopyButton } from "./Button";
+import { StarButton } from "./StarButton";
+import { ExternalLink, gutter } from "./ui";
 
-function Knob({ text, label }: { text: string; label: string }) {
-  const { copied, copy } = useCopy(text);
+function Step({
+  n,
+  title,
+  text,
+  label,
+  children,
+}: {
+  n: number;
+  title: string;
+  text: string;
+  label: string;
+  children?: ReactNode;
+}) {
   return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={copy}
-      className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white shadow-solid",
-        "transition-[transform,background-color,box-shadow] duration-150 ease-out hover:bg-brand-hover active:scale-[0.94] active:shadow-solid-pressed motion-reduce:active:scale-100",
-        focusRing,
-      )}
-    >
-      <Swap
-        on={copied}
-        from={<Copy aria-hidden className="size-[18px]" />}
-        to={<Check aria-hidden className="size-[18px]" strokeWidth={2.5} />}
-      />
-      <span role="status" className="sr-only">
-        {copied ? "Copied to clipboard" : ""}
-      </span>
-    </button>
+    <li className="rounded-[18px] bg-paper p-4 shadow-outline sm:p-5">
+      <div className="flex items-center gap-3">
+        <span
+          aria-hidden
+          className="grid size-7 shrink-0 place-items-center rounded-full bg-ink text-[13px] font-semibold tabular-nums text-paper shadow-dark"
+        >
+          {n}
+        </span>
+        <h3 className="grow text-[17px] font-semibold tracking-[-0.02em]">{title}</h3>
+        <CopyButton variant="secondary" size="sm" text={text} label="Copy" aria-label={label} />
+      </div>
+      <p className="mt-3.5 break-words rounded-[12px] bg-tile px-3.5 py-3 font-mono text-[13px] leading-[1.55] tracking-[-0.02em] shadow-track">
+        {n === 1 && <span className="text-brand">$ </span>}
+        {text}
+      </p>
+      {children && <p className="mt-3 text-[14px] leading-[1.5] text-muted">{children}</p>}
+    </li>
   );
 }
 
-const stage = "grid min-h-[200px] place-items-center rounded-[20px] bg-tile px-4 py-10 sm:min-h-[240px]";
-const command = "min-w-0 grow break-words font-mono text-[13px] leading-[1.5] tracking-[-0.02em]";
-
-export function Steps() {
+export function Steps({ onSponsor }: { onSponsor: () => void }) {
   return (
-    <section data-intro="fade" id="make" aria-labelledby="make-title" className={cn("pb-16", gutter)}>
-      <h2 id="make-title" className={h2}>
-        Make yours in 2 steps
-      </h2>
-      <ol className="mt-5 grid gap-x-4 gap-y-8 lg:grid-cols-2">
-        <li>
-          <div className={stage}>
-            <div className="flex w-full max-w-[500px] items-center gap-2.5 rounded-[26px] bg-ink p-2 text-paper shadow-device">
-              <p className={cn(command, "flex min-h-11 items-center rounded-[18px] bg-stage px-4 py-2 shadow-well")}>
-                <span>
-                  <span className="text-brand">$</span> {site.install}
-                </span>
-              </p>
-              <Knob text={site.install} label="Copy the install command" />
-            </div>
+    <section data-intro="fade" id="make" aria-labelledby="make-title" className={cn("pb-20", gutter)}>
+      <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div>
+          <h2 id="make-title" className="text-[clamp(34px,4vw,60px)] font-semibold leading-[1.02] tracking-[-0.045em]">
+            Your link in.
+            <br />
+            <span className="text-brand">Your launch film out.</span>
+          </h2>
+          <p className="mt-4 max-w-[460px] text-[17px] leading-[1.5] text-muted">
+            Install the skill once, then hand your agent a URL. It reads your brand and renders a 7-second film you can
+            post the same day. Free and open source.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <StarButton size="xl" label="Star on GitHub" />
+            <Button variant="primary" size="xl" onClick={onSponsor}>
+              Get a sponsor slot
+              <Arrow />
+            </Button>
           </div>
-          <h3 className="mt-3 px-0.5 text-[15px] font-semibold tracking-[-0.02em]">1. Install the skill</h3>
-          <p className="mt-0.5 px-0.5 text-[14px] text-muted">Run it once in your project.</p>
-        </li>
-        <li>
-          <div className={stage}>
-            <div className="flex w-full max-w-[500px] items-center gap-2.5 rounded-[26px] bg-paper p-2 pl-5 shadow-plate">
-              <p className={command}>{site.prompt}</p>
-              <Knob text={site.prompt} label="Copy the prompt" />
-            </div>
-          </div>
-          <h3 className="mt-3 px-0.5 text-[15px] font-semibold tracking-[-0.02em]">2. Give your agent a link</h3>
-          <p className="mt-0.5 px-0.5 text-[14px] text-muted">
-            You get a 7-second film. Post it and tag{" "}
+        </div>
+        <ol className="grid gap-3 rounded-[26px] bg-tile p-3 shadow-track">
+          <Step n={1} title="Install the skill" text={site.install} label="Copy the install command" />
+          <Step n={2} title="Give your agent a link" text={site.prompt} label="Copy the prompt">
+            Post the film, tag{" "}
             <ExternalLink href={site.x} className="font-medium text-ink">
               @{site.xHandle}
-            </ExternalLink>
-            , and mention that the opening flashes.
-          </p>
-        </li>
-      </ol>
+            </ExternalLink>{" "}
+            and mention that the opening flashes.
+          </Step>
+        </ol>
+      </div>
     </section>
   );
 }

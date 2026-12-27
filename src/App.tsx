@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { Closing } from "./components/Closing";
 import { Footer } from "./components/Footer";
 import { Gallery } from "./components/Gallery";
 import { Intro } from "./components/Intro";
@@ -41,8 +40,7 @@ export function App() {
       <main>
         <Gallery query={query} onQuery={setQuery} saved={saved} onSave={toggle} onOpen={setFilmId} onSubmit={submit} />
         <SponsorRow onSponsor={sponsor} />
-        <Steps />
-        <Closing onSponsor={sponsor} />
+        <Steps onSponsor={sponsor} />
       </main>
       <Footer onSubmit={submit} onSponsor={sponsor} />
       <VideoModal

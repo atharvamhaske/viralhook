@@ -29,9 +29,8 @@ A full-width, minimal showcase of real 7-second launch films made with the open-
 2. **Wall**: a recessed filter track (All, categories, Saved) and a sort track (Latest, Most viewed). The headline "One URL. Seven seconds." is the first grid tile, with Copy install command, Star and Submit a video. Then the films, three across on desktop.
 3. **Film card**: the film loops silently while on screen, each card starting about 140ms after the one before; the poster is a clean logo frame. Category chip bottom left, views chip bottom right. On hover the card gets a soft tile behind it, and Copy prompt and Save appear top right. Below: creator avatar, product name linking to the product, handle, and a round button to the X post. Sponsor films lead the wall with an orange Sponsor badge.
 4. **Sponsors**: one raised badge per sponsor (logo, name, tier, one line), linked to their site with a followed link. Under it, three tier buttons (Diamond, Gold, Silver) that open the sponsor sheet with reach numbers, perks and contact.
-5. **Make yours in 2 steps**: the install command on a dark device-style plate and the prompt on a light one, each with a round orange copy knob.
-6. **Closing panel** (dark): "Star it. Or own the top slot." with Star on GitHub (with count) and Get a sponsor slot.
-7. **Footer**: wordmark, Submit, Sponsor, GitHub, X, licence.
+5. **Make yours**: a two-column block. Left: the headline "Your link in. Your launch film out.", one paragraph, Star on GitHub (with count) and Get a sponsor slot. Right: a recessed panel holding two raised step cards, each with a number, a title, a Copy button and the command in a recessed mono well.
+6. **Footer**: wordmark, one line, Copy install command and the star button; link columns for Wall, Skill and Sponsors; a credit line; and the wordmark set very large and cropped at the bottom edge.
 
 ## Intro
 
