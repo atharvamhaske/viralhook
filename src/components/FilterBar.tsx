@@ -19,6 +19,7 @@ export function FilterBar({ filter, onFilter, sort, onSort, savedCount }: Props)
     <div data-intro="fade" className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-center sm:justify-between">
       <Segmented
         label="Filter films"
+        fill
         options={filters}
         value={filter}
         onChange={onFilter}

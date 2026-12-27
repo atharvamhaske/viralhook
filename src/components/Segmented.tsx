@@ -9,6 +9,7 @@ export function Segmented<T extends string>({
   value,
   onChange,
   render,
+  fill,
   className,
 }: {
   label: string;
@@ -16,6 +17,8 @@ export function Segmented<T extends string>({
   value: T;
   onChange: (value: T) => void;
   render?: (option: T) => ReactNode;
+  /** On small screens, spread the choices across the full width on one row. */
+  fill?: boolean;
   className?: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
@@ -34,8 +37,13 @@ export function Segmented<T extends string>({
   }, [value]);
 
   return (
-    <div className={cn("max-w-full rounded-[12px] bg-tile shadow-track", className)}>
-      <div ref={track} role="group" aria-label={label} className="relative flex flex-wrap gap-0.5 p-[3px]">
+    <div className={cn("max-w-full rounded-[12px] bg-tile shadow-track", { "w-full sm:w-auto": fill }, className)}>
+      <div
+        ref={track}
+        role="group"
+        aria-label={label}
+        className={cn("relative flex gap-0.5 p-[3px]", fill ? "sm:flex-wrap" : "flex-wrap")}
+      >
         <span
           aria-hidden
           style={{ transform: `translate(${thumb.x}px, ${thumb.y}px)`, width: thumb.width, height: thumb.height }}
@@ -50,7 +58,8 @@ export function Segmented<T extends string>({
             aria-pressed={value === option}
             onClick={() => onChange(option)}
             className={cn(
-              "relative h-7 shrink-0 rounded-[9px] px-3 text-[14px] font-medium text-muted transition-colors duration-150 hover:text-ink aria-pressed:text-ink",
+              fill ? "h-8 flex-auto px-1 text-[13px] sm:h-7 max-[359px]:px-0 max-[359px]:text-[12px] sm:flex-none sm:px-3 sm:text-[14px]" : "h-7 px-3 text-[14px]",
+              "relative shrink-0 whitespace-nowrap rounded-[9px] font-medium text-muted transition-colors duration-150 hover:text-ink aria-pressed:text-ink",
               focusRing,
               "focus-visible:-outline-offset-2",
             )}
