@@ -38,7 +38,7 @@ export type Sponsor = {
 };
 
 type Sponsors = {
-  contact: { xHandle: string; email: string };
+  contact: { xHandle: string; xUserId: string; email: string };
   stats: { label: string; value: string }[];
   statsNote: string;
   tiers: { id: TierId; name: string; headline: string; price: string | null; perks: string[] }[];

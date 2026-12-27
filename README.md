@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-`npm run build` checks the data, type-checks and writes `dist/`. On Cloudflare Pages, use that as the build command and `dist` as the output folder.
+`npm run build` checks the data, type-checks and writes `dist/`. `npm run deploy` builds and publishes to https://viralhooklaunch.lol with wrangler (see `wrangler.jsonc`).
 
 ## Add a video
 
@@ -38,7 +38,7 @@ ffmpeg -ss 2.4 -i film.mp4 -an -vf "fps=30,scale=800:-2" -crf 25 -pix_fmt yuv420
 <a href="https://trymeadows.site"><img src="public/sponsors/meadows.png" alt="Meadows" height="56"></a>
 
 - [gofunc](https://gofunc.xyz) (Diamond): see your goroutines. A Go execution trace viewer in the browser.
-- [Meadows](https://trymeadows.site) (Gold): custom folder icons and folder pets for Mac.
+- [Meadows](https://trymeadows.site) (Diamond): custom folder icons and folder pets for Mac.
 
 Sponsors lead the wall, appear on the landing page and are listed here. To sponsor, open the site and press Sponsor, or DM [@AtharvaXDevs](https://x.com/AtharvaXDevs).
 

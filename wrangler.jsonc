@@ -1,0 +1,10 @@
+{
+  "name": "viralhook",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "viralhooklaunch.lol/*", "zone_name": "viralhooklaunch.lol" },
+    { "pattern": "www.viralhooklaunch.lol/*", "zone_name": "viralhooklaunch.lol" }
+  ]
+}

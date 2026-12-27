@@ -1,84 +1,86 @@
-import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { sponsorship } from "../data";
+import { Plus } from "lucide-react";
+import { sponsorship, type TierId } from "../data";
 import { cn } from "../lib/utils";
-import { focusRing } from "./Button";
-import { TierBadge } from "./TierBadge";
+import { Arrow, Button, focusRing } from "./Button";
 import { gutter, h2 } from "./ui";
 
-const raised =
-  "bg-paper shadow-outline transition-[transform,background-color,box-shadow] duration-150 ease-out hover:bg-paper-hover active:scale-[0.985] active:shadow-outline-pressed motion-reduce:active:scale-100";
+/** The tier is shown by size alone: the higher the tier, the larger the plate and the logo. */
+const sizes: Record<TierId, { plate: string; logo: string; name: string }> = {
+  diamond: { plate: "h-28 w-full sm:w-[380px]", logo: "size-12", name: "text-[26px]" },
+  gold: { plate: "h-[88px] w-full sm:w-[280px]", logo: "size-9", name: "text-[20px]" },
+  silver: { plate: "h-16 w-full sm:w-[200px]", logo: "size-6", name: "text-[15px]" },
+};
+const press =
+  "transition-[transform,background-color,box-shadow,color] duration-150 ease-out active:scale-[0.985] motion-reduce:active:scale-100";
 
 export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
   const { sponsors, tiers } = sponsorship;
   return (
     <section data-intro="fade" aria-labelledby="sponsors-title" className={cn("pb-16", gutter)}>
-      {sponsors.length > 0 && (
-        <>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
           <h2 id="sponsors-title" className={h2}>
             Sponsors
           </h2>
-          <ul className="mb-12 mt-5 grid gap-3 md:grid-cols-2 md:gap-4">
-            {sponsors.map((s) => (
-              <li key={s.name}>
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener"
-                  className={cn("group flex items-center gap-4 rounded-[20px] p-4 pr-5", raised, focusRing)}
-                >
-                  <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-tile shadow-track">
-                    {s.logoUrl && (
-                      <img src={s.logoUrl} alt="" width={36} height={36} className="size-9 object-contain" />
+          <p className="mt-1 text-[15px] text-muted">They keep the skill free. Their films lead the wall.</p>
+        </div>
+        <Button variant="secondary" onClick={onSponsor}>
+          Become a sponsor
+          <Arrow />
+        </Button>
+      </div>
+      <div className="mt-5 grid gap-7 rounded-[24px] bg-tile px-4 py-8 sm:px-8">
+        {tiers.map((tier) => {
+          const size = sizes[tier.id];
+          return (
+            <div key={tier.id}>
+              <h3 className="text-center text-[12px] font-semibold uppercase tracking-[0.14em] text-faint">
+                {tier.name}
+              </h3>
+              <ul className="mt-3 flex flex-wrap justify-center gap-3">
+                {sponsors
+                  .filter((s) => s.tier === tier.id)
+                  .map((s) => (
+                    <li key={s.name} className="w-full sm:w-auto">
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener"
+                        title={s.tagline}
+                        className={cn(
+                          "flex items-center justify-center gap-3 rounded-[18px] bg-paper font-semibold tracking-[-0.03em] shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
+                          size.plate,
+                          size.name,
+                          press,
+                          focusRing,
+                        )}
+                      >
+                        {s.logoUrl && <img src={s.logoUrl} alt="" className={cn("object-contain", size.logo)} />}
+                        {s.name}
+                      </a>
+                    </li>
+                  ))}
+                <li className="w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={onSponsor}
+                    className={cn(
+                      "flex items-center justify-center gap-1.5 rounded-[18px] text-[14px] font-medium text-muted shadow-track hover:bg-tile-hover hover:text-ink",
+                      size.plate,
+                      press,
+                      focusRing,
                     )}
-                  </span>
-                  <span className="min-w-0 grow">
-                    <span className="flex items-center gap-2">
-                      <span className="text-[17px] font-semibold tracking-[-0.02em]">{s.name}</span>
-                      <span className="rounded-full bg-tile px-2 py-0.5 text-[12px] font-medium capitalize text-muted shadow-track">
-                        {s.tier}
-                      </span>
-                    </span>
-                    <span className="mt-0.5 block text-[14px] leading-[1.45] text-muted">{s.tagline}</span>
-                  </span>
-                  <ArrowUpRight
-                    aria-hidden
-                    className="size-4 shrink-0 text-faint transition-transform duration-150 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      <h2 id={sponsors.length > 0 ? undefined : "sponsors-title"} className={h2}>
-        Put your launch in front of builders
-      </h2>
-      <p className="mt-1 text-[15px] text-muted">Three ways to sponsor the wall and the GitHub repo.</p>
-      <ul className="mt-5 grid gap-3 md:grid-cols-3 md:gap-4">
-        {tiers.map((tier) => (
-          <li key={tier.id}>
-            <button
-              type="button"
-              onClick={onSponsor}
-              className={cn(
-                "group flex w-full items-center gap-3.5 rounded-[18px] p-3.5 pr-4 text-left",
-                raised,
-                focusRing,
-              )}
-            >
-              <TierBadge tier={tier.id} />
-              <span className="min-w-0 grow">
-                <span className="block text-[15px] font-semibold tracking-[-0.02em]">{tier.name}</span>
-                <span className="block truncate text-[14px] text-muted">{tier.headline}</span>
-              </span>
-              <ChevronRight
-                aria-hidden
-                className="size-4 shrink-0 text-faint transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
-              />
-            </button>
-          </li>
-        ))}
-      </ul>
+                  >
+                    <Plus aria-hidden className="size-4" />
+                    Your logo here
+                    <span className="sr-only">, {tier.name} sponsor</span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+          );
+        })}
+      </div>
     </section>
   );
 }

@@ -28,31 +28,41 @@ export function Intro({ children }: { children: ReactNode }) {
     if (!playing || !page.current) return;
     window.scrollTo(0, 0);
     const [vw, vh] = [document.documentElement.clientWidth, window.innerHeight];
-    const cards = [...page.current.querySelectorAll<HTMLElement>("[data-intro=film]")].filter(
-      (card) => card.getBoundingClientRect().top < vh,
-    );
+    const cards = [...page.current.querySelectorAll<HTMLElement>("[data-intro=film]")].slice(0, 8);
     const flyAt = cards.length * STEP + HOLD;
     const total = flyAt + FLY + cards.length * STAGGER;
 
+    // The first film lands last, so it ends on top of the pile.
     const flights = cards.map((card, i) => {
+      const turn = cards.length - 1 - i;
       const film = card.querySelector("[data-intro=frame]") ?? card;
       const [c, f] = [card.getBoundingClientRect(), film.getBoundingClientRect()];
-      const scale = Math.min(vw * (vw < 640 ? 0.72 : 0.4), 540) / f.width;
+      const scale = Math.min(vw * (vw < 640 ? 0.78 : 0.4), 540) / f.width;
       const x = vw / 2 - (c.left + c.width / 2) - scale * (f.left + f.width / 2 - c.left - c.width / 2);
       const y = vh / 2 - (c.top + c.height / 2) - scale * (f.top + f.height / 2 - c.top - c.height / 2);
       const centred = (by: number) => `translate(${x}px, ${y}px) scale(${scale * by})`;
-      card.style.zIndex = String(10 + i);
-      return card.animate(
-        [
-          { opacity: 0, transform: centred(0.94) },
-          { opacity: 0, transform: centred(0.94), offset: (i * STEP) / total, easing: OUT },
-          { opacity: 1, transform: centred(1), offset: (i * STEP + 180) / total },
-          { opacity: 1, transform: centred(1), offset: (flyAt + i * STAGGER) / total, easing: IN_OUT },
-          { opacity: 1, transform: "none", offset: (flyAt + i * STAGGER + FLY) / total },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: total, fill: "both" },
-      );
+      const leaves = (flyAt + i * STAGGER) / total;
+      card.style.zIndex = String(10 + turn);
+      const lands = [
+        { opacity: 0, transform: centred(0.94) },
+        { opacity: 0, transform: centred(0.94), offset: (turn * STEP) / total, easing: OUT },
+        { opacity: 1, transform: centred(1), offset: (turn * STEP + 180) / total },
+      ];
+      // A film whose place is below the screen fades out of the pile instead of flying off the edge.
+      const settles =
+        c.top < vh
+          ? [
+              { opacity: 1, transform: centred(1), offset: leaves, easing: IN_OUT },
+              { opacity: 1, transform: "none", offset: leaves + FLY / total },
+              { opacity: 1, transform: "none" },
+            ]
+          : [
+              { opacity: 1, transform: centred(1), offset: flyAt / total, easing: OUT },
+              { opacity: 0, transform: centred(0.96), offset: (flyAt + 260) / total },
+              { opacity: 0, transform: "none", offset: (flyAt + 261) / total },
+              { opacity: 1, transform: "none" },
+            ];
+      return card.animate([...lands, ...settles], { duration: total, fill: "both" });
     });
     const fades = [...page.current.querySelectorAll("[data-intro=fade]")].map((el) =>
       el.animate([{ opacity: 0 }, { opacity: 1 }], { delay: flyAt + 320, duration: 500, easing: OUT, fill: "both" }),

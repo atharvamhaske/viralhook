@@ -1,7 +1,8 @@
 {
   "contact": {
     "xHandle": "AtharvaXDevs",
-    "email": "hello@trymeadows.site"
+    "email": "hello@trymeadows.site",
+    "xUserId": "1500688074870644736"
   },
   "stats": [
     {
@@ -63,7 +64,7 @@
       "videoId": "gofunc"
     },
     {
-      "tier": "gold",
+      "tier": "diamond",
       "name": "Meadows",
       "tagline": "Custom folder icons and folder pets for Mac.",
       "url": "https://trymeadows.site",

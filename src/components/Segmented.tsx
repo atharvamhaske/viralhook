@@ -19,12 +19,13 @@ export function Segmented<T extends string>({
   className?: string;
 }) {
   const track = useRef<HTMLDivElement>(null);
-  const [thumb, setThumb] = useState({ x: 0, width: 0 });
+  const [thumb, setThumb] = useState({ x: 0, y: 0, width: 0, height: 0 });
 
   useLayoutEffect(() => {
     const measure = () => {
       const chosen = track.current?.querySelector<HTMLElement>("[aria-pressed=true]");
-      if (chosen) setThumb({ x: chosen.offsetLeft, width: chosen.offsetWidth });
+      if (chosen)
+        setThumb({ x: chosen.offsetLeft, y: chosen.offsetTop, width: chosen.offsetWidth, height: chosen.offsetHeight });
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -33,15 +34,13 @@ export function Segmented<T extends string>({
   }, [value]);
 
   return (
-    <div
-      className={cn("max-w-full overflow-x-auto rounded-[12px] bg-tile shadow-track [scrollbar-width:none]", className)}
-    >
-      <div ref={track} role="group" aria-label={label} className="relative flex w-max gap-0.5 p-[3px]">
+    <div className={cn("max-w-full rounded-[12px] bg-tile shadow-track", className)}>
+      <div ref={track} role="group" aria-label={label} className="relative flex flex-wrap gap-0.5 p-[3px]">
         <span
           aria-hidden
-          style={{ transform: `translateX(${thumb.x}px)`, width: thumb.width }}
-          className={cn("absolute inset-y-[3px] left-0 rounded-[9px] bg-paper shadow-outline", {
-            "transition-[transform,width] duration-200 ease-out motion-reduce:transition-none": thumb.width > 0,
+          style={{ transform: `translate(${thumb.x}px, ${thumb.y}px)`, width: thumb.width, height: thumb.height }}
+          className={cn("absolute left-0 top-0 rounded-[9px] bg-paper shadow-outline", {
+            "transition-[transform,width,height] duration-200 ease-out motion-reduce:transition-none": thumb.width > 0,
           })}
         />
         {options.map((option) => (

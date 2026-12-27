@@ -1,68 +1,99 @@
 import { Check } from "lucide-react";
 import { sponsorship } from "../data";
-import { ButtonLink } from "./Button";
-import { TierBadge } from "./TierBadge";
+import { cn } from "../lib/utils";
+import { Arrow, ButtonLink } from "./Button";
 import { Dialog } from "./ui";
 
 export function SponsorModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { contact, stats, statsNote, tiers } = sponsorship;
-  const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+  const dm = (text: string) =>
+    `https://x.com/messages/compose?recipient_id=${contact.xUserId}&text=${encodeURIComponent(text)}`;
   return (
     <Dialog open={open} onClose={onClose} label="Sponsor viralhook" className="max-w-[1080px]">
-      <div className="max-h-[calc(100dvh-26px)] overflow-y-auto p-6 sm:p-10">
+      <div className="max-h-[calc(100dvh-26px)] overflow-y-auto p-5 sm:p-10">
         <h2 className="pr-8 text-[32px] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[42px]">
-          Sponsor viralhook
+          Put your launch <span className="text-brand">first on the wall</span>
         </h2>
-        <p className="mt-3 max-w-[520px] text-[17px] leading-[1.6] text-muted">
-          Get your product in front of builders and founders the week they launch.
+        <p className="mt-3 max-w-[560px] text-[17px] leading-[1.6] text-muted">
+          Builders come here the week they ship. Sponsors lead the wall, sit on this page and are named in the GitHub
+          README.
         </p>
-        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
+        <dl className="mt-7 grid gap-2.5 sm:grid-cols-3">
           {stats.map((s) => (
-            <div key={s.label} className="flex flex-col-reverse">
-              <dt className="text-[15px] text-muted">{s.label}</dt>
-              <dd className="text-[32px] font-semibold leading-[1.2] tabular-nums tracking-[-0.03em]">{s.value}</dd>
+            <div key={s.label} className="flex flex-col-reverse rounded-[16px] bg-tile px-5 py-4 shadow-track">
+              <dt className="text-[14px] text-muted">{s.label}</dt>
+              <dd className="text-[30px] font-semibold leading-[1.2] tabular-nums tracking-[-0.03em]">{s.value}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-2 text-[13px] text-faint">{statsNote}</p>
-        <ul className="mt-8 grid gap-3 md:grid-cols-3">
-          {tiers.map((tier, i) => (
-            <li key={tier.id} className="flex flex-col rounded-[20px] bg-paper p-6 shadow-outline">
-              <TierBadge tier={tier.id} />
-              <h3 className="mt-4 text-[22px] font-semibold tracking-[-0.03em]">{tier.name}</h3>
-              <p className="mt-0.5 text-[15px] text-muted">{tier.price ?? "Ask for price"}</p>
-              <ul className="mb-7 mt-5 grid gap-2.5 text-[15px] leading-[1.45]">
-                {tier.perks.map((perk) => (
-                  <li key={perk} className="flex gap-2.5">
-                    <Check aria-hidden className="mt-[3px] size-4 shrink-0 text-faint" />
-                    {perk}
-                  </li>
-                ))}
-              </ul>
-              <ButtonLink
-                variant={i === 0 ? "primary" : "secondary"}
-                size="sm"
-                href={mail(`${tier.name} sponsor for viralhook`)}
-                className="mt-auto h-10"
+        <ul className="mt-7 grid gap-3 md:grid-cols-3">
+          {tiers.map((tier, i) => {
+            const top = i === 0;
+            return (
+              <li
+                key={tier.id}
+                className={cn("relative flex flex-col rounded-[22px] p-6", {
+                  "bg-ink text-paper shadow-device": top,
+                  "bg-paper shadow-outline": !top,
+                })}
               >
-                Sponsor as {tier.name}
-              </ButtonLink>
-            </li>
-          ))}
+                {top && (
+                  <span className="absolute right-5 top-5 rounded-full bg-brand px-2.5 py-1 text-[12px] font-semibold text-white shadow-solid">
+                    Most seen
+                  </span>
+                )}
+                <h3 className="text-[15px] font-semibold uppercase tracking-[0.1em]">{tier.name}</h3>
+                <p className="mt-3 text-[30px] font-semibold leading-[1.1] tracking-[-0.035em]">{tier.headline}</p>
+                <p className={cn("mt-1.5 text-[15px]", top ? "text-paper/65" : "text-muted")}>
+                  {tier.price ?? "Price on request"}
+                </p>
+                <ul className="mb-7 mt-6 grid gap-3 text-[16px] leading-[1.4]">
+                  {tier.perks.map((perk) => (
+                    <li key={perk} className="flex gap-3">
+                      <span
+                        aria-hidden
+                        className={cn("mt-px grid size-5 shrink-0 place-items-center rounded-full", {
+                          "bg-brand text-white shadow-solid": top,
+                          "bg-ink text-paper shadow-dark": !top,
+                        })}
+                      >
+                        <Check className="size-3" strokeWidth={3.5} />
+                      </span>
+                      {perk}
+                    </li>
+                  ))}
+                </ul>
+                <ButtonLink
+                  variant={top ? "primary" : "secondary"}
+                  size="xl"
+                  href={dm(`Hi, I want the ${tier.name} sponsor slot on viralhook.`)}
+                  target="_blank"
+                  rel="noopener"
+                  className="mt-auto w-full"
+                >
+                  DM on X for {tier.name}
+                  <Arrow />
+                </ButtonLink>
+              </li>
+            );
+          })}
         </ul>
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[15px] text-muted">Questions, or something custom?</p>
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[15px] text-muted">Want something custom? Ask.</p>
           <div className="flex gap-2.5">
             <ButtonLink
               variant="secondary"
-              size="sm"
-              href={`https://x.com/${contact.xHandle}`}
+              href={dm("Hi, a question about sponsoring viralhook.")}
               target="_blank"
               rel="noopener"
             >
-              DM on X
+              DM @{contact.xHandle}
             </ButtonLink>
-            <ButtonLink variant="secondary" size="sm" href={mail("Sponsoring viralhook")}>
+            <ButtonLink
+              variant="secondary"
+              href={`mailto:${contact.email}?subject=${encodeURIComponent("Sponsoring viralhook")}`}
+            >
               Email
             </ButtonLink>
           </div>
