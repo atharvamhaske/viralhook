@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
   <rect width="1000" height="1000" fill="#000000" />
-  <g id="burst"><path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="70" stroke-linejoin="round" d="M500.0 110.0L630.2 229.7L804.9 256.8L792.5 433.2L880.2 586.8L734.5 687.0L669.2 851.4L500.0 800.0L330.8 851.4L265.5 687.0L119.8 586.8L207.5 433.2L195.1 256.8L369.8 229.7Z" /></g>
-  <g id="play"><path fill="#000000" stroke="#000000" stroke-width="40" stroke-linejoin="round" d="M405 365L650 500L405 635Z" /></g>
+  <g transform="translate(-25 25)">
+    <g id="rise"><path fill="#FFFFFF" d="M650 150H900L575 800H425L400 750L525 500L500 450Z" /></g>
+    <g id="fold"><path fill="#FFFFFF" d="M150 250H400L525 500L400 750Z" /></g>
+  </g>
 </svg>

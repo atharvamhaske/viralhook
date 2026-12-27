@@ -3,22 +3,22 @@
 - Name: viralhook (lowercase, one word).
 - Definition: a wall of 7-second launch films made with the viral-hook-launch agent skill.
 - Promise: one link in, a launch film out.
-- Keywords: energy, play, bold.
+- Keywords: speed, bold, energy.
 - Lives in: site header, favicon, GitHub README, OG image. Must read at 16 px.
 
 ## Concepts
 
-1. `burst + play` -> a seven-point burst with a play triangle. **Chosen.**
-2. `V initial + cut` -> a V split into two blades on one angle.
-3. `h initial + hook` -> a stem with the arch of the h drawn as a separate hook.
+1. `V initial + fold` -> one ribbon folded into a V, the far arm rising higher. **Chosen.**
+2. `V initial + facet` -> a symmetric V split into a light and a dark face.
+3. `burst + play` -> a seven-point burst with a play triangle.
 
-## Rules
+## Grid rules
 
-- Canvas 1000 x 1000, centre 500, 500.
-- Two radii from one centre: 390 for the points, 300 for the valleys. Seven points, one upright.
-- One corner radius, 35, on every point and valley. The play triangle uses 20.
-- Two shapes, flat fills, no gradient.
+- Canvas 1000 x 1000, 1 u = 25 px, every point on the grid.
+- Master angle 63.4 degrees (2:1 slope) and its mirror. No other angle, no curves.
+- Arm width 10 u. The rising arm starts 4 u above the short one.
+- Two flat fills: brand orange for the fold in front, deep orange for the arm behind.
 
 ## Story
 
-Seven points for seven seconds. The burst is the moment a post takes off; the play triangle in the middle says it is a film. It needs no tile behind it: the mark is the orange shape itself, with the triangle cut in white, and it holds as a single silhouette at 16 px.
+The mark is the V of viralhook, made from one ribbon folded once. The short arm in front is the hook, the first second of a film. The arm behind it keeps going up and out of the letter, the way a post climbs after it lands. It is also a tick: the launch is done. Sharp corners only, so it stays crisp at 16 px.

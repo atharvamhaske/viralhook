@@ -67,7 +67,7 @@ export function SponsorRow() {
       ))}
       <div className="mt-9">
         <h3 className={label}>Open slots</h3>
-        <ul className="mt-4 flex flex-wrap items-end justify-center gap-4">
+        <ul className="mt-4 flex flex-wrap items-center justify-center gap-4">
           {tiers.map((tier) => (
             <li key={tier.id} className="w-full sm:w-auto">
               <a

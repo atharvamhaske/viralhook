@@ -15,9 +15,9 @@ export const formatDate = (iso: string) =>
 
 export const clock = (seconds: number) => `0:${String(Math.floor(seconds)).padStart(2, "0")}`;
 
-/** The address as people type it: no scheme, no www, and the path only where the host alone says nothing (github.com). */
+/** The address as people type it: no scheme, no www, or the repo name where the host alone says nothing (github.com). */
 export const domain = (url: string) => {
   const { hostname, pathname } = new URL(url);
   const host = hostname.replace(/^www\./, "");
-  return host === "github.com" ? host + pathname.replace(/\/$/, "") : host;
+  return host === "github.com" ? (pathname.split("/").filter(Boolean).pop() ?? host) : host;
 };

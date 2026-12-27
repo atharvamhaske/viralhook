@@ -32,20 +32,10 @@ export function ExternalLink({ className, rel, ...props }: ComponentProps<"a">) 
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-[0.36em] font-semibold tracking-[-0.04em]", className)}>
-      <svg aria-hidden viewBox="60 60 880 880" className="size-[1.45em]">
-        <path
-          className="fill-brand stroke-brand"
-          strokeWidth="70"
-          strokeLinejoin="round"
-          d="M500.0 110.0L630.2 229.7L804.9 256.8L792.5 433.2L880.2 586.8L734.5 687.0L669.2 851.4L500.0 800.0L330.8 851.4L265.5 687.0L119.8 586.8L207.5 433.2L195.1 256.8L369.8 229.7Z"
-        />
-        <path
-          className="fill-white stroke-white"
-          strokeWidth="40"
-          strokeLinejoin="round"
-          d="M405 365L650 500L405 635Z"
-        />
+    <span className={cn("inline-flex items-center gap-[0.3em] font-semibold tracking-[-0.04em]", className)}>
+      <svg aria-hidden viewBox="150 150 750 650" className="h-[1.05em] w-auto">
+        <path className="fill-brand-deep" d="M650 150H900L575 800H425L400 750L525 500L500 450Z" />
+        <path className="fill-brand" d="M150 250H400L525 500L400 750Z" />
       </svg>
       viralhook
     </span>
