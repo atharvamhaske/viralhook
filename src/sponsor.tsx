@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Bookmark, Check, Heart, MessageCircle, Minus, Repeat2, Share } from "lucide-react";
 import { Arrow, ButtonLink, focusRing } from "./components/Button";
 import { Faq } from "./components/Faq";
@@ -15,6 +16,35 @@ const dm = (text: string) =>
 const section = "mx-auto max-w-[1120px] pt-20 sm:pt-28";
 const heading = "text-[clamp(28px,3vw,40px)] font-semibold leading-[1.1] tracking-[-0.035em]";
 const lede = "mt-3 max-w-[560px] text-[17px] leading-[1.5] text-muted";
+const rise = "animate-rise motion-reduce:animate-none";
+const after = [
+  "",
+  "[animation-delay:50ms]",
+  "[animation-delay:100ms]",
+  "[animation-delay:150ms]",
+  "[animation-delay:200ms]",
+  "[animation-delay:250ms]",
+  "[animation-delay:300ms]",
+];
+
+/** True once the element has scrolled into view, so an entrance plays when it can be seen. */
+function useSeen<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setSeen(true);
+        observer.disconnect();
+      },
+      { rootMargin: "0px 0px -80px" },
+    );
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+  return { ref, seen };
+}
 
 /** The launch post, laid out the way X shows a post, from numbers read off X. It links to the real one. */
 function LaunchPost() {
@@ -32,7 +62,8 @@ function LaunchPost() {
       rel="noopener"
       aria-label="Open the launch post on X"
       className={cn(
-        "block w-full max-w-[500px] rounded-[16px] border border-[#CFD9DE] bg-white p-4 font-[system-ui] text-[#0F1419] transition-colors duration-150 hover:bg-[#F7F9F9]",
+        "block w-full max-w-[500px] rounded-[16px] border border-[#CFD9DE] bg-white p-4 font-[system-ui] text-[#0F1419]",
+        "transition-[transform,background-color] duration-150 ease-out hover:bg-[#F7F9F9] active:scale-[0.985] motion-reduce:transition-none motion-reduce:active:scale-100",
         focusRing,
       )}
     >
@@ -73,73 +104,79 @@ function LaunchPost() {
 }
 
 function Plans() {
+  const { ref, seen } = useSeen<HTMLUListElement>();
   return (
-    <ul className="mt-9 grid gap-4 md:grid-cols-3">
+    <ul ref={ref} className="mt-9 grid gap-4 md:grid-cols-3">
       {tiers.map((tier, i) => {
         const top = i === 0;
         return (
           <li
             key={tier.id}
-            className={cn("relative flex flex-col rounded-[22px] p-6", {
-              "bg-ink text-paper shadow-device": top,
-              "bg-paper shadow-card": !top,
-            })}
+            className={cn("group/plan flex", seen ? [rise, after[i]] : "opacity-0 motion-reduce:opacity-100")}
           >
-            {top && (
-              <span className="absolute right-5 top-5 rounded-full bg-brand px-2.5 py-1 text-[12px] font-semibold text-white shadow-solid">
-                Most seen
-              </span>
-            )}
-            <p
+            <div
               className={cn(
-                "text-[12px] font-semibold uppercase tracking-[0.16em]",
-                top ? "text-paper/55" : "text-faint",
+                "relative flex grow flex-col rounded-[22px] p-6 transition-[transform,box-shadow] duration-200 ease-out",
+                "group-hover/plan:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover/plan:translate-y-0",
+                top ? "bg-ink text-paper shadow-device" : "bg-paper shadow-card group-hover/plan:shadow-card-hover",
               )}
             >
-              Rank {i + 1}
-            </p>
-            <h3 className="mt-1 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em]">{tier.name}</h3>
-            <p className={cn("mt-1.5 text-[15px]", top ? "text-paper/65" : "text-muted")}>
-              {tier.price ?? "Price on request"}
-            </p>
-            <dl className="mb-7 mt-5 grid gap-px overflow-hidden rounded-[14px] text-[15px]">
-              {tier.gets.map((get) => (
-                <div
-                  key={get.where}
-                  className={cn("flex items-center gap-3 px-3.5 py-2.5", top ? "bg-paper/[0.07]" : "bg-tile")}
-                >
-                  <span
-                    aria-hidden
-                    className={cn("grid size-5 shrink-0 place-items-center rounded-full", {
-                      "bg-brand text-white shadow-solid": get.what && top,
-                      "bg-ink text-paper shadow-dark": get.what && !top,
-                      "text-faint": !get.what,
-                    })}
+              {top && (
+                <span className="absolute right-5 top-5 rounded-full bg-brand px-2.5 py-1 text-[12px] font-semibold text-white shadow-solid">
+                  Most seen
+                </span>
+              )}
+              <p
+                className={cn(
+                  "text-[12px] font-semibold uppercase tracking-[0.16em]",
+                  top ? "text-paper/55" : "text-faint",
+                )}
+              >
+                Rank {i + 1}
+              </p>
+              <h3 className="mt-1 text-[34px] font-semibold leading-[1.05] tracking-[-0.04em]">{tier.name}</h3>
+              <p className={cn("mt-1.5 text-[15px]", top ? "text-paper/65" : "text-muted")}>
+                {tier.price ?? "Price on request"}
+              </p>
+              <dl className="mb-7 mt-5 grid gap-px overflow-hidden rounded-[14px] text-[15px]">
+                {tier.gets.map((get) => (
+                  <div
+                    key={get.where}
+                    className={cn("flex items-center gap-3 px-3.5 py-2.5", top ? "bg-paper/[0.07]" : "bg-tile")}
                   >
-                    {get.what ? <Check className="size-3" strokeWidth={3.5} /> : <Minus className="size-3.5" />}
-                  </span>
-                  <dt className={top ? "text-paper/65" : "text-muted"}>{get.where}</dt>
-                  <dd
-                    className={cn("ml-auto text-right font-semibold tabular-nums", {
-                      "font-normal opacity-50": !get.what,
-                    })}
-                  >
-                    {get.what ?? "Not included"}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-            <ButtonLink
-              variant={top ? "primary" : "secondary"}
-              size="xl"
-              href={dm(`Hi, I want the ${tier.name} sponsor slot on viralhook${forSite ? ` for ${forSite}` : ""}.`)}
-              target="_blank"
-              rel="noopener"
-              className="mt-auto w-full"
-            >
-              Claim {tier.name}
-              <Arrow />
-            </ButtonLink>
+                    <span
+                      aria-hidden
+                      className={cn("grid size-5 shrink-0 place-items-center rounded-full", {
+                        "bg-brand text-white shadow-solid": get.what && top,
+                        "bg-ink text-paper shadow-dark": get.what && !top,
+                        "text-faint": !get.what,
+                      })}
+                    >
+                      {get.what ? <Check className="size-3" strokeWidth={3.5} /> : <Minus className="size-3.5" />}
+                    </span>
+                    <dt className={top ? "text-paper/65" : "text-muted"}>{get.where}</dt>
+                    <dd
+                      className={cn("ml-auto text-right font-semibold tabular-nums", {
+                        "font-normal opacity-50": !get.what,
+                      })}
+                    >
+                      {get.what ?? "Not included"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <ButtonLink
+                variant={top ? "primary" : "secondary"}
+                size="xl"
+                href={dm(`Hi, I want the ${tier.name} sponsor slot on viralhook${forSite ? ` for ${forSite}` : ""}.`)}
+                target="_blank"
+                rel="noopener"
+                className="mt-auto w-full"
+              >
+                Claim {tier.name}
+                <Arrow />
+              </ButtonLink>
+            </div>
           </li>
         );
       })}
@@ -185,14 +222,14 @@ function SponsorPage() {
     <main className={cn("pb-24", gutter)}>
       <section className="mx-auto grid max-w-[1120px] items-center gap-x-12 gap-y-10 pt-10 sm:pt-16 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         <div>
-          <h1 className="text-[clamp(38px,5.4vw,68px)] font-semibold leading-[1.02] tracking-[-0.045em]">
+          <h1 className={cn(rise, "text-[clamp(38px,5.4vw,68px)] font-semibold leading-[1.02] tracking-[-0.045em]")}>
             Put your product <span className="text-brand">first on the wall.</span>
           </h1>
-          <p className={lede}>
+          <p className={cn(rise, after[1], lede)}>
             Builders come here to copy a launch film and make their own. Sponsors lead the wall, the site and the GitHub
             README, always marked as sponsors.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className={cn(rise, after[2], "mt-6 flex flex-wrap gap-2.5")}>
             <ButtonLink size="xl" href="#plans">
               See the plans
               <Arrow />
@@ -209,19 +246,25 @@ function SponsorPage() {
             </ButtonLink>
           </div>
           <dl className="mt-9 grid gap-2.5 sm:grid-cols-3">
-            {stats.map((s) => (
+            {stats.map((s, i) => (
               <div
                 key={s.label}
-                className="flex flex-col-reverse justify-end rounded-[16px] bg-tile px-4 py-3.5 shadow-track"
+                className={cn(
+                  rise,
+                  after[i + 3],
+                  "flex flex-col-reverse justify-end rounded-[16px] bg-tile px-4 py-3.5 shadow-track",
+                )}
               >
                 <dt className="text-[13px] leading-[1.4] text-muted">{s.label}</dt>
                 <dd className="text-[30px] font-semibold leading-[1.2] tabular-nums tracking-[-0.03em]">{s.value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-2.5 text-[13px] text-faint">X numbers {statsNote.replace("Read", "read")}.</p>
+          <p className={cn(rise, after[6], "mt-2.5 text-[13px] text-faint")}>
+            X numbers {statsNote.replace("Read", "read")}.
+          </p>
         </div>
-        <div className="flex justify-center lg:justify-end">
+        <div className={cn(rise, after[3], "flex justify-center lg:justify-end")}>
           <LaunchPost />
         </div>
       </section>

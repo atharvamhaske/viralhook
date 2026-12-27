@@ -4,11 +4,18 @@ import { cn } from "../lib/utils";
 import { focusRing } from "./Button";
 import { gutter, textLink, tip, Wordmark } from "./ui";
 
-const link = cn(textLink, "text-[15px] font-medium text-ink/70");
+const press = "active:scale-[0.97] motion-reduce:active:scale-100";
+const link = cn(
+  textLink,
+  "inline-block text-[15px] font-medium text-ink/70 transition-[color,transform] ease-out",
+  press,
+);
+const raised =
+  "bg-paper shadow-outline transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-px hover:bg-paper-hover active:translate-y-0 active:shadow-outline-pressed motion-reduce:hover:translate-y-0";
 const social = cn(
   tip,
-  "grid size-8 place-items-center rounded-full bg-paper text-ink shadow-outline transition-[transform,background-color,box-shadow] duration-150 ease-out",
-  "hover:bg-paper-hover active:scale-[0.94] active:shadow-outline-pressed motion-reduce:active:scale-100",
+  "grid size-8 place-items-center rounded-full text-ink active:scale-[0.94] motion-reduce:active:scale-100",
+  raised,
   focusRing,
 );
 
@@ -38,7 +45,11 @@ export function Footer() {
       <div className="rounded-[24px] bg-tile p-6 shadow-track sm:p-10">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
           <div className="col-span-2 md:col-span-1">
-            <a href="/" className={cn("rounded-md", focusRing)}>
+            <a
+              href="/"
+              aria-label="viralhook, home"
+              className={cn("inline-flex rounded-md transition-transform duration-150 ease-out", press, focusRing)}
+            >
               <Wordmark className="text-[19px]" />
             </a>
             <p className="mt-2 max-w-[280px] text-[15px] leading-[1.5] text-ink/70">
@@ -104,8 +115,9 @@ export function Footer() {
             target="_blank"
             rel="noopener me"
             className={cn(
-              "flex items-center gap-2 rounded-full bg-paper py-1 pl-1 pr-3.5 text-[14px] shadow-outline transition-[transform,background-color,box-shadow] duration-150 ease-out",
-              "hover:bg-paper-hover active:scale-[0.97] active:shadow-outline-pressed motion-reduce:active:scale-100",
+              "flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 text-[14px]",
+              raised,
+              press,
               focusRing,
             )}
           >

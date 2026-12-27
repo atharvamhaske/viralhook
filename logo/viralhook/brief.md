@@ -3,22 +3,28 @@
 - Name: viralhook (lowercase, one word).
 - Definition: a wall of 7-second launch films made with the viral-hook-launch agent skill.
 - Promise: one link in, a launch film out.
-- Keywords: speed, bold, energy.
+- Keywords: energy, play, bold.
 - Lives in: site header, favicon, GitHub README, OG image. Must read at 16 px.
+
+## References studied
+
+- A cube drawn as three separate faces: depth comes from the form and the gaps, not from shading.
+- A seven-blade pinwheel seen at an angle: the blades grow toward the viewer and leave a hole in the middle.
+- A set of sharp sparks and bursts: straight edges, pointed tips, one colour.
 
 ## Concepts
 
-1. `V initial + fold` -> one ribbon folded into a V, the far arm rising higher. **Chosen.**
-2. `V initial + facet` -> a symmetric V split into a light and a dark face.
-3. `burst + play` -> a seven-point burst with a play triangle.
+1. `seven blades + play void, in perspective` -> **Chosen.**
+2. `burst + play, extruded` -> a seven-point star with a thick edge and a white play triangle.
+3. `V initial + fold` -> one ribbon folded into a V.
 
-## Grid rules
+## Rules
 
-- Canvas 1000 x 1000, 1 u = 25 px, every point on the grid.
-- Master angle 63.4 degrees (2:1 slope) and its mirror. No other angle, no curves.
-- Arm width 10 u. The rising arm starts 4 u above the short one.
-- Two flat fills: brand orange for the fold in front, deep orange for the arm behind.
+- Seven blades, one per second of film, each a five-sided shape with straight edges and a pointed tip.
+- The blades are separated by even gaps and stop at the edge of a play triangle, so the hole in the middle is the play button.
+- Outer radius 400, shoulder radius 330, from one centre. The whole mark is turned 14 degrees, flattened to 86 percent and grows toward the lower left, which sets it in space.
+- One flat colour. No gradient, no shadow, no tile behind it.
 
 ## Story
 
-The mark is the V of viralhook, made from one ribbon folded once. The short arm in front is the hook, the first second of a film. The arm behind it keeps going up and out of the letter, the way a post climbs after it lands. It is also a tick: the launch is done. Sharp corners only, so it stays crisp at 16 px.
+Seven blades burst outward from a play button that is not drawn: it is the space they leave. Seven for the seven seconds, the burst for a post taking off, and the tilt so it reads as an object turning toward you.

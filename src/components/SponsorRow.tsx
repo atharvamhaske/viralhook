@@ -11,8 +11,8 @@ const sizes: Record<TierId, { size: string; plate: string; logo: string; name: s
   silver: { size: "280 × 96", plate: "h-24 w-full sm:w-[280px]", logo: "size-8", name: "text-[19px]" },
 };
 const label = "text-[12px] font-semibold uppercase tracking-[0.16em] text-faint";
-const press =
-  "transition-[transform,background-color,box-shadow,color] duration-150 ease-out active:scale-[0.985] motion-reduce:active:scale-100";
+const lift =
+  "transition-[transform,background-color,box-shadow,color] duration-200 ease-out hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] active:duration-150 motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100";
 
 export function SponsorRow() {
   const { sponsors, tiers } = sponsorship;
@@ -38,9 +38,9 @@ export function SponsorRow() {
                     target="_blank"
                     rel="noopener"
                     className={cn(
-                      "flex items-center justify-center rounded-[24px] bg-paper shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
+                      "flex items-center justify-center rounded-[24px] bg-paper shadow-outline hover:shadow-card-hover active:bg-paper-hover active:shadow-outline-pressed",
                       sizes[tier.id].plate,
-                      press,
+                      lift,
                       focusRing,
                     )}
                   >
@@ -73,14 +73,17 @@ export function SponsorRow() {
               <a
                 href="/sponsor#plans"
                 className={cn(
-                  "flex flex-col items-center justify-center gap-1.5 rounded-[22px] bg-tile text-muted shadow-track hover:bg-tile-hover hover:text-ink",
+                  "group/slot flex flex-col items-center justify-center gap-1.5 rounded-[22px] bg-tile text-muted shadow-track hover:bg-paper hover:text-ink hover:shadow-card active:bg-tile-hover active:shadow-track",
                   sizes[tier.id].plate,
-                  press,
+                  lift,
                   focusRing,
                 )}
               >
                 <span className="flex items-center gap-1.5 text-[15px] font-medium">
-                  <Plus aria-hidden className="size-4" />
+                  <Plus
+                    aria-hidden
+                    className="size-4 transition-transform duration-200 ease-out group-hover/slot:rotate-90 motion-reduce:transition-none motion-reduce:group-hover/slot:rotate-0"
+                  />
                   Your logo here
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
@@ -94,7 +97,7 @@ export function SponsorRow() {
       <a
         href="/sponsor"
         className={cn(
-          "group mt-8 inline-flex items-center gap-1.5 rounded-md text-[15px] font-medium text-ink/80 transition-colors duration-150 hover:text-ink",
+          "group mt-8 inline-flex items-center gap-1.5 rounded-md text-[15px] font-medium text-ink/80 transition-[color,transform] duration-150 ease-out hover:text-ink active:scale-[0.97] motion-reduce:active:scale-100",
           focusRing,
         )}
       >
