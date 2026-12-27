@@ -19,11 +19,11 @@ function Step({
   children?: ReactNode;
 }) {
   return (
-    <li className="rounded-[10px] bg-paper p-4 shadow-lift sm:p-5">
+    <li className="rounded-[12px] bg-paper p-4 shadow-card transition-[transform,box-shadow] duration-150 ease-out hover:-translate-y-0.5 hover:shadow-card-hover motion-reduce:hover:translate-y-0 sm:p-5">
       <div className="flex items-center gap-3">
         <span
           aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-[7px] bg-ink text-[13px] font-semibold tabular-nums text-paper shadow-dark"
+          className="grid size-7 shrink-0 place-items-center rounded-[7px] bg-tile text-[13px] font-semibold tabular-nums text-ink shadow-track"
         >
           {n}
         </span>

@@ -75,7 +75,7 @@ const privacy: Part[] = [
   },
   {
     title: "What your browser sends",
-    body: "The site is hosted on Cloudflare, which receives your IP address and browser details to deliver the pages, as any host does. To show the star count, your browser asks GitHub's public API once per visit, so GitHub receives the same kind of request data.",
+    body: "The site is hosted on Cloudflare, which receives your IP address and browser details to deliver the pages, as any host does. The star count comes from this site, which asks GitHub for it; if that fails your browser asks GitHub's public API directly, and GitHub then receives the same kind of request data. The last count is kept in your browser's storage.",
   },
   {
     title: "Links that leave the site",

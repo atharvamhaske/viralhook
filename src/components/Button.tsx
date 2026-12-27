@@ -10,8 +10,8 @@ export const focusRing =
 export const buttonVariants = cva(
   [
     "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] text-[14px] font-medium",
-    "transition-[transform,background-color,box-shadow] duration-150 ease-out active:scale-[0.97]",
-    "motion-reduce:transition-none motion-reduce:active:scale-100",
+    "transition-[transform,background-color,box-shadow] duration-150 ease-out hover:-translate-y-px active:translate-y-0 active:scale-[0.97]",
+    "motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100",
     focusRing,
   ],
   {

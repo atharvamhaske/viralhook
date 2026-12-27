@@ -55,15 +55,41 @@ export function useSaved() {
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const STARS_KEY = "viralhook:stars";
 let starCount: Promise<number> | undefined;
 
-/** The repo's star count, fetched once per visit. Falls back to the last count read by hand. */
+const json = (url: string) => fetch(url).then((res) => (res.ok ? res.json() : Promise.reject(res.status)));
+const lastStars = () => {
+  try {
+    return Number(localStorage.getItem(STARS_KEY)) || 0;
+  } catch {
+    return 0;
+  }
+};
+
+/**
+ * The repo's live star count. Asks this site's cached endpoint first, then GitHub itself;
+ * until one answers it shows the last count this browser saw, or the count read by hand.
+ */
 export function useStars(repoUrl: string, fallback: number) {
-  const [stars, setStars] = useState(fallback);
+  const [stars, setStars] = useState(() => lastStars() || fallback);
   useEffect(() => {
-    starCount ??= fetch(repoUrl.replace("https://github.com/", "https://api.github.com/repos/"))
-      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-      .then((repo: { stargazers_count: number }) => repo.stargazers_count);
+    starCount ??= json("/api/stars")
+      .then((body: { stars: number }) => body.stars)
+      .catch(() =>
+        json(repoUrl.replace("https://github.com/", "https://api.github.com/repos/")).then(
+          (repo: { stargazers_count: number }) => repo.stargazers_count,
+        ),
+      )
+      .then((count) => {
+        if (!Number.isFinite(count)) throw new Error("no count");
+        try {
+          localStorage.setItem(STARS_KEY, String(count));
+        } catch {
+          // Private mode: the count still shows for this visit.
+        }
+        return count;
+      });
     let live = true;
     starCount.then(
       (count) => live && setStars(count),

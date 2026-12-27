@@ -3,6 +3,13 @@ import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { focusRing } from "./Button";
 
+/** A label that pops up above a control on hover or keyboard focus. Set the text with `data-tip`. */
+export const tip = cn(
+  "relative after:pointer-events-none after:absolute after:bottom-[calc(100%+8px)] after:left-1/2 after:z-10 after:origin-bottom after:-translate-x-1/2 after:scale-90",
+  "after:whitespace-nowrap after:rounded-[8px] after:bg-ink after:px-2 after:py-1 after:text-[12px] after:font-medium after:leading-[1.3] after:text-paper after:opacity-0 after:shadow-dark after:content-[attr(data-tip)]",
+  "after:transition-[opacity,transform] after:duration-150 after:ease-out hover:after:scale-100 hover:after:opacity-100 focus-visible:after:scale-100 focus-visible:after:opacity-100 motion-reduce:after:transition-none",
+);
+
 export const h2 = "text-[22px] font-semibold leading-tight tracking-[-0.025em]";
 export const gutter = "px-4 sm:px-6";
 export const textLink = cn("rounded-sm transition-colors duration-150 hover:text-ink", focusRing);

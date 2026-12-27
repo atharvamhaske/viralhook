@@ -4,13 +4,16 @@ import { pinnedFilmIds, type Video } from "../data";
 import { prefersReducedMotion, useCopy } from "../lib/hooks";
 import { cn, compact } from "../lib/utils";
 import { focusRing, Swap } from "./Button";
-import { filmButton, textLink } from "./ui";
+import { filmButton, textLink, tip } from "./ui";
 
 /** Gaps shrink towards the end, so the cards arrive as one wave. */
 export const cardDelay = (index: number) => ({ animationDelay: `${60 + 130 * (1 - 0.65 ** index)}ms` });
 export const cardClass =
   "relative animate-rise rounded-[24px] p-2 transition-colors duration-200 ease-out hover:bg-tile has-[:focus-visible]:bg-tile motion-reduce:animate-none";
 export const filmClass = "relative block aspect-video w-full overflow-hidden rounded-[16px]";
+/** Controls shrink out of sight until the card is hovered or focused, then pop in one after another. */
+const pop =
+  "transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/film:scale-100 [@media(hover:hover)]:group-hover/film:opacity-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:scale-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:opacity-100";
 const chip =
   "flex h-6 items-center gap-1 rounded-full bg-stage/60 px-2 text-[12px] font-medium tabular-nums text-paper shadow-[inset_0_0_0_0.5px_#ffffff33] backdrop-blur-md";
 
@@ -108,30 +111,34 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
             )}
           </span>
         </button>
-        <div className="absolute right-2.5 top-2.5 flex gap-1.5 transition-opacity duration-200 ease-out group-hover/film:opacity-100 group-has-[:focus-visible]/film:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/film:opacity-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:opacity-100">
-          <button
-            type="button"
-            aria-label={`Copy the ${video.product} prompt`}
-            title="Copy prompt"
-            onClick={copy}
-            className={filmButton}
-          >
-            <Swap
-              on={copied}
-              from={<Copy aria-hidden className="size-4" />}
-              to={<Check aria-hidden className="size-4" />}
-            />
-          </button>
-          <button
-            type="button"
-            aria-pressed={saved}
-            aria-label={`Save ${video.product}`}
-            title={saved ? "Saved" : "Save"}
-            onClick={onSave}
-            className={filmButton}
-          >
-            <Bookmark aria-hidden className={cn("size-4", { "fill-brand text-brand": saved })} />
-          </button>
+        <div className="absolute right-2.5 top-2.5 flex gap-1.5">
+          <span className={cn(pop, { "group-hover/film:delay-[45ms]": false })}>
+            <button
+              type="button"
+              aria-label={`Copy the ${video.product} prompt`}
+              data-tip={copied ? "Copied" : "Copy prompt"}
+              onClick={copy}
+              className={cn(filmButton, tip)}
+            >
+              <Swap
+                on={copied}
+                from={<Copy aria-hidden className="size-4" />}
+                to={<Check aria-hidden className="size-4" />}
+              />
+            </button>
+          </span>
+          <span className={cn(pop, { "group-hover/film:delay-[45ms]": true })}>
+            <button
+              type="button"
+              aria-pressed={saved}
+              aria-label={`Save ${video.product}`}
+              data-tip={saved ? "Saved" : "Save"}
+              onClick={onSave}
+              className={cn(filmButton, tip)}
+            >
+              <Bookmark aria-hidden className={cn("size-4", { "fill-brand text-brand": saved })} />
+            </button>
+          </span>
         </div>
       </div>
       <div data-intro="fade" className="flex items-center gap-2.5 px-1 pb-1 pt-3">
@@ -153,8 +160,9 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
           target="_blank"
           rel="noopener"
           aria-label={`Open the ${video.product} post on X`}
-          title="Open on X"
+          data-tip="Open on X"
           className={cn(
+            tip,
             "grid size-8 shrink-0 place-items-center rounded-full bg-paper text-muted shadow-outline",
             "transition-[transform,color,box-shadow] duration-150 ease-out hover:text-ink active:scale-[0.94] active:shadow-outline-pressed motion-reduce:active:scale-100",
             focusRing,

@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import { site, sponsorship } from "../data";
 import { cn } from "../lib/utils";
 import { focusRing } from "./Button";
-import { gutter, textLink, Wordmark } from "./ui";
+import { gutter, textLink, tip, Wordmark } from "./ui";
 
 const link = cn(textLink, "text-[15px] font-medium text-ink/70");
 const social = cn(
+  tip,
   "grid size-8 place-items-center rounded-full bg-paper text-ink shadow-outline transition-[transform,background-color,box-shadow] duration-150 ease-out",
   "hover:bg-paper-hover active:scale-[0.94] active:shadow-outline-pressed motion-reduce:active:scale-100",
   focusRing,
@@ -50,7 +51,7 @@ export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSpons
                 target="_blank"
                 rel="noopener me"
                 aria-label={`@${site.xHandle} on X`}
-                title={`@${site.xHandle} on X`}
+                data-tip={`@${site.xHandle}`}
                 className={social}
               >
                 <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="size-4">
@@ -62,7 +63,7 @@ export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSpons
                 target="_blank"
                 rel="noopener"
                 aria-label="viral-hook-launch on GitHub"
-                title="GitHub"
+                data-tip="GitHub"
                 className={social}
               >
                 <svg aria-hidden viewBox="0 0 16 16" fill="currentColor" className="size-4">
@@ -140,8 +141,9 @@ export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSpons
         </div>
       </div>
       <div aria-hidden className="mt-4 select-none [container-type:inline-size]">
-        <p className="-mb-[5.5cqw] text-center text-[23.5cqw] font-semibold leading-[0.9] tracking-[-0.055em] text-tile">
-          viralh<span className="text-brand">o</span>ok
+        <p className="-mb-[5.5cqw] text-center text-[23.5cqw] font-semibold leading-[0.9] tracking-[-0.055em] text-tile [-webkit-text-stroke:1px_#0000001f] [text-shadow:0_2px_0_#ffffff,0_-1px_0_#0000000f]">
+          viral
+          <span className="text-brand [-webkit-text-stroke:1px_#C2410C] [text-shadow:0_2px_0_#ffffff59]">hook</span>
         </p>
       </div>
     </footer>

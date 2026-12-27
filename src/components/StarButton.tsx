@@ -3,6 +3,7 @@ import { site } from "../data";
 import { useStars } from "../lib/hooks";
 import { cn } from "../lib/utils";
 import { buttonVariants } from "./Button";
+import { tip } from "./ui";
 
 type Props = VariantProps<typeof buttonVariants> & { label?: string; className?: string };
 
@@ -15,7 +16,8 @@ export function StarButton({ variant = "secondary", size, label, className }: Pr
       target="_blank"
       rel="noopener"
       aria-label={`Star viral-hook-launch on GitHub, ${stars} stars`}
-      className={cn(buttonVariants({ variant, size }), "gap-2", className)}
+      data-tip={label ? undefined : "Star on GitHub"}
+      className={cn(buttonVariants({ variant, size }), "gap-2", { [tip]: !label }, className)}
     >
       <svg
         aria-hidden
