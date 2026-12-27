@@ -13,7 +13,7 @@ export default {
         ink: { DEFAULT: "#1C1C1E", hover: "#333336" },
         muted: "#666666",
         faint: "#6F6F6F",
-        brand: { DEFAULT: "#FF6A1A", hover: "#FF7A33", deep: "#C2410C" },
+        brand: { DEFAULT: "#F4590B", hover: "#FF6A1A", deep: "#C2410C" },
         line: "#E3E3E3",
         stage: "#111111",
       },

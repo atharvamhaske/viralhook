@@ -17,7 +17,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-brand text-ink shadow-solid hover:bg-brand-hover active:shadow-solid-pressed",
+        primary: "bg-brand text-white shadow-solid hover:bg-brand-hover active:shadow-solid-pressed",
         dark: "bg-ink text-paper shadow-dark hover:bg-ink-hover active:shadow-[inset_0_1.5px_2px_#000000,0_0_0_0.5px_#000000]",
         secondary: "bg-paper text-ink shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
       },

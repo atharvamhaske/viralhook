@@ -3,7 +3,7 @@ import type { TierId } from "../data";
 import { cn } from "../lib/utils";
 
 const looks = {
-  diamond: { Icon: Gem, className: "bg-brand text-ink shadow-solid" },
+  diamond: { Icon: Gem, className: "bg-brand text-white shadow-solid" },
   gold: { Icon: Star, className: "bg-ink text-paper shadow-dark" },
   silver: { Icon: Medal, className: "bg-paper text-ink shadow-outline" },
 };

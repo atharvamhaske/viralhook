@@ -14,7 +14,7 @@ function Knob({ text, label }: { text: string; label: string }) {
       title={label}
       onClick={copy}
       className={cn(
-        "grid size-11 shrink-0 place-items-center rounded-full bg-brand text-ink shadow-solid",
+        "grid size-11 shrink-0 place-items-center rounded-full bg-brand text-white shadow-solid",
         "transition-[transform,background-color,box-shadow] duration-150 ease-out hover:bg-brand-hover active:scale-[0.94] active:shadow-solid-pressed motion-reduce:active:scale-100",
         focusRing,
       )}

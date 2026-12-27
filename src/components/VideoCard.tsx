@@ -96,7 +96,7 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
           />
           <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-frame" />
           {pinnedFilmIds.includes(video.id) && (
-            <span className="absolute left-2.5 top-2.5 flex h-6 items-center rounded-full bg-brand px-2 text-[12px] font-semibold text-ink shadow-solid">
+            <span className="absolute left-2.5 top-2.5 flex h-6 items-center rounded-full bg-brand px-2 text-[12px] font-semibold text-white shadow-solid">
               Sponsor
             </span>
           )}
