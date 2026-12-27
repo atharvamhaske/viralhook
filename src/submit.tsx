@@ -108,7 +108,7 @@ function SignIn({ me }: { me: Me }) {
         </p>
         {me.ready ? (
           <div
-            className={cn("mt-6 grid gap-2.5 rounded-[18px] bg-tile p-2.5 shadow-track [animation-delay:100ms]", rise)}
+            className={cn("mt-6 grid gap-2.5 [animation-delay:100ms]", rise)}
           >
             {me.providers.includes("github") && (
               <Button
