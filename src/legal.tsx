@@ -42,7 +42,7 @@ const terms: Part[] = [
   },
   {
     title: "Submitting a film",
-    body: "Submit only films you made or have the right to share. By submitting you allow viralhook to show the film, its cover frame, your X handle and profile picture, and the public counts from your post, and to remove them at any time.",
+    body: "Submitting needs a sign-in with GitHub. Submit only films you made or have the right to share. By submitting you allow viralhook to show the film, its cover frame, your X handle and profile picture, and the public counts from your post, and to remove them at any time.",
   },
   {
     title: "The skill",
@@ -67,7 +67,7 @@ const terms: Part[] = [
 const privacy: Part[] = [
   {
     title: "The short version",
-    body: "viralhook has no accounts, sets no cookies and runs no analytics or advertising scripts.",
+    body: "You can watch every film without an account. An account exists only if you sign in to submit a film, and it uses one sign-in cookie. There are no analytics or advertising scripts.",
   },
   {
     title: "What stays in your browser",
@@ -78,8 +78,12 @@ const privacy: Part[] = [
     body: "The site is hosted on Cloudflare, which receives your IP address and browser details to deliver the pages, as any host does. The star count comes from this site, which asks GitHub for it; if that fails your browser asks GitHub's public API directly, and GitHub then receives the same kind of request data. The last count is kept in your browser's storage.",
   },
   {
+    title: "If you sign in",
+    body: "Signing in uses your GitHub account. GitHub tells this site your name, username, email address and profile picture, and nothing else is requested. They are stored with the films you submit (the post link, website, product name, category and any note) in a Cloudflare D1 database, so you can see their status and the site owner can review them. A sign-in cookie keeps you signed in; it is not used for tracking. To have your account and submissions deleted, ask by the contact below.",
+  },
+  {
     title: "Links that leave the site",
-    body: "Submitting a film and the sponsor buttons open a direct message on X, or your email app, with what you typed filled in. Nothing is sent until you press send there. X, GitHub and the product sites have their own privacy policies.",
+    body: "The sponsor buttons open a direct message on X, or your email app, with a message filled in. Nothing is sent until you press send there. X, GitHub and the product sites have their own privacy policies.",
   },
   {
     title: "Creators shown on the wall",

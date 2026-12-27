@@ -16,11 +16,9 @@ type Props = {
   saved: string[];
   onSave: (id: string) => void;
   onOpen: (id: string) => void;
-  onSubmit: () => void;
-  onSlot: (site: string) => void;
 };
 
-export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit, onSlot }: Props) {
+export function Gallery({ query, onQuery, saved, onSave, onOpen }: Props) {
   const [filter, setFilter] = useState<Filter>("All");
   const [sort, setSort] = useState<Sort>("Latest");
   const wall = useRef<HTMLDivElement>(null);
@@ -31,7 +29,9 @@ export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit, onSlo
     return videos
       .filter((v) => filter === "All" || (filter === "Saved" ? saved.includes(v.id) : v.categories.includes(filter)))
       .filter((v) =>
-        [v.product, v.creatorName, v.xHandle, ...v.categories].some((t) => t.toLowerCase().includes(words)),
+        [v.product, v.productUrl, v.creatorName, v.xHandle, ...v.categories].some((t) =>
+          t.toLowerCase().includes(words),
+        ),
       )
       .sort(
         (a, b) =>
@@ -46,7 +46,7 @@ export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit, onSlo
   const partnerAt = Math.min(PARTNER_POSITION, shown.length);
 
   return (
-    <section aria-label="Films" className={cn("pb-16 pt-1", gutter)}>
+    <section aria-label="Films" className={cn("pb-16 pt-4", gutter)}>
       <FilterBar filter={filter} onFilter={setFilter} sort={sort} onSort={setSort} savedCount={saved.length} />
       <p role="status" className="sr-only">
         {shown.length === 0 ? "No films match" : `${shown.length} films shown`}
@@ -54,11 +54,11 @@ export function Gallery({ query, onQuery, saved, onSave, onOpen, onSubmit, onSlo
       <div
         ref={wall}
         tabIndex={-1}
-        className={cn("-mx-2 mt-3 grid grid-cols-1 gap-y-2 outline-none sm:grid-cols-2 lg:grid-cols-3", {
+        className={cn("-mx-1.5 mt-4 grid grid-cols-1 gap-y-2 outline-none sm:grid-cols-2 lg:grid-cols-3", {
           "min-[1800px]:grid-cols-4": videos.length >= 7,
         })}
       >
-        <IntroTile onSubmit={onSubmit} onSlot={onSlot} />
+        <IntroTile />
         {shown.map((video, i) => (
           <Fragment key={video.id}>
             {sponsored && i === partnerAt && <PartnerCard index={i} sponsor={sponsored} />}

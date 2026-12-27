@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { site } from "../data";
 import { cn } from "../lib/utils";
-import { Arrow, Button, CopyButton } from "./Button";
+import { Arrow, ButtonLink, CopyButton } from "./Button";
 import { StarButton } from "./StarButton";
 import { ExternalLink, gutter } from "./ui";
 
@@ -39,7 +39,7 @@ function Step({
   );
 }
 
-export function Steps({ onSponsor }: { onSponsor: () => void }) {
+export function Steps() {
   return (
     <section data-intro="fade" id="make" aria-labelledby="make-title" className={cn("pb-20", gutter)}>
       <div className="grid items-center gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
@@ -55,10 +55,10 @@ export function Steps({ onSponsor }: { onSponsor: () => void }) {
           </p>
           <div className="mt-6 flex flex-wrap gap-2.5">
             <StarButton size="xl" label="Star on GitHub" />
-            <Button variant="primary" size="xl" onClick={onSponsor}>
+            <ButtonLink variant="primary" size="xl" href="/sponsor">
               Get a sponsor slot
               <Arrow />
-            </Button>
+            </ButtonLink>
           </div>
         </div>
         <ol className="grid w-full max-w-[560px] gap-4 justify-self-center lg:justify-self-end">

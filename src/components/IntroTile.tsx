@@ -3,7 +3,7 @@ import { cn, compact } from "../lib/utils";
 import { Arrow, Button } from "./Button";
 import { textLink } from "./ui";
 
-export function IntroTile({ onSubmit, onSlot }: { onSubmit: () => void; onSlot: (site: string) => void }) {
+export function IntroTile() {
   return (
     <div
       data-intro="fade"
@@ -31,7 +31,8 @@ export function IntroTile({ onSubmit, onSlot }: { onSubmit: () => void; onSlot: 
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          onSlot(new FormData(e.currentTarget).get("site")?.toString().trim() ?? "");
+          const site = new FormData(e.currentTarget).get("site")?.toString().trim();
+          location.assign(site ? `/sponsor?site=${encodeURIComponent(site)}` : "/sponsor");
         }}
         className="mt-5 flex max-w-[440px] items-center gap-1.5 rounded-[14px] bg-tile p-1.5 shadow-track transition-colors duration-150 focus-within:bg-paper"
       >
@@ -51,9 +52,9 @@ export function IntroTile({ onSubmit, onSlot }: { onSubmit: () => void; onSlot: 
       </form>
       <p className="mt-3 text-[14px] text-muted">
         Sponsor slots lead the wall. Made a film already?{" "}
-        <button type="button" onClick={onSubmit} className={cn(textLink, "font-medium text-ink")}>
+        <a href="/submit" className={cn(textLink, "font-medium text-ink")}>
           Submit it free
-        </button>
+        </a>
       </p>
     </div>
   );

@@ -29,7 +29,10 @@ export type TierId = "diamond" | "gold" | "silver";
 export type Sponsor = {
   tier: TierId;
   name: string;
-  tagline: string;
+  /** The rest of the wordmark, shown fainter, like ".xyz". */
+  nameSuffix?: string;
+  /** The typeface of the sponsor's own wordmark. Open Runde when left out. */
+  nameFont?: "geist-pixel";
   url: string;
   logoUrl?: string;
   cta?: string;
@@ -39,9 +42,12 @@ export type Sponsor = {
 
 type Sponsors = {
   contact: { xHandle: string; xUserId: string; email: string };
-  stats: { label: string; value: string }[];
+  followers: string;
+  starsNote: string;
   statsNote: string;
-  tiers: { id: TierId; name: string; headline: string; price: string | null; perks: string[] }[];
+  launchPost: { videoId: string; text: string; link: string; date: string; replies: number; reposts: number };
+  /** `gets` lists the same placements for every tier; `what` is null where the tier does not include one. */
+  tiers: { id: TierId; name: string; price: string | null; gets: { where: string; what: string | null }[] }[];
   sponsors: Sponsor[];
 };
 

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 1000">
-  <!-- The word is live text in Open Runde Semibold, tracking -4%. Convert to outlines before sending to print. -->
-  <path fill="#1C1C1E" d="M250 225H750V375L550 775H400L600 375H250Z" />
-  <path fill="#F4590B" d="M250 425L450 525L250 625Z" />
-  <text x="925" y="690" font-family="'Open Runde', system-ui, sans-serif" font-weight="600" font-size="520" letter-spacing="-21" fill="#1C1C1E">viralhook</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3000 1000">
+  <g transform="translate(60 110) scale(0.78)">
+    <g id="burst"><path fill="#F4590B" stroke="#F4590B" stroke-width="70" stroke-linejoin="round" d="M500.0 110.0L630.2 229.7L804.9 256.8L792.5 433.2L880.2 586.8L734.5 687.0L669.2 851.4L500.0 800.0L330.8 851.4L265.5 687.0L119.8 586.8L207.5 433.2L195.1 256.8L369.8 229.7Z" /></g>
+    <g id="play"><path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round" d="M405 365L650 500L405 635Z" /></g>
+  </g>
+  <text x="960" y="690" font-family="Open Runde, system-ui, sans-serif" font-weight="600" font-size="540" letter-spacing="-22" fill="#1C1C1E">viralhook</text>
 </svg>

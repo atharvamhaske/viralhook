@@ -4,53 +4,75 @@
     "email": "hello@trymeadows.site",
     "xUserId": "1500688074870644736"
   },
-  "stats": [
-    {
-      "label": "views on the launch post",
-      "value": "27.4K"
-    },
-    {
-      "label": "followers on X",
-      "value": "6.5K"
-    },
-    {
-      "label": "GitHub stars",
-      "value": "316"
-    }
-  ],
   "statsNote": "Read on 27 Dec 2026",
   "tiers": [
     {
       "id": "diamond",
-      "name": "Diamond",
-      "headline": "First film on the wall",
+      "name": "Legend",
       "price": null,
-      "perks": [
-        "Your film first in the launch list, marked Sponsored",
-        "Largest logo on the landing page",
-        "Largest logo in the GitHub README",
-        "A thank-you post on X"
+      "gets": [
+        {
+          "where": "Card on the wall",
+          "what": "First, 16:9"
+        },
+        {
+          "where": "Logo plate",
+          "what": "440 × 144 px"
+        },
+        {
+          "where": "GitHub README",
+          "what": "Top logo"
+        },
+        {
+          "where": "Post on X",
+          "what": "Thank-you post"
+        }
       ]
     },
     {
       "id": "gold",
-      "name": "Gold",
-      "headline": "A card among the films",
+      "name": "Elite",
       "price": null,
-      "perks": [
-        "A pinned card in the gallery, marked Sponsored",
-        "Logo on the landing page",
-        "Logo in the GitHub README"
+      "gets": [
+        {
+          "where": "Card on the wall",
+          "what": "Pinned, 16:9"
+        },
+        {
+          "where": "Logo plate",
+          "what": "340 × 112 px"
+        },
+        {
+          "where": "GitHub README",
+          "what": "Logo"
+        },
+        {
+          "where": "Post on X",
+          "what": null
+        }
       ]
     },
     {
       "id": "silver",
-      "name": "Silver",
-      "headline": "Your logo on this page",
+      "name": "Pro",
       "price": null,
-      "perks": [
-        "Logo on the landing page",
-        "Name in the GitHub README"
+      "gets": [
+        {
+          "where": "Card on the wall",
+          "what": null
+        },
+        {
+          "where": "Logo plate",
+          "what": "280 × 96 px"
+        },
+        {
+          "where": "GitHub README",
+          "what": "Name"
+        },
+        {
+          "where": "Post on X",
+          "what": null
+        }
       ]
     }
   ],
@@ -58,18 +80,28 @@
     {
       "tier": "diamond",
       "name": "gofunc",
-      "tagline": "See your goroutines. A Go execution trace viewer in the browser.",
       "url": "https://gofunc.xyz",
       "logoUrl": "/sponsors/gofunc.svg",
-      "videoId": "gofunc"
+      "videoId": "gofunc",
+      "nameSuffix": ".xyz",
+      "nameFont": "geist-pixel"
     },
     {
       "tier": "diamond",
       "name": "Meadows",
-      "tagline": "Custom folder icons and folder pets for Mac.",
       "url": "https://trymeadows.site",
       "logoUrl": "/sponsors/meadows.png",
       "videoId": "meadows"
     }
-  ]
+  ],
+  "followers": "6.5K",
+  "starsNote": "300 in the first 4 days",
+  "launchPost": {
+    "videoId": "gofunc",
+    "text": "give it your website link\nget a launch video in your own brand 😍\n\ni made it a free skill:",
+    "link": "github.com/atharvamhaske/viral-hook-launch",
+    "date": "Dec 23, 2026",
+    "replies": 30,
+    "reposts": 27
+  }
 }

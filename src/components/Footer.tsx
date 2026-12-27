@@ -32,8 +32,7 @@ function Item({ href, children }: { href: string; children: ReactNode }) {
   );
 }
 
-/** `onSubmit` and `onSponsor` are left out on the legal pages, where those links go back to the wall. */
-export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSponsor?: () => void }) {
+export function Footer() {
   return (
     <footer data-intro="fade" className={cn("overflow-hidden pt-4", gutter)}>
       <div className="rounded-[24px] bg-tile p-6 shadow-track sm:p-10">
@@ -73,24 +72,9 @@ export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSpons
             </div>
           </div>
           <Column title="Wall">
-            {onSubmit ? (
-              <li>
-                <button type="button" onClick={onSubmit} className={link}>
-                  Submit a video
-                </button>
-              </li>
-            ) : (
-              <Item href="/">Films</Item>
-            )}
-            {onSponsor ? (
-              <li>
-                <button type="button" onClick={onSponsor} className={link}>
-                  Become a sponsor
-                </button>
-              </li>
-            ) : (
-              <Item href="/#sponsors-title">Sponsors</Item>
-            )}
+            <Item href="/">Films</Item>
+            <Item href="/submit">Submit a film</Item>
+            <Item href="/sponsor">Become a sponsor</Item>
             <Item href="/#make">Make yours</Item>
           </Column>
           <Column title="Skill">
@@ -106,8 +90,8 @@ export function Footer({ onSubmit, onSponsor }: { onSubmit?: () => void; onSpons
             ))}
           </Column>
           <Column title="Legal">
-            <Item href="/terms.html">Terms of service</Item>
-            <Item href="/privacy.html">Privacy policy</Item>
+            <Item href="/terms">Terms of service</Item>
+            <Item href="/privacy">Privacy policy</Item>
             <Item href="/sitemap.xml">Sitemap</Item>
             <Item href="/robots.txt">robots.txt</Item>
             <Item href="/llms.txt">llms.txt</Item>

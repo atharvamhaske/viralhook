@@ -1,0 +1,9 @@
+# Copy to .dev.vars for `wrangler dev`. In production each of these is a secret: `npx wrangler secret put NAME`.
+BASE_URL=http://127.0.0.1:8787
+BETTER_AUTH_SECRET=   # openssl rand -hex 32
+GITHUB_CLIENT_ID=     # GitHub OAuth app, callback <BASE_URL>/api/auth/callback/github
+GITHUB_CLIENT_SECRET=
+ADMIN_EMAILS=         # comma-separated emails that get the admin role
+DEV_LOGIN=1           # local only: email and password sign-in for testing
+GOOGLE_CLIENT_ID=     # optional, Google OAuth client, callback <BASE_URL>/api/auth/callback/google
+GOOGLE_CLIENT_SECRET=

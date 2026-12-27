@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <g id="seven" fill="#000000"><path d="M250 225H750V375L550 775H400L600 375H250Z" /></g>
-  <g id="play" fill="#000000"><path d="M250 425L450 525L250 625Z" /></g>
+  <g id="burst"><path fill="#000000" stroke="#000000" stroke-width="70" stroke-linejoin="round" d="M500.0 110.0L630.2 229.7L804.9 256.8L792.5 433.2L880.2 586.8L734.5 687.0L669.2 851.4L500.0 800.0L330.8 851.4L265.5 687.0L119.8 586.8L207.5 433.2L195.1 256.8L369.8 229.7Z" /></g>
+  <g id="play"><path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="40" stroke-linejoin="round" d="M405 365L650 500L405 635Z" /></g>
 </svg>

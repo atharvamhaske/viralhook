@@ -7,3 +7,9 @@
     @apply bg-canvas font-sans text-ink antialiased selection:bg-brand selection:text-white;
   }
 }
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("/fonts/GeistPixel-Circle.woff2") format("woff2");
+  font-display: swap;
+}

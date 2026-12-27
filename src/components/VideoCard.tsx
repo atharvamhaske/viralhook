@@ -2,15 +2,15 @@ import { ArrowUpRight, Bookmark, Check, Copy, Eye } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { pinnedFilmIds, type Video } from "../data";
 import { prefersReducedMotion, useCopy } from "../lib/hooks";
-import { cn, compact } from "../lib/utils";
+import { cn, compact, domain } from "../lib/utils";
 import { focusRing, Swap } from "./Button";
 import { filmButton, textLink, tip } from "./ui";
 
 /** Gaps shrink towards the end, so the cards arrive as one wave. */
 export const cardDelay = (index: number) => ({ animationDelay: `${60 + 130 * (1 - 0.65 ** index)}ms` });
 export const cardClass =
-  "relative animate-rise rounded-[24px] p-2 transition-colors duration-200 ease-out hover:bg-tile has-[:focus-visible]:bg-tile motion-reduce:animate-none";
-export const filmClass = "relative block aspect-video w-full overflow-hidden rounded-[16px]";
+  "relative animate-rise rounded-[18px] p-1.5 transition-colors duration-200 ease-out hover:bg-tile has-[:focus-visible]:bg-tile motion-reduce:animate-none";
+export const filmClass = "relative block aspect-video w-full overflow-hidden rounded-[12px]";
 /** Controls shrink out of sight until the card is hovered or focused, then pop in one after another. */
 const pop =
   "transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity [@media(hover:hover)]:scale-75 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/film:scale-100 [@media(hover:hover)]:group-hover/film:opacity-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:scale-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:opacity-100";
@@ -146,7 +146,7 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
         <div className="min-w-0 grow leading-tight">
           <h3 className="truncate text-[15px] font-semibold tracking-[-0.02em]">
             <a href={video.productUrl} target="_blank" rel="noopener" className={textLink}>
-              {video.product}
+              {domain(video.productUrl)}
             </a>
           </h3>
           <p className="mt-0.5 truncate text-[13px] text-muted">

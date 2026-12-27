@@ -2,3 +2,5 @@ node_modules
 dist
 .DS_Store
 .capy-managed.json
+.dev.vars
+.wrangler

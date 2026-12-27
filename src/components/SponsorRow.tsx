@@ -5,16 +5,16 @@ import { Arrow, focusRing } from "./Button";
 import { gutter } from "./ui";
 
 /** The tier is shown by size alone: the higher the tier, the larger the plate and the logo. */
-const sizes: Record<TierId, { plate: string; logo: string; name: string }> = {
-  diamond: { plate: "h-36 w-full sm:w-[440px]", logo: "size-14", name: "text-[32px]" },
-  gold: { plate: "h-28 w-full sm:w-[340px]", logo: "size-10", name: "text-[24px]" },
-  silver: { plate: "h-24 w-full sm:w-[280px]", logo: "size-8", name: "text-[19px]" },
+const sizes: Record<TierId, { size: string; plate: string; logo: string; name: string }> = {
+  diamond: { size: "440 × 144", plate: "h-36 w-full sm:w-[440px]", logo: "size-14", name: "text-[32px]" },
+  gold: { size: "340 × 112", plate: "h-28 w-full sm:w-[340px]", logo: "size-10", name: "text-[24px]" },
+  silver: { size: "280 × 96", plate: "h-24 w-full sm:w-[280px]", logo: "size-8", name: "text-[19px]" },
 };
 const label = "text-[12px] font-semibold uppercase tracking-[0.16em] text-faint";
 const press =
   "transition-[transform,background-color,box-shadow,color] duration-150 ease-out active:scale-[0.985] motion-reduce:active:scale-100";
 
-export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
+export function SponsorRow() {
   const { sponsors, tiers } = sponsorship;
   const filled = tiers.filter((tier) => sponsors.some((s) => s.tier === tier.id));
   return (
@@ -38,21 +38,27 @@ export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
                     target="_blank"
                     rel="noopener"
                     className={cn(
-                      "flex flex-col items-center justify-center gap-2 rounded-[24px] bg-paper shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
+                      "flex items-center justify-center rounded-[24px] bg-paper shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
                       sizes[tier.id].plate,
                       press,
                       focusRing,
                     )}
                   >
                     <span
-                      className={cn("flex items-center gap-3 font-semibold tracking-[-0.035em]", sizes[tier.id].name)}
+                      className={cn(
+                        "flex items-center gap-3 font-semibold tracking-[-0.035em]",
+                        { "font-['Geist_Pixel'] font-normal tracking-[-0.04em]": s.nameFont === "geist-pixel" },
+                        sizes[tier.id].name,
+                      )}
                     >
                       {s.logoUrl && (
                         <img src={s.logoUrl} alt="" className={cn("object-contain", sizes[tier.id].logo)} />
                       )}
-                      {s.name}
+                      <span>
+                        {s.name}
+                        {s.nameSuffix && <span className="text-faint">{s.nameSuffix}</span>}
+                      </span>
                     </span>
-                    <span className="max-w-[80%] truncate text-[13px] text-muted">{s.tagline}</span>
                   </a>
                 </li>
               ))}
@@ -61,14 +67,14 @@ export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
       ))}
       <div className="mt-9">
         <h3 className={label}>Open slots</h3>
-        <ul className="mt-4 flex flex-wrap justify-center gap-4">
+        <ul className="mt-4 flex flex-wrap items-end justify-center gap-4">
           {tiers.map((tier) => (
             <li key={tier.id} className="w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={onSponsor}
+              <a
+                href="/sponsor#plans"
                 className={cn(
-                  "flex h-24 w-full flex-col items-center justify-center gap-1.5 rounded-[22px] bg-tile text-muted shadow-track hover:bg-tile-hover hover:text-ink sm:w-[280px]",
+                  "flex flex-col items-center justify-center gap-1.5 rounded-[22px] bg-tile text-muted shadow-track hover:bg-tile-hover hover:text-ink",
+                  sizes[tier.id].plate,
                   press,
                   focusRing,
                 )}
@@ -78,16 +84,15 @@ export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
                   Your logo here
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">
-                  {tier.name} sponsor
+                  {tier.name} · {sizes[tier.id].size}
                 </span>
-              </button>
+              </a>
             </li>
           ))}
         </ul>
       </div>
-      <button
-        type="button"
-        onClick={onSponsor}
+      <a
+        href="/sponsor"
         className={cn(
           "group mt-8 inline-flex items-center gap-1.5 rounded-md text-[15px] font-medium text-ink/80 transition-colors duration-150 hover:text-ink",
           focusRing,
@@ -95,7 +100,7 @@ export function SponsorRow({ onSponsor }: { onSponsor: () => void }) {
       >
         Become a sponsor
         <Arrow />
-      </button>
+      </a>
     </section>
   );
 }

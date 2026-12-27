@@ -18,7 +18,6 @@ export function PartnerCard({ index, sponsor }: { index: number; sponsor: Sponso
       >
         {sponsor.logoUrl && <img src={sponsor.logoUrl} alt="" className="mb-3 size-12 rounded-xl" />}
         <span className="text-[20px] font-semibold tracking-[-0.025em]">{sponsor.name}</span>
-        <span className="mt-1 max-w-[280px] text-[14px] leading-[1.45] text-muted">{sponsor.tagline}</span>
       </a>
       <p className="px-1 pb-1 pt-3 text-[13px] leading-9 text-muted">Sponsored</p>
     </article>

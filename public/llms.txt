@@ -13,6 +13,8 @@ The skill reads a site's name, logo, brand colour, fonts, headline and screensho
 ## This site
 
 - [The wall](https://viralhooklaunch.lol/): every film, with its maker, category, view count and a link to the original post on X
+- [Sponsor](https://viralhooklaunch.lol/sponsor): the three sponsor ranks, what each includes and at what size, and answers
+- [Submit a film](https://viralhooklaunch.lol/submit): sign in with GitHub and send the X post of a film made with the skill
 - [Terms of service](https://viralhooklaunch.lol/terms)
 - [Privacy policy](https://viralhooklaunch.lol/privacy)
 
@@ -20,4 +22,4 @@ The skill reads a site's name, logo, brand colour, fonts, headline and screensho
 
 - Made by [@AtharvaXDevs](https://x.com/AtharvaXDevs)
 - Sponsors: [gofunc](https://gofunc.xyz), a Go execution trace viewer in the browser; [Meadows](https://trymeadows.site), custom folder icons and folder pets for Mac
-- Films belong to their makers. To submit one, post it on X, tag @AtharvaXDevs and use Submit on the site.
+- Films belong to their makers. To submit one, post it on X, then sign in on the Submit page and send the post.
