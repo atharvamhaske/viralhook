@@ -1,3 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000">
-  <path id="burst" fill="#F4590B" fill-rule="evenodd" d="M920 500L712 602L762 828L552 729L407 909L353 684L122 682L265 500L122 318L353 316L407 91L552 271L762 172L712 398ZM430 615L630 500L430 385Z" />
+  <g transform="translate(-15 0)">
+    <g id="slashes"><path fill="#F4590B" d="M250 200H370L250 800H130ZM440 200H560L440 800H320Z" /></g>
+    <g id="play"><path fill="#F4590B" d="M630 200L900 500L510 800Z" /></g>
+  </g>
 </svg>
