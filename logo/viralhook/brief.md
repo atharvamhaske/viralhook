@@ -6,25 +6,19 @@
 - Keywords: energy, play, bold.
 - Lives in: site header, favicon, GitHub README, OG image. Must read at 16 px.
 
-## References studied
-
-- A cube drawn as three separate faces: depth comes from the form and the gaps, not from shading.
-- A seven-blade pinwheel seen at an angle: the blades grow toward the viewer and leave a hole in the middle.
-- A set of sharp sparks and bursts: straight edges, pointed tips, one colour.
-
 ## Concepts
 
-1. `seven blades + play void, in perspective` -> **Chosen.**
-2. `burst + play, extruded` -> a seven-point star with a thick edge and a white play triangle.
+1. `burst + play, one piece` -> a sharp seven-point burst with the play triangle cut out of it. **Chosen.**
+2. `seven separate spikes + play` -> the same idea in pieces. Dropped: the gaps between pieces looked untidy.
 3. `V initial + fold` -> one ribbon folded into a V.
 
 ## Rules
 
-- Seven spikes, one per second of film: wide at the play button, narrowing to a sharp tip, separated by even gaps. Pointed, never petal-shaped, so it reads as a spark and not a flower.
-- A solid play triangle sits upright in the middle. It is never tilted or stretched, so it always reads as a play button. The blades stop an even gap short of it.
-- Tip radius 420, shoulder radius 310, all from one centre. One spike points the same way as the play triangle, so the top half mirrors the bottom half exactly. Nothing is tilted or stretched.
-- Two flat colours: orange blades, and a play triangle in ink on light backgrounds or white on dark ones. No gradient, no shadow, no tile behind it.
+- One solid shape. Seven points, sharp corners only, radii 420 and 235 from one centre.
+- One point aims right, the way the play triangle does, so the top half mirrors the bottom half.
+- The play triangle is a real hole, so whatever is behind the mark shows through. It works on any background in one colour.
+- Flat orange. No gradient, no shadow, no gaps, no tile behind it.
 
 ## Story
 
-Seven blades burst outward from a play button. Seven for the seven seconds, the burst for a post taking off, and the play button dead centre, the way the logo stays centred in every film.
+Seven points for seven seconds. The burst is the moment a post takes off, and the play button cut through its middle says it is a film.
