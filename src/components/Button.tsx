@@ -5,24 +5,26 @@ import { useCopy } from "../lib/hooks";
 import { cn } from "../lib/utils";
 
 export const focusRing =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand";
 
 export const buttonVariants = cva(
   [
-    "group inline-flex items-center justify-center gap-2 border font-medium tracking-[-0.15px]",
-    "transition-[transform,background-color,border-color] duration-150 ease-out active:scale-[0.97]",
-    "shadow-raised active:shadow-pressed motion-reduce:transition-none motion-reduce:active:scale-100",
+    "group inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] text-[14px] font-medium",
+    "transition-[transform,background-color,box-shadow] duration-150 ease-out active:scale-[0.97]",
+    "motion-reduce:transition-none motion-reduce:active:scale-100",
     focusRing,
   ],
   {
     variants: {
       variant: {
-        primary: "border-accent-dark bg-accent text-paper hover:bg-accent-hover",
-        secondary: "border-key-line bg-key text-key-ink hover:bg-key-hover",
+        primary: "bg-brand text-ink shadow-solid hover:bg-brand-hover active:shadow-solid-pressed",
+        dark: "bg-ink text-paper shadow-dark hover:bg-ink-hover active:shadow-[inset_0_1.5px_2px_#000000,0_0_0_0.5px_#000000]",
+        secondary: "bg-paper text-ink shadow-outline hover:bg-paper-hover active:shadow-outline-pressed",
       },
       size: {
-        sm: "min-h-10 rounded-lg px-3 py-2 text-[13px]",
-        lg: "min-h-12 rounded-xl px-[18px] py-3 text-[14px]",
+        sm: "h-8 px-2.5",
+        lg: "h-9 px-3",
+        xl: "h-11 rounded-[13px] px-4 text-[15px] font-semibold",
       },
     },
     defaultVariants: { variant: "primary", size: "lg" },
@@ -43,7 +45,7 @@ export function Arrow() {
   return (
     <ArrowRight
       aria-hidden
-      className="size-4 transition-transform duration-150 ease-out group-hover:translate-x-[3px] motion-reduce:transition-none"
+      className="size-4 transition-transform duration-150 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
     />
   );
 }

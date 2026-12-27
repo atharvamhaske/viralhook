@@ -4,6 +4,6 @@
 
 @layer base {
   body {
-    @apply bg-canvas font-sans text-ink antialiased selection:bg-accent-soft;
+    @apply bg-canvas font-sans text-ink antialiased selection:bg-brand selection:text-ink;
   }
 }

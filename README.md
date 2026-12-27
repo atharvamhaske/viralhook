@@ -21,6 +21,7 @@ npm run dev
 | --- | --- |
 | `previewUrl` | Optional short clip for hover. Start it after the flashing opening. Without it, the full film plays |
 | `views`, `likes`, `bookmarks` | Read from the X post by hand. Use `null` when unknown |
+| `posterUrl` | Use the film's end card, where the logo and name show |
 | `categories` | The first one shows on the card |
 | `hasSound` | Set to `true` to show the sound button. Only for sound you have the rights to |
 
@@ -32,6 +33,27 @@ ffmpeg -ss 2.4 -i film.mp4 -an -vf "fps=30,scale=800:-2" -crf 25 -pix_fmt yuv420
 
 ## Sponsors
 
-Edit `src/data/sponsors.json`. Set `topSponsor` or `gridPartner` to `{ "name", "tagline", "url", "logoUrl", "cta" }`. While they are `null`, the page shows the open slot. A slot's `price` shows as "Ask for price" until you set it.
+<a href="https://gofunc.xyz"><img src="public/sponsors/gofunc.svg" alt="gofunc" height="56"></a>
+&nbsp;&nbsp;
+<a href="https://trymeadows.site"><img src="public/sponsors/meadows.png" alt="Meadows" height="56"></a>
+
+- [gofunc](https://gofunc.xyz) (Diamond): see your goroutines. A Go execution trace viewer in the browser.
+- [Meadows](https://trymeadows.site) (Gold): custom folder icons and folder pets for Mac.
+
+Sponsors lead the wall, appear on the landing page and are listed here. To sponsor, open the site and press Sponsor, or DM [@AtharvaXDevs](https://x.com/AtharvaXDevs).
+
+### Edit sponsors
+
+Edit `src/data/sponsors.json`. Add a sponsor to `sponsors`:
+
+```json
+{ "tier": "gold", "name": "Acme", "tagline": "What it does", "url": "https://acme.com", "logoUrl": "/sponsors/acme.svg", "videoId": "acme" }
+```
+
+- `videoId` is optional. With it, the sponsor's film leads the wall with a Sponsor badge, in the order sponsors are listed.
+- A `gold` sponsor without a film gets a card among the films instead.
+- Every sponsor gets a badge in the Sponsors section, linked to their site.
+
+Set each tier's `price` when you have one. Until then it shows "Ask for price".
 
 Films belong to their makers. Each card links to the original post.

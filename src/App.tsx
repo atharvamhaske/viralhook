@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import { Closing } from "./components/Closing";
 import { Footer } from "./components/Footer";
 import { Gallery } from "./components/Gallery";
-import { Hero } from "./components/Hero";
+import { Intro } from "./components/Intro";
 import { Navbar } from "./components/Navbar";
 import { SponsorModal } from "./components/SponsorModal";
-import { SponsorStrip } from "./components/SponsorStrip";
+import { SponsorRow } from "./components/SponsorRow";
 import { Steps } from "./components/Steps";
 import { SubmitModal } from "./components/SubmitModal";
 import { VideoModal } from "./components/VideoModal";
@@ -16,6 +17,7 @@ type Sheet = "submit" | "sponsor" | null;
 export function App() {
   const { saved, toggle } = useSaved();
   const [filmId, setFilmId] = useState(() => new URLSearchParams(location.search).get("film"));
+  const [query, setQuery] = useState("");
   const [sheet, setSheet] = useState<Sheet>(null);
   const film = videos.find((v) => v.id === filmId) ?? null;
 
@@ -34,17 +36,15 @@ export function App() {
   const sponsor = () => openSheet("sponsor");
 
   return (
-    <div className="px-3 sm:px-8">
-      <div className="mx-auto max-w-[1160px] border-x border-line">
-        <Navbar onSubmit={submit} onSponsor={sponsor} />
-        <main>
-          <Hero onSubmit={submit} />
-          <SponsorStrip onSponsor={sponsor} />
-          <Gallery saved={saved} onSave={toggle} onOpen={setFilmId} onSubmit={submit} onSponsor={sponsor} />
-          <Steps onSubmit={submit} />
-        </main>
-        <Footer onSubmit={submit} onSponsor={sponsor} />
-      </div>
+    <Intro>
+      <Navbar query={query} onQuery={setQuery} onSubmit={submit} onSponsor={sponsor} />
+      <main>
+        <Gallery query={query} onQuery={setQuery} saved={saved} onSave={toggle} onOpen={setFilmId} onSubmit={submit} />
+        <SponsorRow onSponsor={sponsor} />
+        <Steps />
+        <Closing onSponsor={sponsor} />
+      </main>
+      <Footer onSubmit={submit} onSponsor={sponsor} />
       <VideoModal
         video={film}
         saved={film !== null && saved.includes(film.id)}
@@ -54,6 +54,6 @@ export function App() {
       />
       <SubmitModal open={sheet === "submit"} onClose={() => setSheet(null)} />
       <SponsorModal open={sheet === "sponsor"} onClose={() => setSheet(null)} />
-    </div>
+    </Intro>
   );
 }

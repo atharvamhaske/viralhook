@@ -111,7 +111,7 @@ export function Player({
       role="group"
       className="outline-none"
     >
-      <div className="relative aspect-video overflow-hidden rounded-[10px] bg-stage">
+      <div className="relative aspect-video overflow-hidden rounded-2xl bg-stage">
         <video
           ref={film}
           src={video.videoUrl}
@@ -143,15 +143,24 @@ export function Player({
         )}
       </div>
       <div className="mt-2 flex items-center gap-1">
-        <button type="button" aria-label={playing ? "Pause" : "Play"} onClick={toggle} className={cn(iconButton, "text-ink")}>
-          {playing ? <Pause aria-hidden className="size-4 fill-current" /> : <Play aria-hidden className="size-4 fill-current" />}
+        <button
+          type="button"
+          aria-label={playing ? "Pause" : "Play"}
+          onClick={toggle}
+          className={cn(iconButton, "text-ink")}
+        >
+          {playing ? (
+            <Pause aria-hidden className="size-4 fill-current" />
+          ) : (
+            <Play aria-hidden className="size-4 fill-current" />
+          )}
         </button>
-        <span className="mr-2 shrink-0 font-mono text-[11px] tabular-nums text-muted">
+        <span className="mr-2 shrink-0 text-[13px] tabular-nums text-muted">
           <span ref={time}>0:00</span> / {video.duration}
         </span>
         <span className="relative mr-2 h-8 min-w-0 grow">
           <span className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 overflow-hidden rounded-full bg-line">
-            <span ref={fill} className="block size-full origin-left scale-x-0 bg-accent" />
+            <span ref={fill} className="block size-full origin-left scale-x-0 bg-brand" />
           </span>
           <input
             ref={scrubber}
@@ -164,8 +173,8 @@ export function Player({
             onChange={(e) => seek(Number(e.target.value))}
             className={cn(
               "absolute inset-0 w-full cursor-pointer appearance-none rounded bg-transparent",
-              "[&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-accent",
-              "[&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-accent",
+              "[&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-brand",
+              "[&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-brand",
               focusRing,
             )}
           />
@@ -183,7 +192,7 @@ export function Player({
           {flashing ? <Zap aria-hidden className="size-4" /> : <ZapOff aria-hidden className="size-4" />}
         </Toggle>
         <Toggle on={loop} label={loop ? "Loop: on" : "Loop: off"} onClick={() => onPlayback({ loop: !loop })}>
-          <Repeat aria-hidden className={cn("size-4", { "text-accent": loop })} />
+          <Repeat aria-hidden className={cn("size-4", { "text-ink": loop })} />
         </Toggle>
         <button
           type="button"

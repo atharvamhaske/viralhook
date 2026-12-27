@@ -1,13 +1,39 @@
-import { ArrowUpRight, Maximize2, Play } from "lucide-react";
+import { ArrowUpRight, Bookmark, Check, Copy, Eye } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
-import type { Video } from "../data";
-import { prefersReducedMotion } from "../lib/hooks";
-import { cn, compact, formatDate } from "../lib/utils";
-import { focusRing } from "./Button";
-import { SaveButton } from "./SaveButton";
-import { ExternalLink } from "./ui";
+import { pinnedFilmIds, type Video } from "../data";
+import { prefersReducedMotion, useCopy } from "../lib/hooks";
+import { cn, compact } from "../lib/utils";
+import { focusRing, Swap } from "./Button";
+import { filmButton, textLink } from "./ui";
 
-const badge = "absolute rounded bg-stage/85 px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-paper";
+/** Gaps shrink towards the end, so the cards arrive as one wave. */
+export const cardDelay = (index: number) => ({ animationDelay: `${60 + 130 * (1 - 0.65 ** index)}ms` });
+export const cardClass =
+  "relative animate-rise rounded-[24px] p-2 transition-colors duration-200 ease-out hover:bg-tile has-[:focus-visible]:bg-tile motion-reduce:animate-none";
+export const filmClass = "relative block aspect-video w-full overflow-hidden rounded-[16px]";
+const chip =
+  "flex h-6 items-center gap-1 rounded-full bg-stage/60 px-2 text-[12px] font-medium tabular-nums text-paper shadow-[inset_0_0_0_0.5px_#ffffff33] backdrop-blur-md";
+
+function Avatar({ handle, name }: { handle: string; name: string }) {
+  const [missing, setMissing] = useState(false);
+  const shape = "size-9 shrink-0 rounded-full bg-tile shadow-[0_0_0_0.5px_#00000029,0_1px_2px_#0000001f]";
+  if (missing)
+    return (
+      <span aria-hidden className={cn(shape, "grid place-items-center text-[14px] font-semibold text-muted")}>
+        {name.charAt(0).toUpperCase()}
+      </span>
+    );
+  return (
+    <img
+      src={`/avatars/${handle}.jpg`}
+      alt=""
+      width={36}
+      height={36}
+      onError={() => setMissing(true)}
+      className={cn(shape, "object-cover")}
+    />
+  );
+}
 
 type Props = { video: Video; index: number; saved: boolean; onSave: () => void; onOpen: () => void };
 
@@ -15,6 +41,7 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
   const player = useRef<HTMLVideoElement>(null);
   const [wanted, setWanted] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const { copied, copy } = useCopy(video.prompt);
 
   const preview = (e: PointerEvent) => {
     if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
@@ -31,76 +58,113 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
 
   return (
     <article
-      style={{ animationDelay: `${240 + index * 50}ms` }}
-      className="flex animate-rise flex-col rounded-2xl border border-line bg-paper p-1.5 transition-colors duration-150 hover:border-key-line motion-reduce:animate-none"
+      data-intro="film"
+      style={cardDelay(index)}
+      className={cn(cardClass, "group/film")}
+      onPointerEnter={preview}
+      onPointerLeave={stop}
     >
-      <button
-        type="button"
-        aria-label={`Play the ${video.product} film`}
-        onClick={onOpen}
-        onPointerEnter={preview}
-        onPointerLeave={stop}
-        className={cn(
-          "group relative block aspect-video w-full overflow-hidden rounded-[10px] bg-stage transition-transform duration-150 ease-out active:scale-[0.985] motion-reduce:active:scale-100",
-          focusRing,
-        )}
-      >
-        <img src={video.posterUrl} alt="" loading="lazy" width={1280} height={720} className="absolute inset-0 size-full object-cover" />
-        <video
-          ref={player}
-          src={video.previewUrl ?? video.videoUrl}
-          muted
-          loop
-          playsInline
-          preload="none"
-          onPlaying={() => setPlaying(true)}
-          className={cn("absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-150", {
-            "opacity-100": wanted && playing,
-          })}
-        />
-        <span className={cn(badge, "left-2 top-2")}>
-          {video.views === null ? "New" : `${compact(video.views)} views`}
-        </span>
-        <span className="absolute right-2 top-2 grid size-7 scale-95 place-items-center rounded-md bg-paper text-ink opacity-0 transition-[transform,opacity] duration-150 ease-out group-hover:scale-100 group-hover:opacity-100 motion-reduce:scale-100">
-          <Maximize2 aria-hidden className="size-3.5" />
-        </span>
-        <span className={cn(badge, "bottom-2 right-2 flex items-center gap-1")}>
-          <Play aria-hidden className="size-2.5 fill-current" />
-          {video.duration}
-        </span>
-      </button>
-      <div className="flex grow flex-col justify-between gap-2.5 px-2 pb-1 pt-3">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="truncate text-[15px] font-medium tracking-[-0.2px]">
-            <button type="button" onClick={onOpen} className={cn("rounded-sm", focusRing)}>
+      <div data-intro="frame" className="relative">
+        <button
+          type="button"
+          aria-label={`Play the ${video.product} film`}
+          onClick={onOpen}
+          className={cn(
+            filmClass,
+            "bg-stage shadow-[0_1px_2px_#0000001f] transition-transform duration-150 ease-out active:scale-[0.985] motion-reduce:active:scale-100",
+            focusRing,
+          )}
+        >
+          <img
+            src={video.posterUrl}
+            alt=""
+            width={1280}
+            height={720}
+            className="absolute inset-0 size-full object-cover"
+          />
+          <video
+            ref={player}
+            src={video.previewUrl ?? video.videoUrl}
+            muted
+            loop
+            playsInline
+            preload="none"
+            onPlaying={() => setPlaying(true)}
+            className={cn("absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-150", {
+              "opacity-100": wanted && playing,
+            })}
+          />
+          <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-frame" />
+          {pinnedFilmIds.includes(video.id) && (
+            <span className="absolute left-2.5 top-2.5 flex h-6 items-center rounded-full bg-brand px-2 text-[12px] font-semibold text-ink shadow-solid">
+              Sponsor
+            </span>
+          )}
+          <span className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between">
+            <span className={chip}>{video.categories[0]}</span>
+            {video.views !== null && (
+              <span className={chip}>
+                <Eye aria-hidden className="size-3.5" />
+                {compact(video.views)}
+                <span className="sr-only"> views on X</span>
+              </span>
+            )}
+          </span>
+        </button>
+        <div className="absolute right-2.5 top-2.5 flex gap-1.5 transition-opacity duration-200 ease-out group-hover/film:opacity-100 group-has-[:focus-visible]/film:opacity-100 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/film:opacity-100 [@media(hover:hover)]:group-has-[:focus-visible]/film:opacity-100">
+          <button
+            type="button"
+            aria-label={`Copy the ${video.product} prompt`}
+            title="Copy prompt"
+            onClick={copy}
+            className={filmButton}
+          >
+            <Swap
+              on={copied}
+              from={<Copy aria-hidden className="size-4" />}
+              to={<Check aria-hidden className="size-4" />}
+            />
+          </button>
+          <button
+            type="button"
+            aria-pressed={saved}
+            aria-label={`Save ${video.product}`}
+            title={saved ? "Saved" : "Save"}
+            onClick={onSave}
+            className={filmButton}
+          >
+            <Bookmark aria-hidden className={cn("size-4", { "fill-brand text-brand": saved })} />
+          </button>
+        </div>
+      </div>
+      <div data-intro="fade" className="flex items-center gap-2.5 px-1 pb-1 pt-3">
+        <Avatar handle={video.xHandle} name={video.creatorName} />
+        <div className="min-w-0 grow leading-tight">
+          <h3 className="truncate text-[15px] font-semibold tracking-[-0.02em]">
+            <a href={video.productUrl} target="_blank" rel="noopener" className={textLink}>
               {video.product}
-            </button>
+            </a>
           </h3>
-          <p className="shrink-0 font-mono text-[11px] text-faint">
-            {video.categories[0]} · {formatDate(video.date).replace(/, \d{4}$/, "")}
+          <p className="mt-0.5 truncate text-[13px] text-muted">
+            <a href={`https://x.com/${video.xHandle}`} target="_blank" rel="noopener" className={textLink}>
+              @{video.xHandle}
+            </a>
           </p>
         </div>
-        <div className="flex items-center justify-between gap-2 text-[12px]">
-            <a
-              href={`https://x.com/${video.xHandle}`}
-              target="_blank"
-              rel="noopener"
-              className={cn("group/creator flex min-w-0 items-center gap-2 rounded-sm text-muted", focusRing)}
-            >
-              <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-medium text-paper">
-                {video.creatorName[0]}
-              </span>
-              <span className="truncate transition-colors duration-150 group-hover/creator:text-accent-dark">
-                @{video.xHandle}
-              </span>
-            </a>
-          <span className="flex shrink-0 items-center gap-1 text-muted">
-              <ExternalLink href={video.xPostUrl} className="inline-flex items-center gap-0.5 py-1.5">
-                Open on X <ArrowUpRight aria-hidden className="size-3" />
-              </ExternalLink>
-            <SaveButton product={video.product} saved={saved} onToggle={onSave} />
-          </span>
-        </div>
+        <a
+          href={video.xPostUrl}
+          target="_blank"
+          rel="noopener"
+          aria-label={`Open the ${video.product} post on X`}
+          title="Open on X"
+          className={cn(
+            "grid size-8 shrink-0 place-items-center rounded-full bg-paper text-muted shadow-outline",
+            "transition-[transform,color,box-shadow] duration-150 ease-out hover:text-ink active:scale-[0.94] active:shadow-outline-pressed motion-reduce:active:scale-100",
+            focusRing,
+          )}
+        >
+          <ArrowUpRight aria-hidden className="size-4" />
+        </a>
       </div>
     </article>
   );

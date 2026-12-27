@@ -1,60 +1,46 @@
 # viralhook: build brief
 
-A tightened version of the original prompt. Paste it into an agent to rebuild or extend the site.
+A prompt for rebuilding or extending this site. It describes what exists on `main`.
 
-## Goal
+## What it is
 
-One static page that shows real launch films made with `viral-hook-launch`, and gets visitors to do one of two things: copy the install command, or submit their own film. A visitor should see real films in the first screen.
+A full-width, minimal showcase of real 7-second launch films made with the open-source agent skill [viral-hook-launch](https://github.com/atharvamhaske/viral-hook-launch). It has two jobs: get GitHub stars for the skill, and sell sponsor slots.
 
-## Rules
+## Hard rules
 
-- Follow `emil-design-eng` for motion and `atharva-design` for look and code. Where they overlap, Emil decides motion.
-- Vite, React, TypeScript, Tailwind 3. Utilities only, `cn()`, `cva` for anything with variants, tokens in `tailwind.config.ts`.
-- No backend. Films live in `src/data/videos.json`, sponsors in `src/data/sponsors.json`.
-- Only real films. Every entry links to its exact X post, and its numbers are read from that post. Unknown numbers are `null` and stay hidden.
-- No invented stats, prices, quotes or testimonials.
+- Only real films, posted on X by their makers. No sample films, no Cue film.
+- No invented stats, prices, quotes, sponsors or testimonials. Counts are read from the X post and dated.
+- Static site, no backend. Films live in `src/data/videos.json`, sponsors in `src/data/sponsors.json`.
+- The films open with rapid flashing. Hover previews start at 2.4s, the player can skip the opening, and reduced motion turns previews and the intro off.
+- Tailwind utilities only, `cn()` for classes, `cva` for buttons. No gradients, glows or emoji. No underline on hover, no separator lines in the navbar.
 
 ## Look
 
-- Canvas `#FAFAFA`, cards `#FFFFFF`, ink `#232323`, muted `#666666`, lines `#E5E5E5`, one accent `#EA580C`.
-- Host Grotesk for headings, Inter for text, Geist Mono for commands, badges and the wordmark.
-- A 1160px frame drawn by two hairlines. No gradients, glows, emoji or card shadows. Only buttons are raised.
+- Full width with a 16 to 24px gutter. White canvas `#FFFFFF`, tile `#F4F4F5`, ink `#1C1C1E`.
+- Brand orange `#FF6A1A` (hover `#FF7A33`, deep `#C2410C`) on primary buttons, the wordmark's "o", focus rings, the Sponsor badge, saved state and the player progress.
+- Open Runde 400/500/600 for text, Geist Mono for commands.
+- Surfaces are built from layered shadows, as on shwn.design: a half-pixel outer edge, a white inner highlight on top, a darker inner edge below, and a short drop shadow. Buttons press in (the shadow inverts and the button scales to 0.97). Tracks such as the filter bar are recessed, with a raised white thumb that slides.
+- Corners: 10px buttons, 12px tracks, 16px films, 24px cards, 28px panels.
+- Motion: 150 to 200ms, `cubic-bezier(0.23, 1, 0.32, 1)` for entering and pressing, `cubic-bezier(0.77, 0, 0.175, 1)` for things that travel. Only transform, opacity and colour animate.
 
-## What to take from each reference
+## Page, top to bottom
 
-| Site | Take | Leave |
-| --- | --- | --- |
-| cuedesign.space | Compact centred hero, gallery straight after it, framed cards that rise in | Announcement bar, mascots, pill filters |
-| prettydmg.com | One marked word in the headline, small count beside the section title, inset media | Dark theme, hand-drawn accents |
-| designeer.xyz | Quiet catalogue tone, creator and save button under each item | Sidebar |
-| motionvideo.xyz | Large player with prompt, facts and similar films in a side rail | Yellow buttons, plan upsell |
-| whatships.com | Date, duration, creator and source link on every card | Long titles |
-| directors.gallery | Focused viewing with a clear next action | Starfield hero |
-| lowkey.so | Two plain sort buttons, partner card inside the grid | Email capture |
+1. **Navbar** (56px, sticky): wordmark, Submit, Sponsor, search with Cmd/Ctrl+K, a dark GitHub Star button with the live star count, and an orange Install skill button that copies the command.
+2. **Wall**: a recessed filter track (All, categories, Saved) and a sort track (Latest, Most viewed). The headline "One URL. Seven seconds." is the first grid tile, with Copy install command, Star and Submit a video. Then the films, three across on desktop.
+3. **Film card**: the poster is the film's end card, so the product's logo and name read at a glance. Category chip bottom left, views chip bottom right. On hover the card gets a soft tile behind it, the preview plays, and Copy prompt and Save appear top right. Below: creator avatar, product name linking to the product, handle, and a round button to the X post. Sponsor films lead the wall with an orange Sponsor badge.
+4. **Sponsors**: one raised badge per sponsor (logo, name, tier, one line), linked to their site with a followed link. Under it, three tier buttons (Diamond, Gold, Silver) that open the sponsor sheet with reach numbers, perks and contact.
+5. **Make yours in 2 steps**: the install command on a dark device-style plate and the prompt on a light one, each with a round orange copy knob.
+6. **Closing panel** (dark): "Star it. Or own the top slot." with Star on GitHub (with count) and Get a sponsor slot.
+7. **Footer**: wordmark, Submit, Sponsor, GitHub, X, licence.
 
-## Interactions
+## Intro
 
-| Trigger | Result | Motion |
-| --- | --- | --- |
-| Page load | Hero lines, then cards, rise 8px and fade in | 500ms ease-out, 50 to 60ms apart |
-| Hover a film (mouse only) | A muted clip plays from after the flashing opening, and an expand icon appears | 150ms fade |
-| Leave a film | Clip stops and resets to its poster | 150ms fade |
-| Click a film | Detail view opens and plays. The URL becomes `?film=<id>` | 200ms in from 0.97, 150ms out |
-| Press any button | It scales to 0.97 and its shadow flattens | 150ms ease-out |
-| Copy | Icon and label swap to a tick and "Copied" without changing width | 150ms fade with 2px blur |
-| Change filter | Underline slides to the new tab. Cards switch at once | 200ms ease-out |
-| Cmd or Ctrl K | Search takes focus | None |
-| Save | Bookmark fills and is kept in `localStorage` | Colour only |
+On the first visit of a session the film posters land one on another in the middle of the screen, then each flies to its place on the wall while the rest of the page fades in (after lowkey.so). About two seconds. Any key, click, scroll or touch skips it. It does not run with reduced motion or when a film link is opened.
 
-With reduced motion there is no movement, no hover playback and no autoplay, and the flashing opening is skipped.
+## Film sheet
 
-## Detail view
+Opened from a card or `?film=<id>`. Player with play, loop, step by frame, skip-flashing setting and progress; product link, X post link, Copy prompt, Save, and a row to switch films.
 
-Player with play, seek, loop, full screen and a switch that skips the flashing opening. A sound button appears only when a film has sound. Beside it: prompt with copy button, views, likes, bookmarks, date, category and two more films. Space plays, arrow keys seek, Escape closes.
+## Check before shipping
 
-## Done when
-
-- It works at 390px and 1440px with no sideways scroll.
-- Every control works by keyboard and has a visible focus ring.
-- Search with no match and an empty Saved tab both explain what to do next.
-- `npm run build` passes, including the data check.
+`npm run build` (data check, typecheck, build). No horizontal scroll at 390, 1440 and 1920px. Keyboard reaches every control with a visible focus ring.

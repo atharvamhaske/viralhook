@@ -1,7 +1,7 @@
 import sponsorsJson from "./sponsors.json";
 import videosJson from "./videos.json";
 
-export const categories = ["DevTools", "AI", "SaaS", "Portfolio"] as const;
+export const categories = ["DevTools", "AI", "SaaS", "Apps", "Portfolio"] as const;
 export type Category = (typeof categories)[number];
 
 export type Video = {
@@ -24,20 +24,33 @@ export type Video = {
   hasSound?: boolean;
 };
 
-export type Sponsor = { name: string; tagline: string; url: string; logoUrl?: string; cta?: string };
+export type TierId = "diamond" | "gold" | "silver";
+
+export type Sponsor = {
+  tier: TierId;
+  name: string;
+  tagline: string;
+  url: string;
+  logoUrl?: string;
+  cta?: string;
+  /** The id of the sponsor's film in videos.json. Sponsor films lead the wall, in the order sponsors are listed. */
+  videoId?: string;
+};
 
 type Sponsors = {
   contact: { xHandle: string; email: string };
-  topSponsor: Sponsor | null;
-  gridPartner: Sponsor | null;
-  gridPosition: number;
-  slots: { name: string; detail: string; price: string | null }[];
   stats: { label: string; value: string }[];
   statsNote: string;
+  tiers: { id: TierId; name: string; headline: string; price: string | null; perks: string[] }[];
+  sponsors: Sponsor[];
 };
 
 export const videos = videosJson as Video[];
-export const sponsors = sponsorsJson as Sponsors;
+export const sponsorship = sponsorsJson as Sponsors;
+export const goldSponsor = sponsorship.sponsors.find((s) => s.tier === "gold" && !s.videoId);
+export const pinnedFilmIds = sponsorship.sponsors.flatMap((s) => s.videoId ?? []);
+/** Lower comes first; films without a sponsor all share the last place. */
+export const pinRank = (id: string) => pinnedFilmIds.indexOf(id) + 1 || pinnedFilmIds.length + 1;
 export const totalViews = videos.reduce((sum, v) => sum + (v.views ?? 0), 0);
 
 export const site = {
@@ -46,6 +59,8 @@ export const site = {
   prompt: "make a viral hook launch video for https://your-site.com",
   x: "https://x.com/AtharvaXDevs",
   xHandle: "AtharvaXDevs",
+  /** Shown until the live count arrives from GitHub. Read on 27 Dec 2026. */
+  stars: 316,
 };
 
 /** The cuts are slow enough to watch without strobing from here on. */

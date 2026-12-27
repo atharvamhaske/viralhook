@@ -20,9 +20,9 @@ export function SaveButton({
       aria-label={`Save ${product}`}
       title={saved ? "Saved" : "Save"}
       onClick={onToggle}
-      className={cn(iconButton, "aria-pressed:text-accent", className)}
+      className={cn(iconButton, "aria-pressed:text-ink", className)}
     >
-      <Bookmark aria-hidden className={cn("size-4", { "fill-current": saved })} />
+      <Bookmark aria-hidden className={cn("size-4", { "fill-brand text-brand": saved })} />
     </button>
   );
 }

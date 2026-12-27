@@ -2,10 +2,10 @@ import { useState } from "react";
 import { categories, site } from "../data";
 import { cn } from "../lib/utils";
 import { Arrow, Button, CopyButton, focusRing } from "./Button";
-import { Dialog, kicker } from "./ui";
+import { Dialog } from "./ui";
 
 const field = cn(
-  "mt-1.5 h-11 w-full rounded-lg border border-line bg-canvas px-3 text-[16px] text-ink transition-colors duration-150 placeholder:text-faint hover:border-key-line sm:text-[14px]",
+  "mt-1.5 h-11 w-full rounded-xl bg-paper shadow-outline px-3 text-[16px] text-ink transition-colors duration-150 placeholder:text-faint sm:text-[14px]",
   focusRing,
   "focus-visible:outline-offset-0",
 );
@@ -14,7 +14,12 @@ const postPattern = "https://(www\\.)?(x|twitter)\\.com/\\w+/status/\\d+.*";
 const empty = { post: "", product: "", url: "", name: "", category: categories[0] as string };
 
 const toEntry = (f: typeof empty) => {
-  const id = f.product.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "your-product";
+  const id =
+    f.product
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "your-product";
   return JSON.stringify(
     {
       id,
@@ -61,8 +66,7 @@ export function SubmitModal({ open, onClose }: { open: boolean; onClose: () => v
         }}
         className="max-h-[calc(100dvh-26px)] overflow-y-auto p-6 sm:p-8"
       >
-        <p className={kicker}>Submit</p>
-        <h2 className="mt-3 font-display text-[28px] font-medium leading-[1.15] tracking-[-0.8px]">Get your film listed</h2>
+        <h2 className="pr-8 text-[28px] font-semibold leading-[1.15] tracking-[-0.03em]">Get your film listed</h2>
         <p className="mt-3 text-[14px] leading-[1.7] text-muted">
           This opens a filled-in GitHub issue. Attach your video there and post it.
         </p>
@@ -82,7 +86,14 @@ export function SubmitModal({ open, onClose }: { open: boolean; onClose: () => v
           </label>
           <label>
             Product
-            <input required pattern=".*\S.*" title="Enter a name" value={form.product} onChange={set("product")} className={cn(field, "font-normal")} />
+            <input
+              required
+              pattern=".*\S.*"
+              title="Enter a name"
+              value={form.product}
+              onChange={set("product")}
+              className={cn(field, "font-normal")}
+            />
           </label>
           <label>
             Website

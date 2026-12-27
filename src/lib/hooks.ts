@@ -54,3 +54,24 @@ export function useSaved() {
 }
 
 export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+let starCount: Promise<number> | undefined;
+
+/** The repo's star count, fetched once per visit. Falls back to the last count read by hand. */
+export function useStars(repoUrl: string, fallback: number) {
+  const [stars, setStars] = useState(fallback);
+  useEffect(() => {
+    starCount ??= fetch(repoUrl.replace("https://github.com/", "https://api.github.com/repos/"))
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((repo: { stargazers_count: number }) => repo.stargazers_count);
+    let live = true;
+    starCount.then(
+      (count) => live && setStars(count),
+      () => undefined,
+    );
+    return () => {
+      live = false;
+    };
+  }, [repoUrl]);
+  return stars;
+}

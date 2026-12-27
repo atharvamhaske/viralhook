@@ -102,5 +102,25 @@
     ],
     "date": "2026-12-24",
     "prompt": "make a viral hook launch video for https://deepam.dev"
+  },
+  {
+    "id": "meadows",
+    "product": "Meadows",
+    "productUrl": "https://trymeadows.site",
+    "creatorName": "Atharva",
+    "xHandle": "AtharvaXDevs",
+    "xPostUrl": "https://x.com/AtharvaXDevs/status/2135699135596749206",
+    "videoUrl": "/videos/meadows.mp4",
+    "previewUrl": "/videos/meadows-preview.mp4",
+    "posterUrl": "/posters/meadows.jpg",
+    "duration": "0:07",
+    "views": 2245,
+    "likes": 83,
+    "bookmarks": 39,
+    "categories": [
+      "Apps"
+    ],
+    "date": "2026-12-23",
+    "prompt": "make a viral hook launch video for https://trymeadows.site"
   }
 ]

@@ -3,34 +3,72 @@
     "xHandle": "AtharvaXDevs",
     "email": "hello@trymeadows.site"
   },
-  "topSponsor": null,
-  "gridPartner": null,
-  "gridPosition": 4,
-  "slots": [
-    {
-      "name": "Header strip",
-      "detail": "One line under the hero, above every film.",
-      "price": null
-    },
-    {
-      "name": "Pinned grid card",
-      "detail": "A card in the first rows of the gallery, marked Partner.",
-      "price": null
-    }
-  ],
   "stats": [
     {
-      "label": "Followers on X",
+      "label": "views on the launch post",
+      "value": "27.4K"
+    },
+    {
+      "label": "followers on X",
       "value": "6.5K"
     },
     {
       "label": "GitHub stars",
-      "value": "296"
-    },
-    {
-      "label": "Views on the launch post",
-      "value": "27.3K"
+      "value": "316"
     }
   ],
-  "statsNote": "Read on 27 Dec 2026"
+  "statsNote": "Read on 27 Dec 2026",
+  "tiers": [
+    {
+      "id": "diamond",
+      "name": "Diamond",
+      "headline": "First film on the wall",
+      "price": null,
+      "perks": [
+        "Your film first in the launch list, marked Sponsored",
+        "Largest logo on the landing page",
+        "Largest logo in the GitHub README",
+        "A thank-you post on X"
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "Gold",
+      "headline": "A card among the films",
+      "price": null,
+      "perks": [
+        "A pinned card in the gallery, marked Sponsored",
+        "Logo on the landing page",
+        "Logo in the GitHub README"
+      ]
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "headline": "Your logo on this page",
+      "price": null,
+      "perks": [
+        "Logo on the landing page",
+        "Name in the GitHub README"
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "tier": "diamond",
+      "name": "gofunc",
+      "tagline": "See your goroutines. A Go execution trace viewer in the browser.",
+      "url": "https://gofunc.xyz",
+      "logoUrl": "/sponsors/gofunc.svg",
+      "videoId": "gofunc"
+    },
+    {
+      "tier": "gold",
+      "name": "Meadows",
+      "tagline": "Custom folder icons and folder pets for Mac.",
+      "url": "https://trymeadows.site",
+      "logoUrl": "/sponsors/meadows.png",
+      "videoId": "meadows"
+    }
+  ]
 }

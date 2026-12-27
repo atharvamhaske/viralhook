@@ -3,16 +3,19 @@ import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { cn } from "../lib/utils";
 import { focusRing } from "./Button";
 
-export const kicker = "text-[10px] uppercase tracking-[0.08em] text-muted";
-export const h2 = "font-display text-[27px] font-medium leading-[1.2] tracking-[-0.8px] sm:text-[34px]";
-export const gutter = "px-5 sm:px-11";
-export const textLink = cn(
-  "rounded-sm transition-colors duration-150 hover:text-accent-dark hover:underline hover:underline-offset-4",
+export const h2 = "text-[22px] font-semibold leading-tight tracking-[-0.025em]";
+export const gutter = "px-4 sm:px-6";
+export const textLink = cn("rounded-sm transition-colors duration-150 hover:text-ink", focusRing);
+export const iconButton = cn(
+  "inline-grid size-8 shrink-0 place-items-center rounded-full text-faint transition-[transform,color,background-color] duration-150 ease-out",
+  "hover:bg-tile hover:text-ink active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40 motion-reduce:active:scale-100",
   focusRing,
 );
-export const iconButton = cn(
-  "inline-grid size-8 shrink-0 place-items-center rounded-md text-faint transition-[transform,color,background-color] duration-150 ease-out",
-  "hover:bg-key hover:text-ink active:scale-[0.94] disabled:pointer-events-none disabled:opacity-40 motion-reduce:active:scale-100",
+
+/** A small round control that sits on top of a film. */
+export const filmButton = cn(
+  "grid size-8 place-items-center rounded-full bg-paper text-ink shadow-outline transition-[transform,background-color] duration-150 ease-out",
+  "hover:bg-tile active:scale-[0.94] motion-reduce:active:scale-100",
   focusRing,
 );
 
@@ -22,8 +25,8 @@ export function ExternalLink({ className, rel, ...props }: ComponentProps<"a">) 
 
 export function Wordmark({ className }: { className?: string }) {
   return (
-    <span className={cn("font-mono font-medium tracking-[-0.05em]", className)}>
-      viralh<span className="text-accent">o</span>ok
+    <span className={cn("font-semibold tracking-[-0.04em]", className)}>
+      viralh<span className="text-brand">o</span>ok
     </span>
   );
 }
@@ -58,10 +61,10 @@ export function Dialog({
       }}
       onClick={(e) => pressedBackdrop.current && e.target === e.currentTarget && e.currentTarget.close()}
       className={cn(
-        "m-auto max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-[520px] overflow-hidden rounded-xl border border-line bg-paper p-0 text-ink",
+        "m-auto max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-[520px] overflow-hidden rounded-[20px] bg-canvas shadow-sheet p-0 text-ink",
         "scale-[0.97] opacity-0 transition-[opacity,transform,display,overlay] duration-150 ease-out [transition-behavior:allow-discrete]",
         "open:scale-100 open:opacity-100 open:duration-200 starting:open:scale-[0.97] starting:open:opacity-0",
-        "backdrop:bg-ink/50 backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:duration-150 backdrop:[transition-behavior:allow-discrete]",
+        "backdrop:bg-canvas/80 backdrop:backdrop-blur-md backdrop:opacity-0 backdrop:transition-[opacity,display,overlay] backdrop:duration-150 backdrop:[transition-behavior:allow-discrete]",
         "open:backdrop:opacity-100 starting:open:backdrop:opacity-0",
         "motion-reduce:scale-100 motion-reduce:starting:open:scale-100",
         className,
