@@ -1,0 +1,106 @@
+[
+  {
+    "id": "recall",
+    "product": "Recall",
+    "productUrl": "https://www.recallx.tech",
+    "creatorName": "Vinit",
+    "xHandle": "vinitpatil193",
+    "xPostUrl": "https://x.com/vinitpatil193/status/2136452058589065630",
+    "videoUrl": "/videos/recall.mp4",
+    "previewUrl": "/videos/recall-preview.mp4",
+    "posterUrl": "/posters/recall.jpg",
+    "duration": "0:07",
+    "views": 27848,
+    "likes": 416,
+    "bookmarks": 459,
+    "categories": [
+      "SaaS",
+      "DevTools"
+    ],
+    "date": "2026-12-25",
+    "prompt": "make a viral hook launch video for https://recallx.tech"
+  },
+  {
+    "id": "gofunc",
+    "product": "gofunc",
+    "productUrl": "https://gofunc.xyz",
+    "creatorName": "Atharva",
+    "xHandle": "AtharvaXDevs",
+    "xPostUrl": "https://x.com/AtharvaXDevs/status/2135695275587236117",
+    "videoUrl": "/videos/gofunc.mp4",
+    "previewUrl": "/videos/gofunc-preview.mp4",
+    "posterUrl": "/posters/gofunc.jpg",
+    "duration": "0:08",
+    "views": 24574,
+    "likes": 136,
+    "bookmarks": 61,
+    "categories": [
+      "DevTools",
+      "OSS"
+    ],
+    "date": "2026-12-23",
+    "prompt": "make a viral hook launch video for https://gofunc.xyz"
+  },
+  {
+    "id": "context-dev",
+    "product": "Context.dev",
+    "productUrl": "https://www.context.dev",
+    "creatorName": "Context.dev",
+    "xHandle": "getcontextdev",
+    "xPostUrl": "https://x.com/getcontextdev/status/2136130093361828085",
+    "videoUrl": "/videos/context-dev.mp4",
+    "previewUrl": "/videos/context-dev-preview.mp4",
+    "posterUrl": "/posters/context-dev.jpg",
+    "duration": "0:07",
+    "views": 5375,
+    "likes": 106,
+    "bookmarks": 70,
+    "categories": [
+      "AI",
+      "DevTools"
+    ],
+    "date": "2026-12-24",
+    "prompt": "make a viral hook launch video for https://context.dev"
+  },
+  {
+    "id": "shashanktrr",
+    "product": "Viral Hook Demo",
+    "productUrl": "https://github.com/atharvamhaske/viral-hook-launch",
+    "creatorName": "Shashank Tomar",
+    "xHandle": "shashanktrr",
+    "xPostUrl": "https://x.com/shashanktrr/status/2137062197247488147",
+    "videoUrl": "/videos/shashanktrr.mp4",
+    "previewUrl": "/videos/shashanktrr-preview.mp4",
+    "posterUrl": "/posters/shashanktrr.jpg",
+    "duration": "0:07",
+    "views": 2288,
+    "likes": 46,
+    "bookmarks": 56,
+    "categories": [
+      "DevTools"
+    ],
+    "date": "2026-12-27",
+    "prompt": "make a viral hook launch video for your site"
+  },
+  {
+    "id": "deepam-dev",
+    "product": "deepam.dev",
+    "productUrl": "https://deepam.dev",
+    "creatorName": "Deepam Goyal",
+    "xHandle": "deepam02",
+    "xPostUrl": "https://x.com/deepam02/status/2136167750481658306",
+    "videoUrl": "/videos/deepam-dev.mp4",
+    "previewUrl": "/videos/deepam-dev-preview.mp4",
+    "posterUrl": "/posters/deepam-dev.jpg",
+    "duration": "0:07",
+    "views": 1934,
+    "likes": 42,
+    "bookmarks": 20,
+    "categories": [
+      "Portfolio",
+      "AI"
+    ],
+    "date": "2026-12-24",
+    "prompt": "make a viral hook launch video for https://deepam.dev"
+  }
+]

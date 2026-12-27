@@ -1,0 +1,36 @@
+{
+  "contact": {
+    "xHandle": "AtharvaXDevs",
+    "email": "hello@trymeadows.site"
+  },
+  "topSponsor": null,
+  "gridPartner": null,
+  "gridPosition": 4,
+  "slots": [
+    {
+      "name": "Header strip",
+      "detail": "One line under the hero, above every film.",
+      "price": null
+    },
+    {
+      "name": "Pinned grid card",
+      "detail": "A card in the first rows of the gallery, marked Partner.",
+      "price": null
+    }
+  ],
+  "stats": [
+    {
+      "label": "Followers on X",
+      "value": "6.5K"
+    },
+    {
+      "label": "GitHub stars",
+      "value": "296"
+    },
+    {
+      "label": "Views on the launch post",
+      "value": "27.3K"
+    }
+  ],
+  "statsNote": "Read on 27 Dec 2026"
+}
