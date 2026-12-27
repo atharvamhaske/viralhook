@@ -89,17 +89,22 @@ async function currentMember(request: Request, env: Env): Promise<Member | null>
 
 async function stars(request: Request, env: Env, ctx: ExecutionContext) {
   const cache = caches.default;
-  const key = new Request(new URL(request.url).origin + "/api/stars");
+  const origin = new URL(request.url).origin;
+  const key = new Request(origin + "/api/stars");
+  const lastKey = new Request(origin + "/api/stars/last");
   const hit = await cache.match(key);
   if (hit) return hit;
-  const res = await fetch("https://api.github.com/repos/" + env.GITHUB_REPO, {
-    headers: { "User-Agent": "viralhook", Accept: "application/vnd.github+json" },
-  });
-  if (!res.ok) return fail(502, "GitHub answered " + res.status);
+  // GitHub turns away shared Cloudflare addresses quickly, so ask as this site's OAuth app when its keys are set.
+  const headers: Record<string, string> = { "User-Agent": "viralhook", Accept: "application/vnd.github+json" };
+  if (env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET)
+    headers.Authorization = "Basic " + btoa(env.GITHUB_CLIENT_ID + ":" + env.GITHUB_CLIENT_SECRET);
+  const res = await fetch("https://api.github.com/repos/" + env.GITHUB_REPO, { headers });
+  if (!res.ok) return (await cache.match(lastKey)) ?? fail(502, "GitHub answered " + res.status);
   const { stargazers_count } = await res.json<{ stargazers_count: number }>();
-  const fresh = Response.json({ stars: stargazers_count }, { headers: { "Cache-Control": "public, max-age=300" } });
-  ctx.waitUntil(cache.put(key, fresh.clone()));
-  return fresh;
+  const reply = (maxAge: number) =>
+    Response.json({ stars: stargazers_count }, { headers: { "Cache-Control": "public, max-age=" + maxAge } });
+  ctx.waitUntil(Promise.all([cache.put(key, reply(300)), cache.put(lastKey, reply(2592000))]));
+  return reply(300);
 }
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");

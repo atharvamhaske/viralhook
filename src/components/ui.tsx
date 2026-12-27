@@ -10,6 +10,9 @@ export const tip = cn(
   "after:transition-[opacity,transform] after:duration-150 after:ease-out hover:after:scale-100 hover:after:opacity-100 focus-visible:after:scale-100 focus-visible:after:opacity-100 motion-reduce:after:transition-none",
 );
 
+/** The same label, dropping below the control: for controls at the top edge of the page. */
+export const tipBelow = cn(tip, "after:bottom-auto after:top-[calc(100%+8px)] after:origin-top");
+
 export const h2 = "text-[22px] font-semibold leading-tight tracking-[-0.025em]";
 export const gutter = "px-4 sm:px-6";
 export const textLink = cn("rounded-sm transition-colors duration-150 hover:text-ink", focusRing);
