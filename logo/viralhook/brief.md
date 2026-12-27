@@ -20,11 +20,11 @@
 
 ## Rules
 
-- Seven blades, one per second of film, each a five-sided shape with straight edges and a pointed tip.
-- The blades are separated by even gaps and stop at the edge of a play triangle, so the hole in the middle is the play button.
-- Outer radius 400, shoulder radius 330, from one centre. The whole mark is turned 14 degrees, flattened to 86 percent and grows toward the lower left, which sets it in space.
-- One flat colour. No gradient, no shadow, no tile behind it.
+- Seven blades, one per second of film, each with straight edges and a pointed tip, separated by even gaps.
+- A solid play triangle sits upright in the middle. It is never tilted or stretched, so it always reads as a play button. The blades stop an even gap short of it.
+- Outer radius 400, shoulder radius 330. The ring of blades is turned 10 degrees and grows slightly toward the lower left, which sets it in space.
+- Two flat colours: orange blades, and a play triangle in ink on light backgrounds or white on dark ones. No gradient, no shadow, no tile behind it.
 
 ## Story
 
-Seven blades burst outward from a play button that is not drawn: it is the space they leave. Seven for the seven seconds, the burst for a post taking off, and the tilt so it reads as an object turning toward you.
+Seven blades burst outward from a play button. Seven for the seven seconds, the burst for a post taking off, the tilt so it reads as an object turning toward you, and the play button dead centre and perfectly still, the way the logo stays centred in every film.

@@ -33,8 +33,12 @@ export function ExternalLink({ className, rel, ...props }: ComponentProps<"a">) 
 export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-[0.3em] font-semibold tracking-[-0.04em]", className)}>
-      <svg aria-hidden viewBox="64 108 749 704" className="h-[1.4em] w-auto fill-brand">
-        <path d="M401 369L282 223L397 108L547 184L507 394ZM519 397L590 197L727 212L747 340L605 417ZM631 424L759 373L813 464L743 556L585 509ZM574 518L726 586L691 694L571 721L518 565ZM506 575L533 736L400 812L294 734L406 589ZM400 569L253 715L82 671L115 522L378 492ZM374 479L112 476L64 321L239 250L358 359Z" />
+      <svg aria-hidden viewBox="95 97 756 734" className="h-[1.4em] w-auto">
+        <path
+          className="fill-brand"
+          d="M375 309L509 379L566 176L422 97L306 208ZM520 385L599 427L772 349L751 208L603 188ZM617 436L701 480L605 530L762 595L851 492L783 380ZM589 539L509 581L558 760L699 751L744 624ZM496 587L364 657L364 629L280 727L378 831L522 769ZM364 596L364 483L136 488L95 638L248 705ZM364 469L364 336L271 229L107 291L138 449Z"
+        />
+        <path fill="currentColor" d="M407 371L614 480L407 589Z" />
       </svg>
       viralhook
     </span>
