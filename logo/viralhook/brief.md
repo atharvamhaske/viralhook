@@ -20,11 +20,11 @@
 
 ## Rules
 
-- Seven blades, one per second of film, each with straight edges and a pointed tip, separated by even gaps.
+- Seven spikes, one per second of film: wide at the play button, narrowing to a sharp tip, separated by even gaps. Pointed, never petal-shaped, so it reads as a spark and not a flower.
 - A solid play triangle sits upright in the middle. It is never tilted or stretched, so it always reads as a play button. The blades stop an even gap short of it.
-- Outer radius 400, shoulder radius 330. The ring of blades is turned 10 degrees and grows slightly toward the lower left, which sets it in space.
+- Tip radius 420, shoulder radius 310, all from one centre. One spike points the same way as the play triangle, so the top half mirrors the bottom half exactly. Nothing is tilted or stretched.
 - Two flat colours: orange blades, and a play triangle in ink on light backgrounds or white on dark ones. No gradient, no shadow, no tile behind it.
 
 ## Story
 
-Seven blades burst outward from a play button. Seven for the seven seconds, the burst for a post taking off, the tilt so it reads as an object turning toward you, and the play button dead centre and perfectly still, the way the logo stays centred in every film.
+Seven blades burst outward from a play button. Seven for the seven seconds, the burst for a post taking off, and the play button dead centre, the way the logo stays centred in every film.

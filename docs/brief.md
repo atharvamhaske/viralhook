@@ -47,7 +47,7 @@ Opened from a card or `?film=<id>`. Player with play, loop, step by frame, skip-
 ## Update, 27 Dec 2026
 
 - **Pages.** The wall (`/`), `/submit`, `/sponsor`, `/admin`, `/terms`, `/privacy`. All share one floating, raised navbar: logo, Films, Submit, Sponsor, then search (wall only), the live star button and Install skill.
-- **Logo.** Seven sharp orange blades bursting from an upright play triangle, the ring seen at a slight angle. Seven blades for seven seconds.
+- **Logo.** Seven sharp orange spikes bursting from a play triangle, mirror-symmetric, one spike pointing the way the triangle does. Seven spikes for seven seconds.
 - **Submit.** Sign in with GitHub or Google (Better Auth on the Worker, users and sessions in D1). The form takes the X post, the website, the product name, a category and a note. Each person sees their films with a status: In review, Approved, Not added. A dark card offers a sponsor slot as the priority route.
 - **Admin.** `/admin` shows every submission with who sent it, counts by status, and Approve, Reject and Back to review. The API refuses anyone without the admin role, which comes from the `ADMIN_EMAILS` secret or the `role` column.
 - **Sponsor page.** Headline and stats (views on X, live stars, followers) beside a card of the launch post; three ranks, Legend, Elite and Pro, each listing the same four placements with exact sizes; the sponsor plates (logo and wordmark only, in the sponsor's own typeface); questions; a custom-package strip. Every button opens a ready-written DM.
