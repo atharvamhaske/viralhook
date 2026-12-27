@@ -20,28 +20,36 @@ export function useCopy(text: string) {
 
 const SAVED_KEY = "viralhook:saved";
 
+let unsaved: string[] = [];
+
 const readSaved = (): string[] => {
   try {
     const value: unknown = JSON.parse(localStorage.getItem(SAVED_KEY) ?? "[]");
     return Array.isArray(value) ? value.filter((v) => typeof v === "string") : [];
   } catch {
-    return [];
+    return unsaved;
   }
 };
 
 export function useSaved() {
   const [saved, setSaved] = useState(readSaved);
   useEffect(() => {
+    const sync = (e: StorageEvent) => {
+      if (e.key === SAVED_KEY || e.key === null) setSaved(readSaved());
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
+  }, []);
+  const toggle = useCallback((id: string) => {
+    const list = readSaved();
+    const next = list.includes(id) ? list.filter((v) => v !== id) : [...list, id];
     try {
-      localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+      localStorage.setItem(SAVED_KEY, JSON.stringify(next));
     } catch {
-      return;
+      unsaved = next;
     }
-  }, [saved]);
-  const toggle = useCallback(
-    (id: string) => setSaved((list) => (list.includes(id) ? list.filter((v) => v !== id) : [...list, id])),
-    [],
-  );
+    setSaved(next);
+  }, []);
   return { saved, toggle };
 }
 

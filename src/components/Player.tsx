@@ -31,7 +31,17 @@ function Toggle({
   );
 }
 
-export function Player({ video }: { video: Video }) {
+export type Playback = { flashing: boolean; loop: boolean };
+
+export function Player({
+  video,
+  playback: { flashing, loop },
+  onPlayback,
+}: {
+  video: Video;
+  playback: Playback;
+  onPlayback: (change: Partial<Playback>) => void;
+}) {
   const film = useRef<HTMLVideoElement>(null);
   const fill = useRef<HTMLSpanElement>(null);
   const scrubber = useRef<HTMLInputElement>(null);
@@ -40,8 +50,6 @@ export function Player({ video }: { video: Video }) {
   const [calm] = useState(prefersReducedMotion);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
-  const [loop, setLoop] = useState(true);
-  const [flashing, setFlashing] = useState(!calm);
   const [failed, setFailed] = useState(false);
   const [length, setLength] = useState(7);
   const start = flashing ? 0 : FLASH_END;
@@ -73,11 +81,16 @@ export function Player({ video }: { video: Video }) {
     if (el && el.currentTime < start) el.currentTime = start;
   }, [start]);
 
-  const play = () => void film.current?.play().catch(() => undefined);
+  const play = () => {
+    const el = film.current;
+    if (!el) return;
+    if (el.ended) el.currentTime = start;
+    void el.play().catch(() => undefined);
+  };
   const toggle = () => (film.current?.paused ? play() : film.current?.pause());
   const seek = (to: number) => {
     const el = film.current;
-    if (el) el.currentTime = Math.max(start, Math.min(el.duration || to, to));
+    if (el) el.currentTime = Math.max(start, Math.min((el.duration || Infinity) - 0.05, to));
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.target !== e.currentTarget) return;
@@ -165,11 +178,11 @@ export function Player({ video }: { video: Video }) {
         <Toggle
           on={flashing}
           label={flashing ? "Flashing opening: on. Press to skip it" : "Flashing opening: skipped. Press to show it"}
-          onClick={() => setFlashing((f) => !f)}
+          onClick={() => onPlayback({ flashing: !flashing })}
         >
           {flashing ? <Zap aria-hidden className="size-4" /> : <ZapOff aria-hidden className="size-4" />}
         </Toggle>
-        <Toggle on={loop} label={loop ? "Loop: on" : "Loop: off"} onClick={() => setLoop((l) => !l)}>
+        <Toggle on={loop} label={loop ? "Loop: on" : "Loop: off"} onClick={() => onPlayback({ loop: !loop })}>
           <Repeat aria-hidden className={cn("size-4", { "text-accent": loop })} />
         </Toggle>
         <button

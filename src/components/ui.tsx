@@ -42,6 +42,7 @@ export function Dialog({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const pressedBackdrop = useRef(false);
   useEffect(() => {
     const dialog = ref.current;
     if (open && !dialog?.open) dialog?.showModal();
@@ -52,7 +53,10 @@ export function Dialog({
       ref={ref}
       aria-label={label}
       onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => pressedBackdrop.current && e.target === e.currentTarget && e.currentTarget.close()}
       className={cn(
         "m-auto max-h-[calc(100dvh-24px)] w-[calc(100vw-24px)] max-w-[520px] overflow-hidden rounded-xl border border-line bg-paper p-0 text-ink",
         "scale-[0.97] opacity-0 transition-[opacity,transform,display,overlay] duration-150 ease-out [transition-behavior:allow-discrete]",

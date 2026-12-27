@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { sponsors, videos } from "../data";
 import { cn } from "../lib/utils";
 import { FilterBar, type Filter, type Sort } from "./FilterBar";
@@ -18,6 +18,8 @@ export function Gallery({ saved, onSave, onOpen, onSubmit, onSponsor }: Props) {
   const [filter, setFilter] = useState<Filter>("All");
   const [sort, setSort] = useState<Sort>("Latest");
   const [query, setQuery] = useState("");
+  const title = useRef<HTMLHeadingElement>(null);
+  const focusTitle = () => title.current?.focus({ preventScroll: true });
 
   const shown = useMemo(() => {
     const words = query.trim().toLowerCase().replace(/^@/, "");
@@ -35,7 +37,7 @@ export function Gallery({ saved, onSave, onOpen, onSubmit, onSponsor }: Props) {
   return (
     <section id="films" aria-labelledby="films-title" className={cn("pb-12 pt-9 sm:pb-14", gutter)}>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <h2 id="films-title" className={cn(h2, "flex items-start gap-1.5")}>
+        <h2 ref={title} tabIndex={-1} id="films-title" className={cn(h2, "flex items-start gap-1.5 outline-none")}>
           Films
           <span className="mt-1 font-mono text-[12px] tracking-normal tabular-nums text-accent-dark">[{shown.length}]</span>
         </h2>
@@ -50,6 +52,9 @@ export function Gallery({ saved, onSave, onOpen, onSubmit, onSponsor }: Props) {
         onQuery={setQuery}
         savedCount={saved.length}
       />
+      <p role="status" className="sr-only">
+        {shown.length === 0 ? "No films match" : `${shown.length} films shown`}
+      </p>
       {shown.length > 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((video, i) => (
@@ -59,7 +64,10 @@ export function Gallery({ saved, onSave, onOpen, onSubmit, onSponsor }: Props) {
                 video={video}
                 index={i}
                 saved={saved.includes(video.id)}
-                onSave={() => onSave(video.id)}
+                onSave={() => {
+                  onSave(video.id);
+                  if (filter === "Saved") focusTitle();
+                }}
                 onOpen={() => onOpen(video.id)}
               />
             </Fragment>
@@ -80,6 +88,7 @@ export function Gallery({ saved, onSave, onOpen, onSubmit, onSponsor }: Props) {
             onClick={() => {
               setFilter("All");
               setQuery("");
+              focusTitle();
             }}
             className={cn(textLink, "text-[14px] font-medium text-accent-dark")}
           >

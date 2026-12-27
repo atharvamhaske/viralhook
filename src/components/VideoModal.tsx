@@ -1,9 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { site, videos, type Video } from "../data";
+import { prefersReducedMotion } from "../lib/hooks";
 import { cn, formatDate } from "../lib/utils";
 import { ButtonLink, CopyButton, focusRing } from "./Button";
-import { Player } from "./Player";
+import { Player, type Playback } from "./Player";
 import { SaveButton } from "./SaveButton";
 import { Dialog, ExternalLink } from "./ui";
 
@@ -32,9 +33,10 @@ type Props = {
 
 export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
-  const last = useRef<Video | null>(null);
-  if (video) last.current = video;
-  const shown = video ?? last.current;
+  const [last, setLast] = useState(video);
+  const [playback, setPlayback] = useState<Playback>(() => ({ flashing: !prefersReducedMotion(), loop: true }));
+  if (video && video !== last) setLast(video);
+  const shown = video ?? last;
 
   useEffect(() => {
     scroller.current?.scrollTo(0, 0);
@@ -48,7 +50,16 @@ export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
           className="grid max-h-[calc(100dvh-26px)] overflow-y-auto overscroll-contain lg:grid-cols-[minmax(0,1fr)_320px]"
         >
           <div className="p-3 pt-14 sm:p-4 sm:pt-14 lg:pt-4">
-            {video ? <Player key={video.id} video={video} /> : <div className="aspect-video rounded-[10px] bg-stage" />}
+            {video ? (
+              <Player
+                key={video.id}
+                video={video}
+                playback={playback}
+                onPlayback={(change) => setPlayback((p) => ({ ...p, ...change }))}
+              />
+            ) : (
+              <img src={shown.posterUrl} alt="" className="mb-10 aspect-video w-full rounded-[10px] object-cover" />
+            )}
             <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-line px-1 pb-1 pt-5">
               <div className="min-w-0">
                 <h2 className="font-display text-[26px] font-medium leading-tight tracking-[-0.7px]">{shown.product}</h2>
@@ -73,7 +84,7 @@ export function VideoModal({ video, saved, onSave, onOpen, onClose }: Props) {
             <h3 className="pr-10 text-[14px] font-medium">Prompt</h3>
             <p className="mt-3 break-words rounded-lg bg-key p-3.5 font-mono text-[12px] leading-[1.7]">{shown.prompt}</p>
             <div className="mt-3 grid gap-2.5">
-              <CopyButton size="sm" text={shown.prompt} label="Copy prompt" />
+              <CopyButton key={shown.id} size="sm" text={shown.prompt} label="Copy prompt" />
               <CopyButton size="sm" variant="secondary" text={site.install} label="Copy install command" />
             </div>
             <dl className="mt-5 border-b border-dashed border-key-line">

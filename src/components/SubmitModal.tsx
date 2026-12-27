@@ -82,7 +82,7 @@ export function SubmitModal({ open, onClose }: { open: boolean; onClose: () => v
           </label>
           <label>
             Product
-            <input required value={form.product} onChange={set("product")} className={cn(field, "font-normal")} />
+            <input required pattern=".*\S.*" title="Enter a name" value={form.product} onChange={set("product")} className={cn(field, "font-normal")} />
           </label>
           <label>
             Website
@@ -97,7 +97,15 @@ export function SubmitModal({ open, onClose }: { open: boolean; onClose: () => v
           </label>
           <label>
             Your name
-            <input required autoComplete="name" value={form.name} onChange={set("name")} className={cn(field, "font-normal")} />
+            <input
+              required
+              pattern=".*\S.*"
+              title="Enter a name"
+              autoComplete="name"
+              value={form.name}
+              onChange={set("name")}
+              className={cn(field, "font-normal")}
+            />
           </label>
           <label>
             Category
