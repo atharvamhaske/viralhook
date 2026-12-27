@@ -103,13 +103,11 @@ function SignIn({ me }: { me: Me }) {
       <div className="mx-auto w-full max-w-[400px] py-6">
         <h1 className={cn(title, rise)}>Sign in to submit your film</h1>
         <p className={cn("mt-3 text-[16px] leading-[1.55] text-muted [animation-delay:50ms]", rise)}>
-          One click with GitHub or Google. Send the X post of your film, then watch its status here until it is on the
-          wall.
+          One click{me.providers.includes("google") ? " with GitHub or Google" : " with GitHub"}. Send the X post of
+          your film, then watch its status here until it is on the wall.
         </p>
         {me.ready ? (
-          <div
-            className={cn("mt-6 grid gap-2.5 [animation-delay:100ms]", rise)}
-          >
+          <div className={cn("mt-6 grid gap-2.5 [animation-delay:100ms]", rise)}>
             {me.providers.includes("github") && (
               <Button
                 variant="dark"
