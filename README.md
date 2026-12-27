@@ -19,9 +19,9 @@ npm run dev
 
 | Field | Meaning |
 | --- | --- |
-| `previewUrl` | Optional short clip for hover. Start it after the flashing opening. Without it, the full film plays |
+| `previewUrl` | Optional short clip that loops on the card. Start it after the flashing opening. Without it, the full film plays |
 | `views`, `likes`, `bookmarks` | Read from the X post by hand. Use `null` when unknown |
-| `posterUrl` | Use the film's end card, where the logo and name show |
+| `posterUrl` | A clean frame with the logo, shown until the clip plays and under reduced motion |
 | `categories` | The first one shows on the card |
 | `hasSound` | Set to `true` to show the sound button. Only for sound you have the rights to |
 

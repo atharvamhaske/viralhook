@@ -1,5 +1,5 @@
 import { ArrowUpRight, Bookmark, Check, Copy, Eye } from "lucide-react";
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pinnedFilmIds, type Video } from "../data";
 import { prefersReducedMotion, useCopy } from "../lib/hooks";
 import { cn, compact } from "../lib/utils";
@@ -39,31 +39,28 @@ type Props = { video: Video; index: number; saved: boolean; onSave: () => void; 
 
 export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
   const player = useRef<HTMLVideoElement>(null);
-  const [wanted, setWanted] = useState(false);
   const [playing, setPlaying] = useState(false);
   const { copied, copy } = useCopy(video.prompt);
 
-  const preview = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
-    setWanted(true);
-    void player.current?.play().catch(() => undefined);
-  };
-  const stop = () => {
-    setWanted(false);
-    setPlaying(false);
-    if (!player.current) return;
-    player.current.pause();
-    player.current.currentTime = 0;
-  };
+  // Films loop while on screen, each starting a beat after the one before it.
+  useEffect(() => {
+    const film = player.current;
+    if (!film || prefersReducedMotion()) return;
+    let timer = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      window.clearTimeout(timer);
+      if (!entry.isIntersecting) return film.pause();
+      timer = window.setTimeout(() => void film.play().catch(() => undefined), 150 + 140 * (index % 6));
+    });
+    observer.observe(film);
+    return () => {
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, [index]);
 
   return (
-    <article
-      data-intro="film"
-      style={cardDelay(index)}
-      className={cn(cardClass, "group/film")}
-      onPointerEnter={preview}
-      onPointerLeave={stop}
-    >
+    <article data-intro="film" style={cardDelay(index)} className={cn(cardClass, "group/film")}>
       <div data-intro="frame" className="relative">
         <button
           type="button"
@@ -90,8 +87,8 @@ export function VideoCard({ video, index, saved, onSave, onOpen }: Props) {
             playsInline
             preload="none"
             onPlaying={() => setPlaying(true)}
-            className={cn("absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-150", {
-              "opacity-100": wanted && playing,
+            className={cn("absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300", {
+              "opacity-100": playing,
             })}
           />
           <span aria-hidden className="absolute inset-0 rounded-[inherit] shadow-frame" />

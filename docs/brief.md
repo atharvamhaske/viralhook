@@ -11,13 +11,13 @@ A full-width, minimal showcase of real 7-second launch films made with the open-
 - Only real films, posted on X by their makers. No sample films, no Cue film.
 - No invented stats, prices, quotes, sponsors or testimonials. Counts are read from the X post and dated.
 - Static site, no backend. Films live in `src/data/videos.json`, sponsors in `src/data/sponsors.json`.
-- The films open with rapid flashing. Hover previews start at 2.4s, the player can skip the opening, and reduced motion turns previews and the intro off.
+- The films open with rapid flashing. Card clips start at 2.4s, the player can skip the opening, and reduced motion turns previews and the intro off.
 - Tailwind utilities only, `cn()` for classes, `cva` for buttons. No gradients, glows or emoji. No underline on hover, no separator lines in the navbar.
 
 ## Look
 
 - Full width with a 16 to 24px gutter. White canvas `#FFFFFF`, tile `#F4F4F5`, ink `#1C1C1E`.
-- Brand orange `#FF6A1A` (hover `#FF7A33`, deep `#C2410C`) on primary buttons, the wordmark's "o", focus rings, the Sponsor badge, saved state and the player progress.
+- Brand orange `#F4590B` (hover `#FF6A1A`, deep `#C2410C`) with white text on primary buttons, the wordmark's "o", focus rings, the Sponsor badge, saved state and the player progress.
 - Open Runde 400/500/600 for text, Geist Mono for commands.
 - Surfaces are built from layered shadows, as on shwn.design: a half-pixel outer edge, a white inner highlight on top, a darker inner edge below, and a short drop shadow. Buttons press in (the shadow inverts and the button scales to 0.97). Tracks such as the filter bar are recessed, with a raised white thumb that slides.
 - Corners: 10px buttons, 12px tracks, 16px films, 24px cards, 28px panels.
@@ -25,9 +25,9 @@ A full-width, minimal showcase of real 7-second launch films made with the open-
 
 ## Page, top to bottom
 
-1. **Navbar** (56px, sticky): wordmark, Submit, Sponsor, search with Cmd/Ctrl+K, a dark GitHub Star button with the live star count, and an orange Install skill button that copies the command.
+1. **Navbar** (56px, sticky): wordmark, Submit, Sponsor, search with Cmd/Ctrl+K, a white GitHub button with the live star count, and an orange Install skill button that copies the command.
 2. **Wall**: a recessed filter track (All, categories, Saved) and a sort track (Latest, Most viewed). The headline "One URL. Seven seconds." is the first grid tile, with Copy install command, Star and Submit a video. Then the films, three across on desktop.
-3. **Film card**: the poster is the film's end card, so the product's logo and name read at a glance. Category chip bottom left, views chip bottom right. On hover the card gets a soft tile behind it, the preview plays, and Copy prompt and Save appear top right. Below: creator avatar, product name linking to the product, handle, and a round button to the X post. Sponsor films lead the wall with an orange Sponsor badge.
+3. **Film card**: the film loops silently while on screen, each card starting about 140ms after the one before; the poster is a clean logo frame. Category chip bottom left, views chip bottom right. On hover the card gets a soft tile behind it, and Copy prompt and Save appear top right. Below: creator avatar, product name linking to the product, handle, and a round button to the X post. Sponsor films lead the wall with an orange Sponsor badge.
 4. **Sponsors**: one raised badge per sponsor (logo, name, tier, one line), linked to their site with a followed link. Under it, three tier buttons (Diamond, Gold, Silver) that open the sponsor sheet with reach numbers, perks and contact.
 5. **Make yours in 2 steps**: the install command on a dark device-style plate and the prompt on a light one, each with a round orange copy knob.
 6. **Closing panel** (dark): "Star it. Or own the top slot." with Star on GitHub (with count) and Get a sponsor slot.
