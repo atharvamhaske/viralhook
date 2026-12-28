@@ -54,5 +54,5 @@ function filmsForCrawlers(): Plugin {
 export default defineConfig({
   plugins: [react(), filmsForCrawlers()],
   server: { proxy: { "/api": "http://127.0.0.1:8787" } },
-  build: { rollupOptions: { input: ["index.html", "terms.html", "privacy.html", "submit.html", "sponsor.html", "admin.html"] } },
+  build: { assetsDir: "static", rollupOptions: { input: ["index.html", "terms.html", "privacy.html", "submit.html", "sponsor.html", "admin.html"] } },
 });

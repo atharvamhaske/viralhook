@@ -87,6 +87,18 @@ async function currentMember(request: Request, env: Env): Promise<Member | null>
   };
 }
 
+/**
+ * Built files carry a hash in their name, so a file that exists may be kept for a year.
+ * A miss must never be kept: one cached 404 from the middle of a deploy leaves that browser with a blank page.
+ */
+async function hashed(request: Request, env: Env) {
+  const found = await env.ASSETS.fetch(request);
+  const res = new Response(found.body, found);
+  const isFile = (found.ok || found.status === 304) && !found.headers.get("Content-Type")?.includes("text/html");
+  res.headers.set("Cache-Control", isFile ? "public, max-age=31536000, immutable" : "no-store");
+  return isFile || found.status !== 200 ? res : new Response("Not found", { status: 404, headers: res.headers });
+}
+
 async function stars(request: Request, env: Env, ctx: ExecutionContext) {
   const cache = caches.default;
   const origin = new URL(request.url).origin;
@@ -185,6 +197,7 @@ export default {
     const url = new URL(request.url);
     const site = new URL(env.BASE_URL);
     if (url.hostname === "www." + site.hostname) return Response.redirect(site.origin + url.pathname + url.search, 301);
+    if (url.pathname.startsWith("/static/")) return hashed(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (url.pathname === "/api/stars") return stars(request, env, ctx);
 
