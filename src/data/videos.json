@@ -122,5 +122,46 @@
     ],
     "date": "2026-12-23",
     "prompt": "make a viral hook launch video for https://trymeadows.site"
+  },
+  {
+    "id": "infisical",
+    "product": "Infisical",
+    "productUrl": "https://infisical.com",
+    "creatorName": "Atharva",
+    "xHandle": "AtharvaXDevs",
+    "xPostUrl": "https://x.com/AtharvaXDevs/status/2135807353656369471",
+    "videoUrl": "/videos/infisical.mp4",
+    "previewUrl": "/videos/infisical-preview.mp4",
+    "posterUrl": "/posters/infisical.jpg",
+    "duration": "0:07",
+    "views": 999,
+    "likes": 24,
+    "bookmarks": 6,
+    "categories": [
+      "DevTools",
+      "OSS"
+    ],
+    "date": "2026-12-23",
+    "prompt": "make a viral hook launch video for https://infisical.com"
+  },
+  {
+    "id": "pdfforge",
+    "product": "PDFForge",
+    "productUrl": "https://pdfforge.cv",
+    "creatorName": "Dinesh",
+    "xHandle": "din1208_org",
+    "xPostUrl": "https://x.com/din1208_org/status/2137438171323613546",
+    "videoUrl": "/videos/pdfforge.mp4",
+    "previewUrl": "/videos/pdfforge-preview.mp4",
+    "posterUrl": "/posters/pdfforge.jpg",
+    "duration": "0:07",
+    "views": 397,
+    "likes": 10,
+    "bookmarks": 2,
+    "categories": [
+      "DevTools"
+    ],
+    "date": "2026-12-28",
+    "prompt": "make a viral hook launch video for https://pdfforge.cv"
   }
 ]
