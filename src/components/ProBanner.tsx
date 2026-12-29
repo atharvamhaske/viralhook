@@ -37,7 +37,7 @@ export function ProBanner() {
             The hook is free. Pro is the whole studio.
           </h2>
           <p className="mt-3 max-w-[480px] text-[17px] leading-[1.5] text-paper/65">
-            Six paid skills for everything around a launch: the full film, cinematic cuts, reels, blog covers and your
+            Five paid skills for everything around a launch: the full film, cinematic cuts, reels, blog covers and your
             logo.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">

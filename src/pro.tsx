@@ -45,11 +45,11 @@ const faqs = [
   },
   {
     q: "What do I need to run them?",
-    a: "A coding agent that can use skills. The film skills need Node or Python with uv, and FFmpeg; each skill says what it needs. Launch Video follows the emil-design-eng skill for motion, which is separate and not included. Monid Video needs your own Monid account, and Monid bills the footage it generates.",
+    a: "A coding agent that can use skills. The film skills need Node or Python with uv, and FFmpeg; each skill says what it needs. Launch Film follows the emil-design-eng skill for motion, which is separate and not included.",
   },
   {
     q: "Are the samples real?",
-    a: "Yes. The three videos were made with the skills they sit on. The blog cover was drawn with the same method for a gofunc post, and the six logos ship inside the logo skill as examples. The Monid card has no sample because that footage is generated on a paid account.",
+    a: "Yes. The three videos were made with the skills they sit on. The cover was drawn with Ink Covers for this site, and the six logos ship inside Logo Kit as examples.",
   },
   {
     q: "Is it a subscription?",
@@ -347,7 +347,7 @@ function ProPage() {
           </h1>
           <p className={cn(rise, lede, "[animation-delay:100ms]")}>
             {skills.length} paid skills for everything around a launch: the full film, cinematic cuts, vertical reels,
-            generated footage, blog covers and your logo. One payment unlocks all of them.
+            blog covers and your logo. One payment unlocks all of them.
           </p>
           <div className={cn(rise, "mt-6 [animation-delay:150ms]")}>
             <GetPro shop={shop} />
