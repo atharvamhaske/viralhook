@@ -34,11 +34,11 @@ export function ProBanner() {
             id="pro-title"
             className="mt-2.5 text-[clamp(28px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.035em]"
           >
-            The hook is free. Pro is the whole film.
+            The hook is free. Pro is the whole studio.
           </h2>
           <p className="mt-3 max-w-[480px] text-[17px] leading-[1.5] text-paper/65">
-            A paid skill for the full launch film: 30 to 45 seconds, your real product on screen, and a soundtrack
-            written in code.
+            Six paid skills for everything around a launch: the full film, cinematic cuts, reels, blog covers and your
+            logo.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <ButtonLink size="xl" href="/pro">
@@ -54,7 +54,7 @@ export function ProBanner() {
           className="block rounded-[16px] bg-paper/10 p-1.5 transition-transform duration-200 ease-out hover:-translate-y-0.5 active:scale-[0.99] motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           <img
-            src="/posters/pro-sample.jpg"
+            src="/pro/launch-video.jpg"
             alt="A frame from the 30-second gofunc launch film"
             width={1280}
             height={720}

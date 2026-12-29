@@ -12,6 +12,7 @@
       "migrations_dir": "migrations"
     }
   ],
+  "r2_buckets": [{ "binding": "SKILLS", "bucket_name": "viralhook-pro" }],
   "vars": { "BASE_URL": "https://viralhooklaunch.lol", "GITHUB_REPO": "atharvamhaske/viral-hook-launch", "DODO_ENV": "live" },
   // Secrets, never in this file: BETTER_AUTH_SECRET, GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, ADMIN_EMAILS, DODO_API_KEY, DODO_WEBHOOK_SECRET, DODO_PRODUCT_ID. See .dev.vars.example.
   "workers_dev": true,

@@ -42,7 +42,7 @@ const terms: Part[] = [
   },
   {
     title: "Submitting a film",
-    body: "Submitting needs a sign-in with GitHub. Submit only films you made or have the right to share. By submitting you allow viralhook to show the film, its cover frame, your X handle and profile picture, and the public counts from your post, and to remove them at any time.",
+    body: "Submitting needs a sign-in. Submit only films you made or have the right to share. By submitting you allow viralhook to show the film, its cover frame, your X handle and profile picture, and the public counts from your post, and to remove them at any time.",
   },
   {
     title: "The skill",
@@ -83,7 +83,7 @@ const privacy: Part[] = [
   },
   {
     title: "If you sign in",
-    body: "Signing in uses your GitHub account. GitHub tells this site your name, username, email address and profile picture, and nothing else is requested. They are stored with the films you submit (the post link, website, product name, category and any note) in a Cloudflare D1 database, so you can see their status and the site owner can review them. A sign-in cookie keeps you signed in; it is not used for tracking. To have your account and submissions deleted, ask by the contact below.",
+    body: "Signing in uses your GitHub account, or your Google account where that button is shown. The provider tells this site your name, email address and profile picture, plus your username on GitHub, and nothing else is requested. They are stored with the films you submit (the post link, website, product name, category and any note) in a Cloudflare D1 database, so you can see their status and the site owner can review them. A sign-in cookie keeps you signed in; it is not used for tracking. To have your account and submissions deleted, ask by the contact below.",
   },
   {
     title: "If you buy Pro",

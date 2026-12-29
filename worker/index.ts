@@ -3,6 +3,8 @@ import { betterAuth } from "better-auth";
 type Env = {
   ASSETS: Fetcher;
   DB: D1Database;
+  /** The private bucket with one zip per paid skill, named <skill id>.zip. */
+  SKILLS: R2Bucket;
   /** The site's own address, where sign-in callbacks return to. */
   BASE_URL: string;
   /** owner/name of the repo whose stars are shown. */
@@ -199,9 +201,8 @@ async function adminSubmissions(request: Request, env: Env, id: string | undefin
   return fail(405, "Method not allowed");
 }
 
-// ---- Pro: one payment through Dodo Payments unlocks the download of the paid skill ----
+// ---- Pro: one payment through Dodo Payments unlocks the downloads of the paid skills ----
 
-const SKILL_FILE = "launch-video.zip";
 const payReady = (env: Env) => Boolean(env.DODO_API_KEY && env.DODO_WEBHOOK_SECRET && env.DODO_PRODUCT_ID);
 const dodo = (env: Env, path: string, init?: RequestInit) =>
   fetch(`https://${env.DODO_ENV === "test" ? "test" : "live"}.dodopayments.com${path}`, {
@@ -269,15 +270,14 @@ async function pro(request: Request, env: Env, ctx: ExecutionContext, member: Me
 
   if (path === "/api/pro/download" && request.method === "GET") {
     if (!(await ownsPro(env, member))) return fail(403, "Pro only");
-    const file = await env.DB.prepare("SELECT body FROM skill_file WHERE name = ?")
-      .bind(SKILL_FILE)
-      .first<{ body: ArrayBuffer | number[] }>();
-    if (!file) return fail(404, "The download is not ready yet");
-    const bytes = file.body instanceof ArrayBuffer ? file.body : new Uint8Array(file.body);
-    return new Response(bytes, {
+    const skill = new URL(request.url).searchParams.get("skill") ?? "";
+    if (!/^[a-z0-9-]{1,60}$/.test(skill)) return fail(400, "Unknown skill");
+    const file = await env.SKILLS.get(`${skill}.zip`);
+    if (!file) return fail(404, "Unknown skill");
+    return new Response(file.body, {
       headers: {
         "Content-Type": "application/zip",
-        "Content-Disposition": `attachment; filename="${SKILL_FILE}"`,
+        "Content-Disposition": `attachment; filename="${skill}.zip"`,
         "Cache-Control": "private, no-store",
       },
     });

@@ -1,0 +1,58 @@
+{
+  "skills": [
+    {
+      "id": "launch-video",
+      "name": "Launch Video",
+      "makes": "The full launch film",
+      "text": "A 30 to 45 second film built in code with Remotion: a hook-first storyboard on a beat grid, your real product on screen and a soundtrack synthesised by a script.",
+      "points": ["Storyboard cut on beats at 120 BPM", "Synthesised soundtrack, nothing to license", "4K master at 60 fps, checked by a script"],
+      "result": { "type": "video", "src": "/pro/launch-video.mp4", "poster": "/pro/launch-video.jpg", "width": 1920, "height": 1080 },
+      "caption": "The 30-second launch film for gofunc.xyz. It has sound."
+    },
+    {
+      "id": "cinematic-launch",
+      "name": "Cinematic Launch",
+      "makes": "Teasers and brand reveals",
+      "text": "Widescreen teasers, demos and reveals edited from your real assets. The cut is a small JSON beat sheet you can keep editing, set to music.",
+      "points": ["Three starting cuts: teaser, demo, reveal", "Editable JSON edit, rendered with FFmpeg", "No browser, account or API key"],
+      "result": { "type": "video", "src": "/pro/cinematic-launch.mp4", "poster": "/pro/cinematic-launch.jpg", "width": 1920, "height": 1080 },
+      "caption": "The skill's own reveal cut, rendered as shipped. It has sound."
+    },
+    {
+      "id": "reels",
+      "name": "Reels",
+      "makes": "Vertical cuts with captions",
+      "text": "Plans, cuts and captions vertical videos for Reels, Shorts and TikTok from real footage, with frame-aligned cuts and burned-in captions.",
+      "points": ["1080 x 1920, captions burned in", "Cut formats chosen by your strongest footage", "Starts from a 15-second cut, zero spend"],
+      "result": { "type": "video", "src": "/pro/reels.mp4", "poster": "/pro/reels.jpg", "width": 1080, "height": 1920 },
+      "caption": "A vertical cut of the gofunc film, made with this skill."
+    },
+    {
+      "id": "blog-cover",
+      "name": "Blog Cover",
+      "makes": "Covers drawn as SVG",
+      "text": "Engraving-style blog covers the model draws itself as SVG: black ink linework, hatching and halftone, and one accent colour taken from your brand.",
+      "points": ["One metaphor per post, never a screenshot", "No image model or API key", "Renders to PNG and WebP, wired into the post"],
+      "result": { "type": "image", "src": "/pro/blog-cover.webp", "width": 1600, "height": 900, "alt": "A leaking pipe drawn in black ink with blue water, on white" },
+      "caption": "A cover drawn this way for a gofunc post about goroutine leaks."
+    },
+    {
+      "id": "logo-construction-pro",
+      "name": "Logo Construction Pro",
+      "makes": "A logo and a brand kit",
+      "text": "An original geometric mark drawn on a construction grid, a custom wordmark, and an exported kit, with contrast checked before it ships.",
+      "points": ["Construction sheet that proves the grid", "Editable SVGs, two lockups, six icon sizes", "Contrast checked at 3:1 and 4.5:1"],
+      "result": { "type": "image", "src": "/pro/logo-construction-pro.png", "width": 3600, "height": 2000, "alt": "Six geometric logo marks on coloured tiles" },
+      "caption": "Six example marks that ship with the skill."
+    },
+    {
+      "id": "monid-video",
+      "name": "Monid Video",
+      "makes": "Generated footage and B-roll",
+      "text": "Generates launch footage, product backgrounds and B-roll from text or a reference image with Monid: it finds a model, shows the price, plans the shot and submits it once.",
+      "points": ["Reviews pricing before anything is spent", "One submission per shot, then retrieval", "Needs your own Monid account, billed by Monid"],
+      "result": null,
+      "caption": "No sample here: footage is generated on your own Monid account."
+    }
+  ]
+}

@@ -101,8 +101,8 @@ const filmLines = (items) => items.map((f) => `- [${f.product}](${SITE}/films/${
 const categoryChips = () => `<div class="mt-5 flex flex-wrap gap-2">${categories.map((c) => `<a href="/category/${c.slug}" class="${cls.chip}">${c.name}<span class="ml-1.5 tabular-nums text-faint">${inCategory(c).length}</span></a>`).join("")}</div>`;
 
 const makeYours = () => ({
-  html: `<section><h2 class="${cls.h2}">Make one for your product</h2><p class="${cls.p}">Install the free skill, then give your agent your link.</p><pre class="${cls.pre}"><code>${INSTALL}</code></pre><pre class="${cls.pre}"><code>make a viral hook launch video for https://your-site.com</code></pre><div class="mt-5 flex flex-wrap gap-2.5"><a href="/guides/make-a-launch-video-from-a-url" class="${cls.button}">Read the steps</a><a href="${REPO}" target="_blank" rel="noopener" class="${cls.quiet}">The skill on GitHub</a></div><p class="${cls.p}">${inline("Want the full 30 to 45 second film with a soundtrack? [Get Pro](/pro).")}</p></section>`,
-  md: `## Make one for your product\n\nInstall the free skill, then give your agent your link.\n\n\`\`\`\n${INSTALL}\n\`\`\`\n\n\`\`\`\nmake a viral hook launch video for https://your-site.com\n\`\`\`\n\n[Read the steps](${SITE}/guides/make-a-launch-video-from-a-url) · [The skill on GitHub](${REPO})\n\nWant the full 30 to 45 second film with a soundtrack? [Get Pro](${SITE}/pro).`,
+  html: `<section><h2 class="${cls.h2}">Make one for your product</h2><p class="${cls.p}">Install the free skill, then give your agent your link.</p><pre class="${cls.pre}"><code>${INSTALL}</code></pre><pre class="${cls.pre}"><code>make a viral hook launch video for https://your-site.com</code></pre><div class="mt-5 flex flex-wrap gap-2.5"><a href="/guides/make-a-launch-video-from-a-url" class="${cls.button}">Read the steps</a><a href="${REPO}" target="_blank" rel="noopener" class="${cls.quiet}">The skill on GitHub</a></div><p class="${cls.p}">${inline("Want the full film, reels, blog covers and a logo kit? [Get Pro](/pro).")}</p></section>`,
+  md: `## Make one for your product\n\nInstall the free skill, then give your agent your link.\n\n\`\`\`\n${INSTALL}\n\`\`\`\n\n\`\`\`\nmake a viral hook launch video for https://your-site.com\n\`\`\`\n\n[Read the steps](${SITE}/guides/make-a-launch-video-from-a-url) · [The skill on GitHub](${REPO})\n\nWant the full film, reels, blog covers and a logo kit? [Get Pro](${SITE}/pro).`,
 });
 
 const out = [];
@@ -392,9 +392,10 @@ writeMd(
   `# Submit your launch film\n\nMade a 7-second film with viral-hook-launch and posted it on X? Sign in with GitHub at ${SITE}/submit and send the post. It is free.\n\nThe form asks for the X post, your product's address, the product name and one category (${categories.map((c) => c.name).join(", ")}). You can have up to five films in review at once. Each shows a status: In review, Approved or Not added.\n\nThe steps are in [the guide](${SITE}/guides/post-your-launch-film-and-get-on-the-wall).`,
 );
 
+const pro = JSON.parse(readFileSync("src/data/pro.json", "utf8"));
 writeMd(
   "/pro",
-  `# viralhook Pro\n\nThe free skill, viral-hook-launch, makes a 7-second hook. Pro is the paid skill for the full launch film: 30 to 45 seconds, the real product on screen and a soundtrack written in code. It is one payment through Dodo Payments, bought at ${SITE}/pro after signing in with GitHub.\n\n## What is in the skill\n\n- A storyboard on a beat grid: hook, proof, reveal, features, value facts, outro, cut on beats at 120 BPM.\n- The product's own fonts, colours, logo, screenshots and real CLI output. Nothing invented.\n- A soundtrack synthesised by a script, so there is nothing to license, set to about -14 LUFS.\n- Two or three directions rendered as stills to pick from before the build.\n- A 4K master at 60 fps.\n- A script that checks codec, size, frame rate, length and loudness.\n\n## What you get\n\nOne zip with the launch-video skill: its instructions, three Remotion templates and three scripts. It needs a coding agent that can use skills, Node, ffmpeg and Remotion. It follows the emil-design-eng skill for motion, which is separate and not included.`,
+  `# viralhook Pro\n\nThe free skill, viral-hook-launch, makes a 7-second hook. Pro is ${pro.skills.length} paid agent skills for everything around a launch. One payment through Dodo Payments unlocks all of them, bought at ${SITE}/pro after signing in. Each skill downloads as a zip.\n\n${pro.skills.map((k) => `## ${k.name}\n\n${k.makes}. ${k.text}\n\n${k.points.map((point) => `- ${point}`).join("\n")}`).join("\n\n")}`,
 );
 
 // ---- Sitemap and llms.txt ----
@@ -454,7 +455,7 @@ ${tools.map((t) => link(`/tools/${t.slug}`, t.name, t.description)).join("\n")}
 
 ${link("/index", "The wall", "every film, with its maker, category, view count and a link to the original post on X")}
 ${link("/sponsor", "Sponsor", "the three sponsor ranks and what each includes")}
-${link("/pro", "Pro", "the paid skill for full 30 to 45 second launch films")}
+${link("/pro", "Pro", "the paid skills for full launch films, reels, blog covers and logos")}
 ${link("/submit", "Submit a film", "sign in with GitHub and send the X post of a film made with the skill")}
 - [Terms of service](${SITE}/terms)
 - [Privacy policy](${SITE}/privacy)
