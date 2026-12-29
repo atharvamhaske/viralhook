@@ -75,9 +75,21 @@ const faqs = [
 type Shop = ReturnType<typeof useShop>;
 
 /** Everything the buy buttons share: what is on sale, whether this person owns it, and the one action that moves them forward. */
+const SEEN = "viralhook-pro";
+/** The price and offer from the last visit, shown at once while the current ones load. */
+const lastSeen = (): Pro | undefined => {
+  try {
+    return JSON.parse(localStorage.getItem(SEEN) ?? "") as Pro;
+  } catch {
+    return undefined;
+  }
+};
+
 function useShop() {
   const { me } = useMe();
   const [pro, setPro] = useState<Pro>();
+  const [seen] = useState(lastSeen);
+  const [wanted, setWanted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [waiting, setWaiting] = useState(justPaid);
@@ -85,7 +97,15 @@ function useShop() {
   const load = useCallback(
     () =>
       api<Pro>("/api/pro").then(
-        (next) => (setPro(next), next),
+        (next) => {
+          setPro(next);
+          try {
+            localStorage.setItem(SEEN, JSON.stringify({ ...next, owned: false }));
+          } catch {
+            /* private mode: the price just loads fresh next time */
+          }
+          return next;
+        },
         () => (setPro({ ready: false, product: null, owned: false }), null),
       ),
     [],
@@ -115,11 +135,14 @@ function useShop() {
             : !me.user
               ? "signedOut"
               : "ready";
+  const shown = pro ?? seen;
   const price =
-    pro?.product?.amount != null && pro.product.currency ? money(pro.product.amount, pro.product.currency) : "";
+    shown?.product?.amount != null && shown.product.currency ? money(shown.product.amount, shown.product.currency) : "";
 
   /** Opens whatever stands between this person and Pro: the DM, the sign-in choice or the checkout. */
   const unlock = async () => {
+    if (state === "loading") return setWanted(true);
+    setWanted(false);
     if (state === "closed") return void window.open(dm, "_blank", "noopener");
     if (state === "signedOut") return setAsking(true);
     if (state !== "ready") return;
@@ -134,8 +157,12 @@ function useShop() {
     }
   };
 
-  const offer = pro?.early && pro.product?.currency ? pro.early : null;
-  const currency = pro?.product?.currency ?? "USD";
+  useEffect(() => {
+    if (wanted && state !== "loading") void unlock();
+  });
+
+  const offer = shown?.early && shown.product?.currency ? shown.early : null;
+  const currency = shown?.product?.currency ?? "USD";
   const early = offer && {
     slots: offer.slots,
     left: offer.left,
@@ -143,7 +170,17 @@ function useShop() {
     on: offer.left > 0,
   };
 
-  return { state, price, early, busy, error, unlock, asking, setAsking, providers: me?.providers ?? [] } as const;
+  return {
+    state,
+    price,
+    early,
+    busy: busy || wanted,
+    error,
+    unlock,
+    asking,
+    setAsking,
+    providers: me?.providers ?? [],
+  } as const;
 }
 
 /** The main buy button in each of its states: not on sale yet, signed out, ready to buy, confirming, owned. */
@@ -153,7 +190,6 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
   const note = "mt-3 text-[14px] leading-[1.5] text-muted";
   const strong = onDark ? "primary" : "dark";
 
-  if (state === "loading") return <Button size="xl" disabled className={cn(width, "opacity-60")} aria-busy />;
   if (state === "owned")
     return (
       <div>
@@ -192,7 +228,7 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
     <div>
       <Button
         size="xl"
-        variant={state === "signedOut" ? strong : "primary"}
+        variant={state === "ready" ? "primary" : strong}
         onClick={() => void unlock()}
         disabled={busy}
         className={cn(width, { "opacity-60": busy })}
@@ -210,7 +246,7 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
         {error ||
           (justPaid
             ? "The payment is not confirmed yet. Reload in a minute, or DM if it stays this way."
-            : state === "signedOut"
+            : state !== "ready"
               ? "Sign in, pay once, download. Nothing renews."
               : "Pay once with Dodo Payments. Nothing renews.")}
       </p>
@@ -317,7 +353,7 @@ function SkillCard({ skill, shop }: { skill: Skill; shop: Shop }) {
               variant="secondary"
               size="xl"
               onClick={() => void shop.unlock()}
-              disabled={shop.state === "loading" || shop.state === "waiting" || shop.busy}
+              disabled={shop.state === "waiting" || shop.busy}
               className="w-full"
             >
               <Lock aria-hidden className="size-4 text-faint" />
