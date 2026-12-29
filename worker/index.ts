@@ -25,6 +25,10 @@ type Env = {
   DODO_PRODUCT_ID?: string;
   /** "test" sends payments to Dodo's test mode. Anything else is live. */
   DODO_ENV?: string;
+  /** Early pricing: the first PRO_EARLY_SLOTS buyers pay PRO_EARLY_PRICE, everyone after pays PRO_FULL_PRICE (in cents). */
+  PRO_EARLY_SLOTS?: string;
+  PRO_EARLY_PRICE?: string;
+  PRO_FULL_PRICE?: string;
 };
 
 type Role = "user" | "admin";
@@ -242,24 +246,45 @@ const dodo = (env: Env, path: string, init?: RequestInit) =>
   });
 
 type Product = { name: string; amount: number | null; currency: string | null };
+type Early = { slots: number; left: number; price: number; then: number };
 
-/** The product as Dodo has it, kept for ten minutes. */
-async function proProduct(request: Request, env: Env, ctx: ExecutionContext): Promise<Product | null> {
+/** The early offer and how many of its slots are left. A slot is taken by each paid purchase. */
+async function earlyOffer(env: Env): Promise<Early | null> {
+  const [slots, price, then] = [env.PRO_EARLY_SLOTS, env.PRO_EARLY_PRICE, env.PRO_FULL_PRICE].map(Number);
+  if (!(slots > 0 && price > 0 && then > price)) return null;
+  const row = await env.DB.prepare("SELECT COUNT(*) AS taken FROM purchase WHERE status = 'paid'").first<{
+    taken: number;
+  }>();
+  return { slots, price, then, left: Math.max(0, slots - (row?.taken ?? 0)) };
+}
+
+/**
+ * The product as Dodo has it, kept for ten minutes. With an early offer set, Dodo's price is moved to the price
+ * that applies right now, so the price shown here and the price charged at checkout are always the same one.
+ */
+async function proProduct(request: Request, env: Env, ctx: ExecutionContext, fresh = false) {
   const key = new Request(`${new URL(request.url).origin}/api/pro/product/${env.DODO_PRODUCT_ID}`);
-  const hit = await caches.default.match(key);
-  if (hit) return hit.json<Product>();
-  const res = await dodo(env, `/products/${env.DODO_PRODUCT_ID}`);
-  if (!res.ok) return null;
-  const sent = await res.json<{ name?: string; price?: { price?: number; fixed_price?: number; currency?: string } }>();
-  const product: Product = {
-    name: sent.name ?? "Pro",
-    amount: sent.price?.price ?? sent.price?.fixed_price ?? null,
-    currency: sent.price?.currency ?? null,
-  };
-  ctx.waitUntil(
-    caches.default.put(key, Response.json(product, { headers: { "Cache-Control": "public, max-age=600" } })),
-  );
-  return product;
+  const early = await earlyOffer(env);
+  const want = early ? (early.left > 0 ? early.price : early.then) : null;
+  const hit = fresh ? undefined : await caches.default.match(key);
+  let product = hit ? await hit.json<Product>() : null;
+  if (!product || (want && product.amount !== want)) {
+    const res = await dodo(env, `/products/${env.DODO_PRODUCT_ID}`);
+    if (!res.ok) return { product: null, early };
+    const sent = await res.json<{ name?: string; price?: { price?: number; currency?: string } }>();
+    if (want && sent.price && sent.price.price !== want) {
+      const moved = await dodo(env, `/products/${env.DODO_PRODUCT_ID}`, {
+        method: "PATCH",
+        body: JSON.stringify({ price: { ...sent.price, price: want } }),
+      });
+      if (moved.ok) sent.price.price = want;
+    }
+    product = { name: sent.name ?? "Pro", amount: sent.price?.price ?? null, currency: sent.price?.currency ?? null };
+    ctx.waitUntil(
+      caches.default.put(key, Response.json(product, { headers: { "Cache-Control": "public, max-age=600" } })),
+    );
+  }
+  return { product, early: early && product.amount === (early.left > 0 ? early.price : early.then) ? early : null };
 }
 
 /** A purchase counts when it is paid and belongs to this person, by account or by the email they paid with. */
@@ -274,17 +299,15 @@ async function ownsPro(env: Env, member: Member) {
 
 async function pro(request: Request, env: Env, ctx: ExecutionContext, member: Member | null, path: string) {
   if (path === "/api/pro") {
-    return json({
-      ready: payReady(env),
-      product: payReady(env) ? await proProduct(request, env, ctx) : null,
-      owned: member ? await ownsPro(env, member) : false,
-    });
+    const shop = payReady(env) ? await proProduct(request, env, ctx) : { product: null, early: null };
+    return json({ ready: payReady(env), ...shop, owned: member ? await ownsPro(env, member) : false });
   }
   if (!member) return fail(401, "Sign in first");
 
   if (path === "/api/pro/checkout" && request.method === "POST") {
     if (!payReady(env)) return fail(503, "Pro is not on sale yet");
     if (await ownsPro(env, member)) return fail(409, "You already have Pro");
+    await proProduct(request, env, ctx, true);
     const res = await dodo(env, "/checkouts", {
       method: "POST",
       body: JSON.stringify({

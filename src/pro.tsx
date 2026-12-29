@@ -14,6 +14,8 @@ type Pro = {
   /** False until the Dodo Payments keys are set on the Worker. */
   ready: boolean;
   product: { name: string; amount: number | null; currency: string | null } | null;
+  /** Set while the early price is on: how many slots it has, how many are left, and both prices in cents. */
+  early?: { slots: number; left: number; price: number; then: number } | null;
   owned: boolean;
 };
 
@@ -132,12 +134,21 @@ function useShop() {
     }
   };
 
-  return { state, price, busy, error, unlock, asking, setAsking, providers: me?.providers ?? [] } as const;
+  const offer = pro?.early && pro.product?.currency ? pro.early : null;
+  const currency = pro?.product?.currency ?? "USD";
+  const early = offer && {
+    slots: offer.slots,
+    left: offer.left,
+    then: money(offer.then, currency),
+    on: offer.left > 0,
+  };
+
+  return { state, price, early, busy, error, unlock, asking, setAsking, providers: me?.providers ?? [] } as const;
 }
 
 /** The main buy button in each of its states: not on sale yet, signed out, ready to buy, confirming, owned. */
 function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: boolean }) {
-  const { state, price, busy, error, unlock } = shop;
+  const { state, price, early, busy, error, unlock } = shop;
   const width = wide ? "w-full" : "min-w-[190px]";
   const note = "mt-3 text-[14px] leading-[1.5] text-muted";
   const strong = onDark ? "primary" : "dark";
@@ -189,6 +200,12 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
         {busy ? "Opening checkout" : `Get all ${skills.length} skills${price && ` · ${price}`}`}
         {!busy && <Arrow />}
       </Button>
+      {early?.on && (
+        <p className={cn("mt-3 text-[14px] font-medium leading-[1.5]", onDark ? "text-paper" : "text-ink")}>
+          {price} for the first {early.slots} buyers, then {early.then}.{" "}
+          <span className="text-brand">{early.left} left.</span>
+        </p>
+      )}
       <p role="alert" className={note}>
         {error ||
           (justPaid

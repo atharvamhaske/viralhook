@@ -11,3 +11,6 @@ DODO_ENV=test         # "test" uses Dodo Payments test mode; production sets "li
 DODO_API_KEY=         # Dodo Payments API key
 DODO_WEBHOOK_SECRET=  # signing secret of the webhook endpoint <BASE_URL>/api/webhooks/dodo
 DODO_PRODUCT_ID=      # the one-time product Pro sells; its name and price are read from Dodo
+PRO_EARLY_SLOTS=      # optional early offer: the first N buyers pay PRO_EARLY_PRICE, then PRO_FULL_PRICE (cents)
+PRO_EARLY_PRICE=
+PRO_FULL_PRICE=

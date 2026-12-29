@@ -4,22 +4,32 @@ import { cn } from "../lib/utils";
 import { Arrow, ButtonLink } from "./Button";
 import { gutter } from "./ui";
 
-type Pro = { ready: boolean; product: { amount: number | null; currency: string | null } | null };
+type Pro = {
+  ready: boolean;
+  product: { amount: number | null; currency: string | null } | null;
+  early?: { slots: number; left: number; then: number } | null;
+};
 
 /** The paid skill, offered on the wall. The price comes from Dodo Payments through this site's API. */
 export function ProBanner() {
   const [price, setPrice] = useState("");
+  const [offer, setOffer] = useState("");
   useEffect(() => {
     api<Pro>("/api/pro").then(
-      ({ product }) => {
+      ({ product, early }) => {
         if (product?.amount == null || !product.currency) return;
-        setPrice(
+        const { currency } = product;
+        const money = (amount: number) =>
           new Intl.NumberFormat("en", {
             style: "currency",
-            currency: product.currency,
-            minimumFractionDigits: product.amount % 100 ? 2 : 0,
-          }).format(product.amount / 100),
-        );
+            currency,
+            minimumFractionDigits: amount % 100 ? 2 : 0,
+          }).format(amount / 100);
+        setPrice(money(product.amount));
+        if (early && early.left > 0)
+          setOffer(
+            `${money(product.amount)} for the first ${early.slots} buyers, then ${money(early.then)}. ${early.left} left.`,
+          );
       },
       () => undefined,
     );
@@ -44,7 +54,7 @@ export function ProBanner() {
               Get all 5 skills{price && ` · ${price}`}
               <Arrow />
             </ButtonLink>
-            <span className="text-[14px] text-paper/55">Pay once. Yours to keep.</span>
+            <span className="text-[14px] text-paper/55">{offer || "Pay once. Yours to keep."}</span>
           </div>
         </div>
         <a
