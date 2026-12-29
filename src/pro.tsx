@@ -202,7 +202,7 @@ function GetPro({ wide, onDark }: { wide?: boolean; onDark?: boolean }) {
         {error ||
           (justPaid
             ? "The payment is not confirmed yet. Reload in a minute, or DM if it stays this way."
-            : "One payment through Dodo Payments. Nothing renews.")}
+            : "One payment. Secure checkout by Dodo Payments. Nothing renews.")}
       </p>
     </div>
   );

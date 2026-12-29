@@ -1,3 +1,4 @@
+import { ProBanner } from "./components/ProBanner";
 import { useEffect, useState } from "react";
 import { Footer } from "./components/Footer";
 import { Gallery } from "./components/Gallery";
@@ -29,6 +30,7 @@ export function App() {
         <Gallery query={query} onQuery={setQuery} saved={saved} onSave={toggle} onOpen={setFilmId} />
         <SponsorRow />
         <Steps />
+        <ProBanner />
       </main>
       <Footer />
       <VideoModal
