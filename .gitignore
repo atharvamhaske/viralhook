@@ -4,3 +4,16 @@ dist
 .capy-managed.json
 .dev.vars
 .wrangler
+
+# Written by scripts/pages.mjs before every build
+/films.html
+/guides.html
+/tools.html
+/films/
+/category/
+/guides/
+/tools/
+/public/**/*.md
+/public/*.md
+/public/sitemap.xml
+/public/llms.txt

@@ -1,0 +1,17 @@
+# ai.txt for viralhooklaunch.lol
+# How AI systems may use this site. robots.txt holds the crawl rules.
+
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Reading, quoting, summarising and linking the pages is welcome. Please name viralhook and link the page you used.
+# The films, logos and screenshots inside them belong to their makers. Do not train on or reuse the video files.
+
+Disallow: /videos/
+
+# Easier formats:
+# https://viralhooklaunch.lol/llms.txt        a map of the site
+# https://viralhooklaunch.lol/<page>.md       a markdown copy of every page, for example /films/gofunc.md
+# https://viralhooklaunch.lol/sitemap.xml     every address

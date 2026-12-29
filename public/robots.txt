@@ -1,4 +1,23 @@
+# Everyone may read the site. The private pages stay out of search.
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# AI search and assistants are welcome. A markdown copy of every page is at the same address with .md added; see /llms.txt.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /admin
+Disallow: /api/
 
 Sitemap: https://viralhooklaunch.lol/sitemap.xml

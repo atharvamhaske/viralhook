@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="44" viewBox="0 0 200 44" role="img" aria-label="Featured on viralhook">
+  <title>Featured on viralhook</title>
+  <rect x="0.5" y="0.5" width="199" height="43" rx="11.5" fill="#FFFFFF" stroke="#E3E3E3" />
+  <g transform="translate(13 12) scale(0.0333)" fill="#F4590B">
+    <path d="M120 0H240L120 600H0ZM310 0H430L310 600H190ZM500 0L770 300L380 600Z" />
+  </g>
+  <text x="48" y="19" font-family="ui-rounded, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="500" fill="#6F6F6F" letter-spacing="0.4">FEATURED ON</text>
+  <text x="48" y="34" font-family="ui-rounded, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1C1C1E" letter-spacing="-0.3">viralhook</text>
+</svg>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { site, sponsorship } from "../data";
+import { categories, site, sponsorship } from "../data";
 import { cn } from "../lib/utils";
 import { focusRing } from "./Button";
 import { gutter, textLink, tip, Wordmark } from "./ui";
@@ -43,7 +43,7 @@ export function Footer() {
   return (
     <footer data-intro="fade" className={cn("overflow-hidden pt-4", gutter)}>
       <div className="rounded-[24px] bg-tile p-6 shadow-track sm:p-10">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[minmax(0,1.5fr)_repeat(4,minmax(0,1fr))]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[minmax(0,1.5fr)_repeat(5,minmax(0,1fr))] md:grid-cols-3">
           <div className="col-span-2 md:col-span-1">
             <a
               href="/"
@@ -88,10 +88,19 @@ export function Footer() {
             <Item href="/sponsor">Become a sponsor</Item>
             <Item href="/#make">Make yours</Item>
           </Column>
+          <Column title="Explore">
+            <Item href="/films">All films</Item>
+            {categories.map((name) => (
+              <Item key={name} href={`/category/${name.toLowerCase()}`}>
+                {name}
+              </Item>
+            ))}
+          </Column>
           <Column title="Skill">
             <Item href={site.repo}>GitHub</Item>
             <Item href={`${site.repo}#readme`}>How it works</Item>
-            <Item href={`${site.repo}/blob/main/LICENSE`}>MIT licence</Item>
+            <Item href="/guides">Guides</Item>
+            <Item href="/tools">Free tools</Item>
           </Column>
           <Column title="Sponsors">
             {sponsorship.sponsors.map((s) => (

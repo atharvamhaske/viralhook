@@ -28,6 +28,17 @@
 - **Admin.** `/admin` is the owner's inbox: every submission, who sent it, approve or reject. Only accounts with the admin role can open it.
 - **Sponsor.** `/sponsor` lists three ranks, Legend, Elite and Pro, with what each includes and at what size.
 
+## Pages built from the data
+
+`npm run pages` (it runs before every build) writes the crawlable pages from `src/data/videos.json` and `scripts/content.mjs`:
+
+- `/films` and `/films/<id>`: one page per film, with the post, the numbers and the prompt
+- `/category/<name>`: the films in a category, a hand-written intro and what to check before making one
+- `/guides` and `/tools`: guides written from the skill's rules, a data post rebuilt from the wall's numbers, and three small tools that run in the browser
+- a markdown copy of every page at the same address with `.md` added, plus `sitemap.xml` and `llms.txt`
+
+When a film joins `videos.json`, add its headline to `filmNotes` in `scripts/content.mjs`. The generated files are not committed.
+
 ## Sponsors
 
 <p>
