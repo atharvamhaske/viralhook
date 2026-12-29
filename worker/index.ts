@@ -108,6 +108,37 @@ async function hashed(request: Request, env: Env) {
   return isFile || found.status !== 200 ? res : new Response("Not found", { status: 404, headers: res.headers });
 }
 
+/**
+ * Static assets answer a byte-range request with the whole file, which stops browsers from seeking in a film
+ * and stops iPhones from playing it at all. This cuts the requested slice out of the file.
+ */
+async function film(request: Request, env: Env) {
+  const range = request.headers.get("Range")?.match(/^bytes=(\d*)-(\d*)$/);
+  if (!range || (!range[1] && !range[2])) {
+    const whole = await env.ASSETS.fetch(request);
+    const res = new Response(whole.body, whole);
+    if (whole.status === 200) res.headers.set("Accept-Ranges", "bytes");
+    return res;
+  }
+  const headers = new Headers(request.headers);
+  for (const name of ["Range", "If-Range", "If-None-Match", "If-Modified-Since"]) headers.delete(name);
+  const whole = await env.ASSETS.fetch(new Request(request.url, { method: request.method, headers }));
+  if (whole.status !== 200 || !whole.headers.get("Content-Type")?.startsWith("video/")) return whole;
+  const bytes = await whole.arrayBuffer();
+  const size = bytes.byteLength;
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  const out = new Headers(whole.headers);
+  out.set("Accept-Ranges", "bytes");
+  if (start >= size || start > end) {
+    out.set("Content-Range", `bytes */${size}`);
+    return new Response(null, { status: 416, headers: out });
+  }
+  out.set("Content-Range", `bytes ${start}-${end}/${size}`);
+  out.set("Content-Length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : bytes.slice(start, end + 1), { status: 206, headers: out });
+}
+
 async function stars(request: Request, env: Env, ctx: ExecutionContext) {
   const cache = caches.default;
   const origin = new URL(request.url).origin;
@@ -375,6 +406,7 @@ export default {
     const site = new URL(env.BASE_URL);
     if (url.hostname === "www." + site.hostname) return Response.redirect(site.origin + url.pathname + url.search, 301);
     if (url.pathname.startsWith("/static/")) return hashed(request, env);
+    if (url.pathname.endsWith(".mp4")) return film(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (url.pathname === "/api/stars") return stars(request, env, ctx);
     if (url.pathname === "/api/webhooks/dodo") return dodoWebhook(request, env);

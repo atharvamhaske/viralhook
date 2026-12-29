@@ -3,7 +3,7 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
-  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/submit", "/admin", "/pro", "/static/*"] },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/submit", "/admin", "/pro", "/static/*", "/videos/*", "/pro/*"] },
   "d1_databases": [
     {
       "binding": "DB",
