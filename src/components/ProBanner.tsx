@@ -37,15 +37,14 @@ export function ProBanner() {
             The hook is free. Pro is the whole studio.
           </h2>
           <p className="mt-3 max-w-[480px] text-[17px] leading-[1.5] text-paper/65">
-            Five paid skills for everything around a launch: the full film, cinematic cuts, reels, blog covers and your
-            logo.
+            Five skills for the rest of your launch: the full film, teasers, reels, blog covers and a logo.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <ButtonLink size="xl" href="/pro">
-              Get Pro{price && ` · ${price}`}
+              Get all 5 skills{price && ` · ${price}`}
               <Arrow />
             </ButtonLink>
-            <span className="text-[14px] text-paper/55">One payment. Checkout by Dodo Payments.</span>
+            <span className="text-[14px] text-paper/55">Pay once. Yours to keep.</span>
           </div>
         </div>
         <a

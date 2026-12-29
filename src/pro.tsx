@@ -1,6 +1,7 @@
 import { Check, Download, Lock, Minus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Arrow, Button, ButtonLink } from "./components/Button";
+import { Clip } from "./components/Clip";
 import { Faq } from "./components/Faq";
 import { GitHubMark, GoogleMark, mountPage, XMark } from "./components/Page";
 import { Dialog, gutter } from "./components/ui";
@@ -49,7 +50,7 @@ const faqs = [
   },
   {
     q: "Are the samples real?",
-    a: "Yes. The three videos were made with the skills they sit on. The cover was drawn with Ink Covers for this site, and the six logos ship inside Logo Kit as examples.",
+    a: "Yes. The three videos were made with the skills they sit on. The lighthouse was drawn with Ink Covers, and the six logos ship inside Logo Kit as examples.",
   },
   {
     q: "Is it a subscription?",
@@ -185,7 +186,7 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
         disabled={busy}
         className={cn(width, { "opacity-60": busy })}
       >
-        {busy ? "Opening checkout" : `Get Pro${price && ` · ${price}`}`}
+        {busy ? "Opening checkout" : `Get all ${skills.length} skills${price && ` · ${price}`}`}
         {!busy && <Arrow />}
       </Button>
       <p role="alert" className={note}>
@@ -193,8 +194,8 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
           (justPaid
             ? "The payment is not confirmed yet. Reload in a minute, or DM if it stays this way."
             : state === "signedOut"
-              ? "Sign in first, so your downloads are always here. One payment, nothing renews."
-              : "One payment. Secure checkout by Dodo Payments. Nothing renews.")}
+              ? "Sign in, pay once, download. Nothing renews."
+              : "Pay once with Dodo Payments. Nothing renews.")}
       </p>
     </div>
   );
@@ -254,35 +255,18 @@ function Result({ skill }: { skill: Skill }) {
         {skill.caption}
       </div>
     );
-  const tall = result.height > result.width;
-  const media =
-    result.type === "video" ? (
-      <video
-        controls
-        playsInline
-        preload="none"
-        poster={result.poster}
-        width={result.width}
-        height={result.height}
-        className={cn("bg-stage", tall ? "h-full w-auto" : "aspect-video w-full rounded-[12px]")}
-      >
-        <source src={result.src} type="video/mp4" />
-      </video>
-    ) : (
-      <img
-        src={result.src}
-        alt={result.alt}
-        width={result.width}
-        height={result.height}
-        loading="lazy"
-        decoding="async"
-        className="aspect-video w-full rounded-[12px] object-cover"
-      />
-    );
-  return tall ? (
-    <div className="flex aspect-video justify-center overflow-hidden rounded-[12px] bg-stage">{media}</div>
+  return result.type === "video" ? (
+    <Clip src={result.src} poster={result.poster} label={`${skill.name} sample`} />
   ) : (
-    media
+    <img
+      src={result.src}
+      alt={result.alt}
+      width={result.width}
+      height={result.height}
+      loading="lazy"
+      decoding="async"
+      className="aspect-video w-full rounded-[12px] object-cover"
+    />
   );
 }
 
@@ -304,7 +288,7 @@ function SkillCard({ skill, shop }: { skill: Skill; shop: Shop }) {
             </li>
           ))}
         </ul>
-        {skill.result && <p className="mt-4 text-[13px] text-faint">Shown above: {skill.caption}</p>}
+        {skill.result && <p className="mt-4 text-[13px] text-faint">Above: {skill.caption}</p>}
         <div className="mt-auto pt-5">
           {owned ? (
             <ButtonLink variant="secondary" size="xl" href={`/api/pro/download?skill=${skill.id}`} className="w-full">
@@ -320,7 +304,8 @@ function SkillCard({ skill, shop }: { skill: Skill; shop: Shop }) {
               className="w-full"
             >
               <Lock aria-hidden className="size-4 text-faint" />
-              Unlock with Pro
+              Unlock all {skills.length}
+              {shop.price && ` · ${shop.price}`}
             </Button>
           )}
         </div>
@@ -346,8 +331,8 @@ function ProPage() {
             The hook is free. <span className="text-brand">Pro is the whole studio.</span>
           </h1>
           <p className={cn(rise, lede, "[animation-delay:100ms]")}>
-            {skills.length} paid skills for everything around a launch: the full film, cinematic cuts, vertical reels,
-            blog covers and your logo. One payment unlocks all of them.
+            Five skills for the rest of your launch: the full film, teasers, reels, blog covers and a logo. Pay once,
+            keep them.
           </p>
           <div className={cn(rise, "mt-6 [animation-delay:150ms]")}>
             <GetPro shop={shop} />
@@ -358,7 +343,7 @@ function ProPage() {
             <Result skill={hero} />
           </div>
           <figcaption className="mt-2.5 text-[14px] text-faint">
-            Made with {hero.name}: {hero.caption}
+            Made with {hero.name}. {hero.caption}
           </figcaption>
         </figure>
       </section>
@@ -366,8 +351,7 @@ function ProPage() {
       <section id="skills" className={cn(section, "scroll-mt-20")}>
         <h2 className={heading}>What is included</h2>
         <p className={lede}>
-          {skills.length} skills, each shown with something it made. Every one is locked until you have Pro, then each
-          button becomes its download.
+          Each skill is shown with something it made. Buy once and every button turns into a download.
         </p>
         <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {skills.map((skill) => (
@@ -422,9 +406,7 @@ function ProPage() {
           <div className="flex flex-col justify-between gap-8 rounded-[18px] bg-ink p-6 text-paper shadow-device sm:p-7">
             <div>
               <h3 className="text-[22px] font-semibold tracking-[-0.025em]">Get all {skills.length} skills</h3>
-              <p className="mt-2 text-[15px] leading-[1.55] text-paper/65">
-                Yours to keep. Sign in, pay once and download each skill here.
-              </p>
+              <p className="mt-2 text-[15px] leading-[1.55] text-paper/65">Pay once. Yours to keep.</p>
             </div>
             <div className="[&_code]:bg-paper/10 [&_code]:text-paper [&_p]:text-paper/65">
               <GetPro shop={shop} wide onDark />

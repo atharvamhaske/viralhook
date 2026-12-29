@@ -3,13 +3,9 @@
     {
       "id": "launch-video",
       "name": "Launch Film",
-      "makes": "The full 30 to 45 second film",
-      "text": "A complete launch film built in code with Remotion: the hook first, your real product on screen, every cut on the beat, and a soundtrack a script synthesises.",
-      "points": [
-        "Storyboard cut on beats at 120 BPM",
-        "Synthesised soundtrack, nothing to license",
-        "4K master at 60 fps, checked by a script"
-      ],
+      "makes": "30 to 45 second film",
+      "text": "Your agent builds the full launch film in code, with your real product on screen and its own soundtrack.",
+      "points": ["Every cut lands on the beat", "Soundtrack made by a script, nothing to license", "4K at 60 fps"],
       "result": {
         "type": "video",
         "src": "/pro/launch-video.mp4",
@@ -17,17 +13,17 @@
         "width": 1920,
         "height": 1080
       },
-      "caption": "The 30-second launch film for gofunc.xyz. It has sound."
+      "caption": "The 30-second launch film for gofunc.xyz, with sound."
     },
     {
       "id": "cinematic-launch",
       "name": "Cinematic Cut",
-      "makes": "Teasers and brand reveals",
-      "text": "Widescreen teasers, demos and reveals cut from your real assets and set to music. The edit is a small JSON beat sheet you can keep changing.",
+      "makes": "Teasers and reveals",
+      "text": "Widescreen teasers and brand reveals cut from your own assets and set to music.",
       "points": [
         "Three starting cuts: teaser, demo, reveal",
-        "Editable JSON edit, rendered with FFmpeg",
-        "No browser, account or API key"
+        "Change the edit in one small JSON file",
+        "No account or API key"
       ],
       "result": {
         "type": "video",
@@ -36,17 +32,17 @@
         "width": 1920,
         "height": 1080
       },
-      "caption": "The skill's own reveal cut, rendered as shipped. It has sound."
+      "caption": "The skill's own reveal cut, with sound."
     },
     {
       "id": "reels",
       "name": "Vertical Reels",
-      "makes": "Captioned cuts for phones",
-      "text": "Vertical videos for Reels, Shorts and TikTok, cut from real footage on exact frames with the captions burned in.",
+      "makes": "Vertical videos",
+      "text": "Captioned vertical cuts for Reels, Shorts and TikTok, made from your footage.",
       "points": [
         "1080 x 1920, captions burned in",
-        "Cut formats chosen by your strongest footage",
-        "Starts from a 15-second cut, zero spend"
+        "Picks the format your footage suits",
+        "Starts with a 15-second cut"
       ],
       "result": {
         "type": "video",
@@ -55,37 +51,29 @@
         "width": 1080,
         "height": 1920
       },
-      "caption": "A vertical cut of the gofunc film, made with this skill."
+      "caption": "A vertical cut of the gofunc film."
     },
     {
       "id": "blog-cover",
       "name": "Ink Covers",
-      "makes": "Blog covers drawn as SVG",
-      "text": "Engraving-style covers the agent draws itself: black ink linework, hatching and halftone, with one accent colour taken from your brand.",
-      "points": [
-        "One metaphor per post, never a screenshot",
-        "No image model or API key",
-        "Renders to PNG and WebP, wired into the post"
-      ],
+      "makes": "Blog covers",
+      "text": "Covers your agent draws itself as SVG: black ink, with one colour from your brand.",
+      "points": ["One clear idea per post", "No image model or API key", "Exports PNG and WebP"],
       "result": {
         "type": "image",
         "src": "/pro/blog-cover.webp",
         "width": 1600,
         "height": 900,
-        "alt": "A film projector drawn in black ink, throwing a beam of orange dots, on white"
+        "alt": "A lighthouse drawn in black ink, throwing two beams of orange dots over the sea, on white"
       },
-      "caption": "Drawn with this skill for viralhook: a film projector, with our orange as the light."
+      "caption": "A lighthouse, drawn with this skill in viralhook's orange."
     },
     {
       "id": "logo-construction-pro",
       "name": "Logo Kit",
-      "makes": "A logo and its brand kit",
-      "text": "An original geometric mark drawn on a construction grid, a custom wordmark and an exported kit, with contrast checked before it ships.",
-      "points": [
-        "Construction sheet that proves the grid",
-        "Editable SVGs, two lockups, six icon sizes",
-        "Contrast checked at 3:1 and 4.5:1"
-      ],
+      "makes": "Logo and brand kit",
+      "text": "An original logo drawn on a grid, with a wordmark and every file you need.",
+      "points": ["Editable SVGs and two lockups", "Six icon sizes", "Contrast checked before export"],
       "result": {
         "type": "image",
         "src": "/pro/logo-construction-pro.png",
