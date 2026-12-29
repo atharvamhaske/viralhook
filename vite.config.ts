@@ -62,7 +62,7 @@ export default defineConfig({
   build: {
     assetsDir: "static",
     rollupOptions: {
-      input: ["index.html", "terms.html", "privacy.html", "submit.html", "sponsor.html", "admin.html", ...built],
+      input: ["index.html", "terms.html", "privacy.html", "submit.html", "sponsor.html", "admin.html", "pro.html", ...built],
     },
   },
 });

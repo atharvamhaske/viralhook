@@ -86,6 +86,7 @@ export function Footer() {
             <Item href="/">Films</Item>
             <Item href="/submit">Submit a film</Item>
             <Item href="/sponsor">Become a sponsor</Item>
+            <Item href="/pro">Pro</Item>
             <Item href="/#make">Make yours</Item>
           </Column>
           <Column title="Explore">

@@ -7,3 +7,7 @@ ADMIN_EMAILS=         # comma-separated emails that get the admin role
 DEV_LOGIN=1           # local only: email and password sign-in for testing
 GOOGLE_CLIENT_ID=     # optional, Google OAuth client, callback <BASE_URL>/api/auth/callback/google
 GOOGLE_CLIENT_SECRET=
+DODO_ENV=test         # "test" uses Dodo Payments test mode; production sets "live" in wrangler.jsonc
+DODO_API_KEY=         # Dodo Payments API key
+DODO_WEBHOOK_SECRET=  # signing secret of the webhook endpoint <BASE_URL>/api/webhooks/dodo
+DODO_PRODUCT_ID=      # the one-time product Pro sells; its name and price are read from Dodo

@@ -369,8 +369,8 @@ for (const t of tools) {
   const lead = "Small free tools for launch day. They run in your browser, need no account and send nothing anywhere.";
   page({
     path: "/tools",
-    title: "Free launch tools: UTM builder, X post counter, video check | viralhook",
-    description: "Three free tools for launch day: tag your link, count your X post the way X does and check your video file. No sign-up, nothing uploaded.",
+    title: `${tools.length} free launch tools: UTM builder, X post counter, link preview | viralhook`,
+    description: `${tools.length} free tools for launch day: tag your link, count and split X posts, preview your link card, plan the hour and check your video. No sign-up.`,
     body: `${crumbs(trail)}<h1 class="mt-4 ${cls.h1}">Free tools</h1><p class="${cls.lead}">${esc(lead)}</p><div class="mt-7 grid gap-3">${tools.map((t) => `<a href="/tools/${t.slug}" class="${cls.card} px-5 py-4"><span class="block ${cls.h3}">${esc(t.name)}</span><span class="mt-1 block text-[15px] leading-[1.5] text-muted">${esc(t.description)}</span></a>`).join("")}</div>`,
     md: `# Free tools\n\n${lead}\n\n${tools.map((t) => `- [${t.name}](${SITE}/tools/${t.slug}): ${t.description}`).join("\n")}`,
     data: [crumbData(trail, "/tools")],
@@ -392,6 +392,11 @@ writeMd(
   `# Submit your launch film\n\nMade a 7-second film with viral-hook-launch and posted it on X? Sign in with GitHub at ${SITE}/submit and send the post. It is free.\n\nThe form asks for the X post, your product's address, the product name and one category (${categories.map((c) => c.name).join(", ")}). You can have up to five films in review at once. Each shows a status: In review, Approved or Not added.\n\nThe steps are in [the guide](${SITE}/guides/post-your-launch-film-and-get-on-the-wall).`,
 );
 
+writeMd(
+  "/pro",
+  `# viralhook Pro\n\nThe free skill, viral-hook-launch, makes a 7-second hook. Pro is the paid skill for the full launch film: 30 to 45 seconds, the real product on screen and a soundtrack written in code. It is one payment through Dodo Payments, bought at ${SITE}/pro after signing in with GitHub.\n\n## What is in the skill\n\n- A storyboard on a beat grid: hook, proof, reveal, features, value facts, outro, cut on beats at 120 BPM.\n- The product's own fonts, colours, logo, screenshots and real CLI output. Nothing invented.\n- A soundtrack synthesised by a script, so there is nothing to license, set to about -14 LUFS.\n- Two or three directions rendered as stills to pick from before the build.\n- A 4K master at 60 fps.\n- A script that checks codec, size, frame rate, length and loudness.\n\n## What you get\n\nOne zip with the launch-video skill: its instructions, three Remotion templates and three scripts. It needs a coding agent that can use skills, Node, ffmpeg and Remotion. It follows the emil-design-eng skill for motion, which is separate and not included.`,
+);
+
 // ---- Sitemap and llms.txt ----
 const fixed = [
   ["/", "1.0"],
@@ -399,6 +404,7 @@ const fixed = [
   ["/guides", "0.8"],
   ["/tools", "0.7"],
   ["/sponsor", "0.8"],
+  ["/pro", "0.8"],
   ["/submit", "0.6"],
   ["/terms", "0.2"],
   ["/privacy", "0.2"],
@@ -448,6 +454,7 @@ ${tools.map((t) => link(`/tools/${t.slug}`, t.name, t.description)).join("\n")}
 
 ${link("/index", "The wall", "every film, with its maker, category, view count and a link to the original post on X")}
 ${link("/sponsor", "Sponsor", "the three sponsor ranks and what each includes")}
+${link("/pro", "Pro", "the paid skill for full 30 to 45 second launch films")}
 ${link("/submit", "Submit a film", "sign in with GitHub and send the X post of a film made with the skill")}
 - [Terms of service](${SITE}/terms)
 - [Privacy policy](${SITE}/privacy)

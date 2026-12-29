@@ -298,4 +298,52 @@ export const tools = [
       { h: "If something is off", ul: ["A different length usually means the file was trimmed or exported again. Render again from the skill.", "For everything a file check cannot see, use the [checklist](/guides/check-a-launch-film-before-posting)."] },
     ],
   },
+  {
+    slug: "share-preview",
+    name: "Link preview and meta tags",
+    title: "Link preview and meta tag generator",
+    metaTitle: "Link preview and Open Graph meta tag generator (free)",
+    description: "See how your link's card will look when shared, then copy the Open Graph and X card tags that produce it. Free, runs in your browser.",
+    lead: "Type your title, description and image address to see the card a shared link shows, then copy the meta tags that produce it. Paste them inside the `<head>` of your page.",
+    notes: [
+      { h: "What the tags do", ul: ["`og:title`, `og:description` and `og:image` are read by most apps that show a link card.", "`twitter:card` set to `summary_large_image` asks X for the large picture card.", "The image address must be a full address starting with `https://`, not a path."] },
+      { h: "Before you launch", ul: ["A common card image size is 1200 x 630.", "Apps keep a copy of your card. If you change the image after sharing, the old one can keep showing for a while.", "Posting a film? The video replaces the card in the post, so the card matters most for links in replies and messages."] },
+    ],
+  },
+  {
+    slug: "thread-splitter",
+    name: "Thread splitter",
+    title: "X thread splitter",
+    metaTitle: "X (Twitter) thread splitter: cut long text into 280-character posts",
+    description: "Paste long text and get it cut into numbered posts that each fit in 280 characters, counted the way X counts. Free, nothing is stored.",
+    lead: "Paste a long launch write-up and it is cut into posts that each fit in 280 characters, counted the way X counts: links as 23, emoji as 2. It cuts between sentences where it can.",
+    notes: [
+      { h: "How it cuts", ul: ["A blank line always starts a new post.", "Inside a paragraph it cuts at the end of a sentence, and only cuts mid-sentence when one sentence is too long for a post.", "With numbering on, each post ends with its place, such as 2/5, and the room for that is counted."] },
+      { h: "For a launch thread", ul: ["Put the film and the one line about the product in the first post.", "Keep the link to the product in the first post or the first reply.", "Count a single post with the [post length counter](/tools/x-post-length)."] },
+    ],
+  },
+  {
+    slug: "launch-time",
+    name: "Launch time planner",
+    title: "Launch time planner",
+    metaTitle: "Launch time planner: one posting time in 8 time zones",
+    description: "Pick when you will post and see that moment in eight cities at once, from San Francisco to Sydney. Free, runs in your browser.",
+    lead: "Pick the moment you plan to post. The table shows what time that is in eight cities, so you can see who is awake when your launch goes out.",
+    notes: [
+      { h: "How to use it", ul: ["The time you pick is in your own time zone, shown under the field.", "Rows marked Night fall between 11 pm and 7 am in that city.", "Daylight saving time is handled for the date you pick."] },
+      { h: "What it does not tell you", ul: ["There is no single best hour to post. It depends on where your audience lives.", "Use it to avoid launching while the people you want to reach are asleep."] },
+    ],
+  },
+  {
+    slug: "logo-contrast",
+    name: "Logo contrast checker",
+    title: "Logo contrast checker",
+    metaTitle: "Logo contrast checker: will your logo read on your brand colour?",
+    description: "Enter your logo colour and brand colour to get the contrast ratio and see the logo on light, dark and brand backgrounds. Free.",
+    lead: "A launch film puts your logo on light, on dark and on your brand colour. Enter the two colours to see the contrast ratio on each background before you render.",
+    notes: [
+      { h: "Reading the ratio", ul: ["The ratio runs from 1 (the same colour) to 21 (black on white).", "The WCAG accessibility guidelines ask for at least 3 for logos and other graphics, and 4.5 for normal text.", "Below 3, the logo is likely to disappear on that background."] },
+      { h: "In a launch film", ul: ["The skill turns a flat logo white on dark and brand backgrounds. If white on your brand colour scores low, expect it to look washed out.", "The full list of checks is in the [checklist](/guides/check-a-launch-film-before-posting)."] },
+    ],
+  },
 ];

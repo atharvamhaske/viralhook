@@ -10,7 +10,7 @@ import { site, sponsorship } from "./data";
 import "./globals.css";
 import { cn } from "./lib/utils";
 
-const UPDATED = "27 December 2026";
+const UPDATED = "29 December 2026";
 const contact = (
   <>
     a DM to{" "}
@@ -49,6 +49,10 @@ const terms: Part[] = [
     body: "The viral-hook-launch skill is free under the MIT licence, which is in its GitHub repository. That licence, not this page, governs the code.",
   },
   {
+    title: "Pro",
+    body: "Pro is a paid skill sold as a single payment, not a subscription. Payment is taken by Dodo Payments, which acts as the seller of record and handles tax and receipts. Buying gives you a download of the skill for your own use and your own or your employer's products; do not resell or republish the files. Because it is a digital download, ask about a refund before you download it, by the contact below.",
+  },
+  {
     title: "Sponsors",
     body: "Sponsor slots are agreed one by one by direct message. Price, length and placement are whatever both sides confirm in writing. Sponsored films and logos are marked as such. A sponsor's product is the sponsor's responsibility, not viralhook's.",
   },
@@ -67,7 +71,7 @@ const terms: Part[] = [
 const privacy: Part[] = [
   {
     title: "The short version",
-    body: "You can watch every film without an account. An account exists only if you sign in to submit a film, and it uses one sign-in cookie. There are no analytics or advertising scripts.",
+    body: "You can watch every film without an account. An account exists only if you sign in to submit a film or buy Pro, and it uses one sign-in cookie. Page views are counted with Cloudflare Web Analytics, which uses no cookies. There are no advertising scripts.",
   },
   {
     title: "What stays in your browser",
@@ -80,6 +84,14 @@ const privacy: Part[] = [
   {
     title: "If you sign in",
     body: "Signing in uses your GitHub account. GitHub tells this site your name, username, email address and profile picture, and nothing else is requested. They are stored with the films you submit (the post link, website, product name, category and any note) in a Cloudflare D1 database, so you can see their status and the site owner can review them. A sign-in cookie keeps you signed in; it is not used for tracking. To have your account and submissions deleted, ask by the contact below.",
+  },
+  {
+    title: "If you buy Pro",
+    body: "Checkout happens on Dodo Payments, which collects your payment details; this site never sees your card. Dodo tells this site that a payment succeeded, with its id, amount, currency and the email you paid with. Those are stored in the same database, tied to your account, so the download stays available to you.",
+  },
+  {
+    title: "Page views",
+    body: "Cloudflare Web Analytics loads a small script that counts visits and page load times. It sets no cookies and does not follow you across sites.",
   },
   {
     title: "Links that leave the site",

@@ -16,6 +16,13 @@ type Env = {
   ADMIN_EMAILS?: string;
   /** "1" turns on email and password sign-in, for local testing only. */
   DEV_LOGIN?: string;
+  /** Dodo Payments. Pro is on sale only when the key, the webhook secret and the product are all set. */
+  DODO_API_KEY?: string;
+  DODO_WEBHOOK_SECRET?: string;
+  /** The one-time product that Pro sells. Its name and price are read from Dodo, never written here. */
+  DODO_PRODUCT_ID?: string;
+  /** "test" sends payments to Dodo's test mode. Anything else is live. */
+  DODO_ENV?: string;
 };
 
 type Role = "user" | "admin";
@@ -192,6 +199,176 @@ async function adminSubmissions(request: Request, env: Env, id: string | undefin
   return fail(405, "Method not allowed");
 }
 
+// ---- Pro: one payment through Dodo Payments unlocks the download of the paid skill ----
+
+const SKILL_FILE = "launch-video.zip";
+const payReady = (env: Env) => Boolean(env.DODO_API_KEY && env.DODO_WEBHOOK_SECRET && env.DODO_PRODUCT_ID);
+const dodo = (env: Env, path: string, init?: RequestInit) =>
+  fetch(`https://${env.DODO_ENV === "test" ? "test" : "live"}.dodopayments.com${path}`, {
+    ...init,
+    headers: { Authorization: `Bearer ${env.DODO_API_KEY}`, "Content-Type": "application/json" },
+  });
+
+type Product = { name: string; amount: number | null; currency: string | null };
+
+/** The product as Dodo has it, kept for ten minutes. */
+async function proProduct(request: Request, env: Env, ctx: ExecutionContext): Promise<Product | null> {
+  const key = new Request(`${new URL(request.url).origin}/api/pro/product/${env.DODO_PRODUCT_ID}`);
+  const hit = await caches.default.match(key);
+  if (hit) return hit.json<Product>();
+  const res = await dodo(env, `/products/${env.DODO_PRODUCT_ID}`);
+  if (!res.ok) return null;
+  const sent = await res.json<{ name?: string; price?: { price?: number; fixed_price?: number; currency?: string } }>();
+  const product: Product = {
+    name: sent.name ?? "Pro",
+    amount: sent.price?.price ?? sent.price?.fixed_price ?? null,
+    currency: sent.price?.currency ?? null,
+  };
+  ctx.waitUntil(
+    caches.default.put(key, Response.json(product, { headers: { "Cache-Control": "public, max-age=600" } })),
+  );
+  return product;
+}
+
+/** A purchase counts when it is paid and belongs to this person, by account or by the email they paid with. */
+async function ownsPro(env: Env, member: Member) {
+  const row = await env.DB.prepare(
+    "SELECT id FROM purchase WHERE status = 'paid' AND (userId = ? OR (userId IS NULL AND email = ?)) LIMIT 1",
+  )
+    .bind(member.id, member.email.toLowerCase())
+    .first();
+  return Boolean(row);
+}
+
+async function pro(request: Request, env: Env, ctx: ExecutionContext, member: Member | null, path: string) {
+  if (path === "/api/pro") {
+    return json({
+      ready: payReady(env),
+      product: payReady(env) ? await proProduct(request, env, ctx) : null,
+      owned: member ? await ownsPro(env, member) : false,
+    });
+  }
+  if (!member) return fail(401, "Sign in first");
+
+  if (path === "/api/pro/checkout" && request.method === "POST") {
+    if (!payReady(env)) return fail(503, "Pro is not on sale yet");
+    if (await ownsPro(env, member)) return fail(409, "You already have Pro");
+    const res = await dodo(env, "/checkouts", {
+      method: "POST",
+      body: JSON.stringify({
+        product_cart: [{ product_id: env.DODO_PRODUCT_ID, quantity: 1 }],
+        customer: { email: member.email, name: member.name },
+        metadata: { user_id: member.id },
+        return_url: `${env.BASE_URL}/pro?paid=1`,
+      }),
+    });
+    const session = await res.json<{ checkout_url?: string }>().catch(() => null);
+    if (!res.ok || !session?.checkout_url) return fail(502, "The checkout could not be opened. Try again.");
+    return json({ url: session.checkout_url });
+  }
+
+  if (path === "/api/pro/download" && request.method === "GET") {
+    if (!(await ownsPro(env, member))) return fail(403, "Pro only");
+    const file = await env.DB.prepare("SELECT body FROM skill_file WHERE name = ?")
+      .bind(SKILL_FILE)
+      .first<{ body: ArrayBuffer | number[] }>();
+    if (!file) return fail(404, "The download is not ready yet");
+    const bytes = file.body instanceof ArrayBuffer ? file.body : new Uint8Array(file.body);
+    return new Response(bytes, {
+      headers: {
+        "Content-Type": "application/zip",
+        "Content-Disposition": `attachment; filename="${SKILL_FILE}"`,
+        "Cache-Control": "private, no-store",
+      },
+    });
+  }
+  return fail(404, "Not found");
+}
+
+const fromBase64 = (text: string) => Uint8Array.from(atob(text), (char) => char.charCodeAt(0));
+
+/** Checks a Standard Webhooks signature: HMAC-SHA256 over "id.timestamp.body", sent no more than five minutes ago. */
+async function signedByDodo(request: Request, raw: string, secret: string) {
+  const id = request.headers.get("webhook-id");
+  const timestamp = request.headers.get("webhook-timestamp");
+  const sent = request.headers.get("webhook-signature");
+  if (!id || !timestamp || !sent) return false;
+  if (Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  try {
+    const key = await crypto.subtle.importKey(
+      "raw",
+      fromBase64(secret.replace(/^whsec_/, "")),
+      { name: "HMAC", hash: "SHA-256" },
+      false,
+      ["verify"],
+    );
+    const signed = new TextEncoder().encode(`${id}.${timestamp}.${raw}`);
+    for (const part of sent.split(" ")) {
+      const [version, signature] = part.split(",");
+      if (version === "v1" && signature && (await crypto.subtle.verify("HMAC", key, fromBase64(signature), signed)))
+        return true;
+    }
+  } catch {
+    return false;
+  }
+  return false;
+}
+
+type DodoEvent = {
+  type?: string;
+  data?: {
+    payment_id?: string;
+    total_amount?: number;
+    currency?: string;
+    metadata?: Record<string, string>;
+    customer?: { email?: string };
+    product_cart?: { product_id?: string }[] | null;
+  };
+};
+
+/** Dodo tells the site about each payment here. A paid event records the purchase once; a refund takes Pro away. */
+async function dodoWebhook(request: Request, env: Env) {
+  if (request.method !== "POST") return fail(405, "Method not allowed");
+  if (!payReady(env)) return fail(503, "Payments are not set up");
+  const raw = await request.text();
+  if (!(await signedByDodo(request, raw, env.DODO_WEBHOOK_SECRET!))) return fail(401, "Bad signature");
+
+  const event = JSON.parse(raw) as DodoEvent;
+  const paid = event.data;
+  if (!paid?.payment_id) return json({ ok: true });
+
+  if (event.type === "payment.succeeded") {
+    const cart = paid.product_cart ?? [];
+    if (cart.length && !cart.some((item) => item.product_id === env.DODO_PRODUCT_ID)) return json({ ok: true });
+    const email = (paid.customer?.email ?? "").toLowerCase();
+    const user =
+      (paid.metadata?.user_id &&
+        (await env.DB.prepare("SELECT id FROM user WHERE id = ?")
+          .bind(paid.metadata.user_id)
+          .first<{ id: string }>())) ||
+      (email &&
+        (await env.DB.prepare("SELECT id FROM user WHERE lower(email) = ?").bind(email).first<{ id: string }>())) ||
+      null;
+    await env.DB.prepare(
+      "INSERT OR IGNORE INTO purchase (id, userId, email, product, amount, currency, status, createdAt) VALUES (?, ?, ?, ?, ?, ?, 'paid', ?)",
+    )
+      .bind(
+        paid.payment_id,
+        user?.id ?? null,
+        email,
+        env.DODO_PRODUCT_ID,
+        paid.total_amount ?? null,
+        paid.currency ?? null,
+        Date.now(),
+      )
+      .run();
+  }
+  if (event.type === "refund.succeeded") {
+    await env.DB.prepare("UPDATE purchase SET status = 'refunded' WHERE id = ?").bind(paid.payment_id).run();
+  }
+  return json({ ok: true });
+}
+
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const url = new URL(request.url);
@@ -200,6 +377,7 @@ export default {
     if (url.pathname.startsWith("/static/")) return hashed(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (url.pathname === "/api/stars") return stars(request, env, ctx);
+    if (url.pathname === "/api/webhooks/dodo") return dodoWebhook(request, env);
 
     if (!signInReady(env)) {
       return url.pathname === "/api/me"
@@ -222,6 +400,7 @@ export default {
         user: member && { name: member.name, handle: member.handle, image: member.image, role: member.role },
       });
     }
+    if (url.pathname.startsWith("/api/pro")) return pro(request, env, ctx, member, url.pathname);
     if (!member) return fail(401, "Sign in first");
     if (url.pathname === "/api/submissions") return mySubmissions(request, env, member);
 

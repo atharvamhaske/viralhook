@@ -11,12 +11,14 @@ const links = [
   { href: "/", label: "Films" },
   { href: "/submit", label: "Submit" },
   { href: "/sponsor", label: "Sponsor" },
+  { href: "/pro", label: "Pro" },
 ];
-/** Where the pill sits for each link. "Films" is hidden on phones, so the other two move up one place there. */
+/** Where the pill sits for each link. "Films" and "Submit" are hidden on phones, so the other two move up there. */
 const places = [
   "hidden translate-x-0 sm:block",
-  "translate-x-0 sm:translate-x-full",
-  "translate-x-full sm:translate-x-[200%]",
+  "hidden sm:block sm:translate-x-full",
+  "translate-x-0 sm:translate-x-[200%]",
+  "translate-x-full sm:translate-x-[300%]",
 ];
 const rise = "animate-rise [animation-fill-mode:backwards] motion-reduce:animate-none";
 
@@ -66,7 +68,7 @@ export function Navbar({ query, onQuery }: { query?: string; onQuery?: (query: s
           <span
             aria-hidden
             className={cn(
-              "pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-lg bg-tile opacity-0 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity sm:w-1/3",
+              "pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-lg bg-tile opacity-0 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-opacity sm:w-1/4",
               places[pill.at],
               { "opacity-100": pill.on, "transition-opacity": !pill.slide },
             )}
@@ -79,7 +81,7 @@ export function Navbar({ query, onQuery }: { query?: string; onQuery?: (query: s
               onPointerEnter={(e) => e.pointerType === "mouse" && setPill((p) => ({ at: i, on: true, slide: p.on }))}
               className={cn(
                 "relative flex h-8 items-center justify-center rounded-lg px-2 text-ink/60 transition-[color,transform] duration-150 ease-out hover:text-ink active:scale-[0.97] aria-[current]:text-ink motion-reduce:active:scale-100 sm:px-3",
-                { "hidden sm:flex": link.href === "/" },
+                { "hidden sm:flex": link.href === "/" || link.href === "/submit" },
                 focusRing,
               )}
             >
