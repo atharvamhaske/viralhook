@@ -71,7 +71,7 @@ const terms: Part[] = [
 const privacy: Part[] = [
   {
     title: "The short version",
-    body: "You can watch every film without an account. An account exists only if you sign in to submit a film or buy Pro, and it uses one sign-in cookie. Page views are counted with Cloudflare Web Analytics, which uses no cookies. There are no advertising scripts.",
+    body: "You can watch every film without an account. An account exists only if you sign in to submit a film or buy Pro, and it uses one sign-in cookie. Page views are counted with Cloudflare Web Analytics, which uses no cookies. Links to Pro can carry a short tag that says where they were posted, and visits are counted by that tag with nothing about you added. There are no advertising scripts.",
   },
   {
     title: "What stays in your browser",

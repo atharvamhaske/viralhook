@@ -41,6 +41,13 @@ const compare = [
   { what: "Price", free: "Free, open source", pro: "One payment" },
 ];
 
+/** What a buyer has to have already, said before they pay. */
+const needs = [
+  "You need a coding agent that can use skills, such as Claude Code, Codex or Cursor.",
+  "The film skills need Node or Python with uv, and FFmpeg. Each skill says which.",
+  "Launch Film also follows emil-design-eng, a free skill you install yourself.",
+];
+
 const faqs = [
   {
     q: "What exactly do I get?",
@@ -238,8 +245,8 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
       </Button>
       {early?.on && (
         <p className={cn("mt-3 text-[14px] font-medium leading-[1.5]", onDark ? "text-paper" : "text-ink")}>
-          {price} for the first {early.slots} buyers, then {early.then}.{" "}
-          <span className="text-brand">{early.left} left.</span>
+          {price} for the first {early.slots} buyers, then {early.then}.
+          {early.left < early.slots && <span className="text-brand"> {early.left} left.</span>}
         </p>
       )}
       <p role="alert" className={note}>
@@ -249,6 +256,12 @@ function GetPro({ shop, wide, onDark }: { shop: Shop; wide?: boolean; onDark?: b
             : state !== "ready"
               ? "Sign in, pay once, download. Nothing renews."
               : "Pay once with Dodo Payments. Nothing renews.")}
+      </p>
+      <p className={note}>
+        Want a refund? Ask before you download. For your own or your employer's products.{" "}
+        <a href="/terms" className="underline underline-offset-2">
+          Terms
+        </a>
       </p>
     </div>
   );
@@ -465,6 +478,17 @@ function ProPage() {
               <GetPro shop={shop} wide onDark />
             </div>
           </div>
+        </div>
+        <div className="mt-3 rounded-[18px] bg-tile p-6 shadow-track sm:p-7">
+          <h3 className="text-[18px] font-semibold tracking-[-0.02em]">Before you buy</h3>
+          <ul className="mt-3 grid gap-2 text-[15px] leading-[1.55] text-muted">
+            {needs.map((need) => (
+              <li key={need} className="flex gap-2.5">
+                <Check aria-hidden className="mt-[5px] size-3.5 shrink-0 text-brand" strokeWidth={3.5} />
+                {need}
+              </li>
+            ))}
+          </ul>
         </div>
         <p className="mt-4 text-[14px] text-faint">
           Want the free one first?{" "}

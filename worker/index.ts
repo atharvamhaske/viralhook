@@ -297,6 +297,15 @@ async function ownsPro(env: Env, member: Member) {
   return Boolean(row);
 }
 
+/** Logs a visit to Pro, with the tag its link carried, or an opened checkout. Nothing about the visitor is logged. */
+function countPro(event: "view" | "checkout", url?: URL) {
+  const tag = (name: string) => {
+    const value = url?.searchParams.get(name) ?? "";
+    return /^[a-z0-9_-]{1,40}$/.test(value) ? value : null;
+  };
+  console.log({ pro: event, source: tag("utm_source"), campaign: tag("utm_campaign") });
+}
+
 async function pro(request: Request, env: Env, ctx: ExecutionContext, member: Member | null, path: string) {
   if (path === "/api/pro") {
     const shop = payReady(env) ? await proProduct(request, env, ctx) : { product: null, early: null };
@@ -319,6 +328,7 @@ async function pro(request: Request, env: Env, ctx: ExecutionContext, member: Me
     });
     const session = await res.json<{ checkout_url?: string }>().catch(() => null);
     if (!res.ok || !session?.checkout_url) return fail(502, "The checkout could not be opened. Try again.");
+    countPro("checkout");
     return json({ url: session.checkout_url });
   }
 
@@ -430,6 +440,7 @@ export default {
     if (url.hostname === "www." + site.hostname) return Response.redirect(site.origin + url.pathname + url.search, 301);
     if (url.pathname.startsWith("/static/")) return hashed(request, env);
     if (url.pathname.endsWith(".mp4")) return film(request, env);
+    if (url.pathname === "/pro") countPro("view", url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     if (url.pathname === "/api/stars") return stars(request, env, ctx);
     if (url.pathname === "/api/webhooks/dodo") return dodoWebhook(request, env);

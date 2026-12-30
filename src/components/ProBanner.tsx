@@ -28,7 +28,7 @@ export function ProBanner() {
         setPrice(money(product.amount));
         if (early && early.left > 0)
           setOffer(
-            `${money(product.amount)} for the first ${early.slots} buyers, then ${money(early.then)}. ${early.left} left.`,
+            `${money(product.amount)} for the first ${early.slots} buyers, then ${money(early.then)}.${early.left < early.slots ? ` ${early.left} left.` : ""}`,
           );
       },
       () => undefined,
